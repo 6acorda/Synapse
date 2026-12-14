@@ -84,7 +84,7 @@ export default function ConversationAvatarGroup({
           <AvatarBadge className="size-4 bg-background p-0.5 shadow-sm ring-1 ring-border">
             <img
               src={getTwemojiUrl(STATUS_EMOJI.idle) || undefined}
-              alt="Idle"
+              alt="Inativo"
               className="size-full"
             />
           </AvatarBadge>

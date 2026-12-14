@@ -151,7 +151,7 @@ export function normalizeActorOption(actor: any): ActorOption {
 export function normalizeGroupOption(group: any): GroupOption {
   return {
     id: group.id,
-    title: group.title || group.name || "Untitled conversation",
+    title: group.title || group.name || "Conversa sem título",
     actorIds: Array.isArray(group.participants)
       ? group.participants
           .map((participant: any) => participant.actorId || participant.id)
@@ -468,8 +468,8 @@ export function buildMemoryFolders(params: {
   const folders: MemoryFolderNode[] = [
     {
       id: "root",
-      label: "Memories",
-      description: "Choose a path to define visibility.",
+      label: "Memórias",
+      description: "Escolha um caminho para definir a visibilidade.",
       icon: Building2,
       directMemoryIds: [],
     },
@@ -478,7 +478,7 @@ export function buildMemoryFolders(params: {
       parentId: "root",
       label: currentWorkspaceMemberLabel,
       description:
-        "PM personal memory for this workspace, reusable across direct actor chats.",
+        "Memória pessoal PM para este espaço de trabalho, reutilizável em bate-papo direto de atores.",
       icon: UserRound,
       directMemoryIds: selectMemoryIds(
         memories,
@@ -495,7 +495,7 @@ export function buildMemoryFolders(params: {
       id: `folder:workspace:${workspaceId}:workspace_shared`,
       parentId: "root",
       label: workspaceName,
-      description: "Visible across the workspace.",
+      description: "Visível através do espaço de trabalho.",
       icon: Building2,
       directMemoryIds: selectMemoryIds(
         memories,
@@ -520,7 +520,7 @@ export function buildMemoryFolders(params: {
     ) {
       groupMap.set(memory.conversationId, {
         id: memory.conversationId,
-        title: memory.conversationTitle || "Unknown conversation",
+        title: memory.conversationTitle || "Conversa desconhecida",
         actorIds: [],
       })
     }
@@ -537,7 +537,7 @@ export function buildMemoryFolders(params: {
       id: conversationFolderId,
       parentId: workspaceFolderId,
       label: group.title,
-      description: "Visible to participants in this conversation.",
+      description: "Visível para os participantes desta conversa.",
       icon: MessagesSquare,
       directMemoryIds: selectMemoryIds(
         memories,
@@ -573,8 +573,8 @@ export function buildMemoryFolders(params: {
       addUniqueFolder(folders, {
         id: `folder:workspace:${workspaceId}:conversation:${group.id}:actor:${actorId}:participant_private`,
         parentId: conversationFolderId,
-        label: actor?.displayName || "Unknown actor",
-        description: "Visible only to this actor inside this conversation.",
+        label: actor?.displayName || "Agente desconhecido",
+        description: "Visível apenas para este ator dentro desta conversa.",
         icon: Bot,
         directMemoryIds: selectMemoryIds(
           memories,
@@ -599,7 +599,7 @@ export function buildMemoryFolders(params: {
       id: `folder:workspace:${workspaceId}:actor:${actor.id}:actor_private`,
       parentId: workspaceFolderId,
       label: actor.displayName,
-      description: "Visible to this actor across conversations.",
+      description: "Visível para este ator através de conversas.",
       icon: Bot,
       directMemoryIds: selectMemoryIds(
         memories,
@@ -627,9 +627,9 @@ export function buildMemoryFolders(params: {
       addUniqueFolder(folders, {
         id: folderId,
         parentId: "root",
-        label: memory.workspaceMemberName || "Unknown member",
+        label: memory.workspaceMemberName || "Membro desconhecido",
         description:
-          "PM personal memory for this workspace, reusable across direct actor chats.",
+          "Memória pessoal PM para este espaço de trabalho, reutilizável em bate-papo direto de atores.",
         icon: UserRound,
         directMemoryIds: selectMemoryIds(
           memories,

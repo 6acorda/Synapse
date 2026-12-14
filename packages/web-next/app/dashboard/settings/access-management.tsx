@@ -57,40 +57,42 @@ const workspaceAccessOptions: Array<{
 }> = [
   {
     value: "model_admin",
-    label: "Models",
-    description: "Can manage model groups and workspace model policy.",
+    label: "Modelos",
+    description:
+      "Pode gerir grupos de modelos e políticas de modelos de espaço de trabalho.",
   },
   {
     value: "actor_admin",
-    label: "Actors",
-    description: "Can manage actors and actor-to-model assignments.",
+    label: "Agentes",
+    description: "Pode gerir atores e atribuições de ator a modelo.",
   },
   {
     value: "skill_admin",
-    label: "Skills",
+    label: "Habilidades",
     description:
-      "Can manage installed skills, bindings, and skill package rollout.",
+      "Pode gerenciar as habilidades instaladas, as ligações e a implantação de pacotes de habilidades.",
   },
   {
     value: "plugin_admin",
     label: "Plugins",
     description:
-      "Can manage plugin installations, mounts, and runtime approvals.",
+      "Pode gerenciar instalações de plugins, montagens e aprovações de tempo de execução.",
   },
   {
     value: "memory_admin",
-    label: "Memories",
-    description: "Can manage workspace memories and retention rules.",
+    label: "Memórias",
+    description:
+      "Pode gerir memórias do espaço de trabalho e regras de retenção.",
   },
   {
     value: "device_admin",
-    label: "Devices",
-    description: "Can manage devices, pairing, and tokens.",
+    label: "Dispositivos",
+    description: "Pode gerenciar dispositivos, pares e tokens.",
   },
   {
     value: "conversation_admin",
-    label: "Conversations",
-    description: "Can administer conversations and chat operations.",
+    label: "Conversas",
+    description: "Pode administrar conversas e operações de chat.",
   },
 ]
 
@@ -103,23 +105,25 @@ const platformAccessOptions: Array<{
     value: PLATFORM_ACCESS_KEY.SUPER_ADMIN,
     label: "Super Admin",
     description:
-      "Full platform administration across all workspaces and resources.",
+      "Administração completa da plataforma em todos os espaços de trabalho e recursos.",
   },
   {
     value: PLATFORM_ACCESS_KEY.WORKSPACE_ADMIN,
-    label: "Workspace Admin",
+    label: "Administrador de espaço de trabalho",
     description:
-      "Can operate workspace-level administration across the platform.",
+      "Pode operar administração de nível de espaço de trabalho em toda a plataforma.",
   },
   {
     value: PLATFORM_ACCESS_KEY.MODEL_ADMIN,
-    label: "Model Admin",
-    description: "Can manage platform model groups and global model policy.",
+    label: "Modelo de Admin",
+    description:
+      "Pode gerir grupos de modelos de plataforma e políticas globais de modelos.",
   },
   {
     value: PLATFORM_ACCESS_KEY.SUPPORT,
-    label: "Support",
-    description: "Operational access for troubleshooting and support work.",
+    label: "Apoio",
+    description:
+      "Acesso operacional para solução de problemas e trabalho de apoio.",
   },
 ]
 
@@ -131,11 +135,11 @@ function titleize(value: string) {
 }
 
 function formatTimestamp(value?: string) {
-  if (!value) return "Unknown"
+  if (!value) return "Desconhecido"
   try {
-    return new Date(value).toLocaleString()
+    return new Date(value).toLocaleString("pt-BR")
   } catch {
-    return "Unknown"
+    return "Desconhecido"
   }
 }
 
@@ -156,7 +160,7 @@ function UserIdentity({
   return (
     <div className="flex min-w-0 flex-col gap-1">
       <div className="truncate font-medium text-foreground">
-        {name || "Unknown user"}
+        {name || "Usuário desconhecido"}
       </div>
       <div className="truncate text-xs text-muted-foreground">
         {email || userId}
@@ -172,38 +176,42 @@ const conversationTypeOptions: Array<{
 }> = [
   {
     key: "direct",
-    label: "Direct",
-    description: "1:1 conversations in the app (non-IM).",
+    label: "Direta",
+    description: "Conversas 1:1 no aplicativo (não IM).",
   },
   {
     key: "group",
-    label: "Group",
-    description: "Group conversations in the app (non-IM).",
+    label: "Grupo",
+    description: "Conversas em grupo no aplicativo (não IM).",
   },
   {
     key: "im_direct",
-    label: "IM direct",
-    description: "1:1 conversations bridged from a third-party IM.",
+    label: "Direito IM",
+    description: "Conversas de 1 a 1 feitas a partir de um IM de terceiros.",
   },
   {
     key: "im_group",
-    label: "IM group",
-    description: "Group conversations bridged from a third-party IM.",
+    label: "Grupo de IM",
+    description:
+      "As conversas em grupo são transmitidas a partir de um intermediário de terceiros.",
   },
 ]
 
 const conversationTypePresets = [
-  { label: "All", value: CONVERSATION_TYPE_MASK_PRESETS.ALL },
+  { label: "Todos", value: CONVERSATION_TYPE_MASK_PRESETS.ALL },
   {
-    label: "Native only",
+    label: "Apenas nativos",
     value: CONVERSATION_TYPE_MASK_PRESETS.NATIVE_ONLY,
   },
   {
-    label: "IM only",
+    label: "Somente IM",
     value: CONVERSATION_TYPE_MASK_PRESETS.IM_ONLY,
   },
-  { label: "Group only", value: CONVERSATION_TYPE_MASK_PRESETS.GROUP_ONLY },
-  { label: "Direct only", value: CONVERSATION_TYPE_MASK_PRESETS.DIRECT_ONLY },
+  { label: "Somente grupos", value: CONVERSATION_TYPE_MASK_PRESETS.GROUP_ONLY },
+  {
+    label: "Somente conversas diretas",
+    value: CONVERSATION_TYPE_MASK_PRESETS.DIRECT_ONLY,
+  },
 ] as const
 
 const workspaceCapabilityPolicyFamilies: Array<{
@@ -215,19 +223,19 @@ const workspaceCapabilityPolicyFamilies: Array<{
     family: "plugin_installation",
     label: "Plugins",
     description:
-      "Default conversation types for plugin installations before any installation or grant override narrows them further.",
+      "Tipos de conversação padrão para instalações de plugins antes de qualquer instalação ou sobreposição de concessão os restringe ainda mais.",
   },
   {
     family: "installed_skill",
-    label: "Skills",
+    label: "Habilidades",
     description:
-      "Default conversation types for installed skills before any installation or grant override narrows them further.",
+      "Tipos de conversação padrão para as habilidades instaladas antes de qualquer instalação ou substituição limitá-las ainda mais.",
   },
   {
     family: "runtime_capability",
-    label: "Runtime Capabilities",
+    label: "Capacidades de execução",
     description:
-      "Default conversation types for runtimes and exposures before any runtime, exposure, or grant override narrows them further.",
+      "Tipos de conversa padrão para os ambientes de execução e recursos disponibilizados. As configurações individuais podem restringir esses tipos.",
   },
 ]
 
@@ -320,7 +328,7 @@ function WorkspaceConversationTypePolicyCard({
 
       <div className="mt-4 rounded-2xl border border-border bg-muted/20 p-4">
         <div className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-          Current default
+          Padrão atual
         </div>
         <div className="mt-2 text-sm font-medium text-foreground">
           {currentMask}
@@ -344,7 +352,7 @@ function WorkspaceConversationTypePolicyCard({
           onClick={() => void onSave(currentMask)}
           disabled={!hasChanges || saving}
         >
-          {saving ? "Saving..." : "Save default"}
+          {saving ? "Saving..." : "Salvar por padrão"}
         </Button>
       </div>
     </div>
@@ -649,7 +657,7 @@ export default function AccessManagement({
   if (!workspaceId) {
     return (
       <div className="rounded-2xl border border-dashed border-border px-4 py-10 text-sm text-muted-foreground">
-        Select a workspace before managing access.
+        Selecione um espaço de trabalho antes de gerenciar o acesso.
       </div>
     )
   }
@@ -674,10 +682,10 @@ export default function AccessManagement({
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-2xl font-semibold text-foreground">
               {mode === "workspace"
-                ? "Workspace Access"
+                ? "Acesso ao espaço de trabalho"
                 : mode === "platform"
-                  ? "Platform Access"
-                  : "Access"}
+                  ? "Acesso à plataforma"
+                  : "Acesso"}
             </h1>
             {mode !== "platform" && workspaceName ? (
               <Badge variant="secondary">{workspaceName}</Badge>
@@ -685,10 +693,10 @@ export default function AccessManagement({
           </div>
           <p className="text-sm text-muted-foreground">
             {mode === "workspace"
-              ? "Review base membership and grant extra workspace-specific access only where needed."
+              ? "Revisar a adesão à base e conceder acesso adicional específico ao espaço de trabalho apenas quando necessário."
               : mode === "platform"
-                ? "Manage rare, global platform administration access."
-                : "Review base membership, workspace access bundles, and platform administration from one place."}
+                ? "Gerenciar acesso raro e global à plataforma de administração."
+                : "Revisar a adesão à base, os pacotes de acesso ao espaço de trabalho e a administração da plataforma de um só lugar."}
           </p>
         </div>
       ) : null}
@@ -704,37 +712,38 @@ export default function AccessManagement({
           <div className="rounded-2xl border border-border bg-card px-4 py-4">
             <div className="flex items-center gap-2 text-sm font-medium text-foreground">
               <UserRound className="h-4 w-4" />
-              Base Access
+              Acesso base
             </div>
             <div className="mt-3 text-2xl font-semibold text-foreground">
               {members.length}
             </div>
             <p className="mt-1 text-sm text-muted-foreground">
-              Workspace members with standard membership access.
+              Membros do espaço de trabalho com acesso padrão.
             </p>
           </div>
           <div className="rounded-2xl border border-border bg-card px-4 py-4">
             <div className="flex items-center gap-2 text-sm font-medium text-foreground">
               <Building2 className="h-4 w-4" />
-              Workspace Extras
+              Extras de espaço de trabalho
             </div>
             <div className="mt-3 text-2xl font-semibold text-foreground">
               {workspaceAccessBindings.length}
             </div>
             <p className="mt-1 text-sm text-muted-foreground">
-              Extra workspace access bundles granted on top of membership.
+              Pacotes adicionais de acesso ao espaço de trabalho concedidos além
+              da adesão.
             </p>
           </div>
           <div className="rounded-2xl border border-border bg-card px-4 py-4">
             <div className="flex items-center gap-2 text-sm font-medium text-foreground">
               <ShieldCheck className="h-4 w-4" />
-              Platform Admin
+              Admin de plataforma
             </div>
             <div className="mt-3 text-2xl font-semibold text-foreground">
               {platformAccessBindings.length}
             </div>
             <p className="mt-1 text-sm text-muted-foreground">
-              Global access that applies beyond a single workspace.
+              Acesso global que se aplica além de um único espaço de trabalho.
             </p>
           </div>
         </section>
@@ -749,11 +758,11 @@ export default function AccessManagement({
               <div className="flex flex-col gap-2">
                 <div className="flex items-center gap-2 text-lg font-semibold text-foreground">
                   <Building2 className="h-4 w-4" />
-                  Workspace Access
+                  Acesso ao espaço de trabalho
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  Membership is the base layer. Use these extra access bundles
-                  only when someone needs more than base membership.
+                  Usar estes pacotes de acesso extras somente quando alguém
+                  precisa de mais do que uma associação base.
                 </p>
               </div>
               <Button
@@ -764,7 +773,7 @@ export default function AccessManagement({
                 <RefreshCw
                   className={cn("h-4 w-4", refreshing ? "animate-spin" : "")}
                 />
-                Refresh
+                Atualizar
               </Button>
             </div>
 
@@ -779,13 +788,13 @@ export default function AccessManagement({
                     <div className="flex flex-col gap-2">
                       <div className="flex items-center gap-2 text-base font-semibold text-foreground">
                         <Zap className="h-4 w-4" />
-                        Capability Conversation Types
+                        Capacidade Tipos de conversação
                       </div>
                       <p className="text-sm text-muted-foreground">
-                        These workspace defaults are the top-level parent for
-                        plugin installations, installed skills, and runtime
-                        capabilities. Instance overrides and grant overrides can
-                        only narrow them.
+                        Estes padrões do espaço de trabalho se aplicam a
+                        instalações de plugins, habilidades instaladas e
+                        recursos de execução. Configurações por instância e por
+                        concessão podem restringi-los.
                       </p>
                     </div>
 
@@ -822,7 +831,7 @@ export default function AccessManagement({
 
                   <div className="grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_auto]">
                     <div className="flex flex-col gap-2">
-                      <Label htmlFor="workspace-access-member">Person</Label>
+                      <Label htmlFor="workspace-access-member">Pessoa</Label>
                       <Select
                         value={workspaceAccessTargetMemberId}
                         onValueChange={setWorkspaceAccessTargetMemberId}
@@ -831,7 +840,7 @@ export default function AccessManagement({
                           id="workspace-access-member"
                           className="w-full"
                         >
-                          <SelectValue placeholder="Select a member" />
+                          <SelectValue placeholder="Selecionar um membro" />
                         </SelectTrigger>
                         <SelectContent>
                           {members.map((member) => (
@@ -846,7 +855,7 @@ export default function AccessManagement({
                     </div>
 
                     <div className="flex flex-col gap-2">
-                      <Label htmlFor="workspace-access-key">Extra access</Label>
+                      <Label htmlFor="workspace-access-key">Acesso extra</Label>
                       <Select
                         value={workspaceAccessKey}
                         onValueChange={(value) =>
@@ -857,7 +866,7 @@ export default function AccessManagement({
                           id="workspace-access-key"
                           className="w-full"
                         >
-                          <SelectValue placeholder="Select an access bundle" />
+                          <SelectValue placeholder="Selecionar um pacote de acesso" />
                         </SelectTrigger>
                         <SelectContent>
                           {workspaceAccessOptions.map((option) => (
@@ -888,7 +897,7 @@ export default function AccessManagement({
                         <Zap className="h-4 w-4" />
                         {assigningWorkspaceAccess
                           ? "Granting..."
-                          : "Grant access"}
+                          : "Acesso ao subsídio"}
                       </Button>
                     </div>
                   </div>
@@ -899,11 +908,11 @@ export default function AccessManagement({
                     <Table>
                       <TableHeader>
                         <TableRow>
-                          <TableHead>User</TableHead>
-                          <TableHead>Base Access</TableHead>
-                          <TableHead>Extra Access</TableHead>
-                          <TableHead>Granted</TableHead>
-                          <TableHead className="text-right">Action</TableHead>
+                          <TableHead>Utilizador</TableHead>
+                          <TableHead>Acesso base</TableHead>
+                          <TableHead>Acesso extra</TableHead>
+                          <TableHead>Concedido</TableHead>
+                          <TableHead className="text-right">Ação</TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
@@ -913,7 +922,8 @@ export default function AccessManagement({
                               colSpan={5}
                               className="py-10 text-center text-sm text-muted-foreground"
                             >
-                              No extra workspace access has been granted.
+                              Não foi concedido acesso adicional ao espaço de
+                              trabalho.
                             </TableCell>
                           </TableRow>
                         ) : (
@@ -957,7 +967,7 @@ export default function AccessManagement({
                                   >
                                     {revokingWorkspaceKey === key
                                       ? "Removing..."
-                                      : "Remove"}
+                                      : "Remover"}
                                   </Button>
                                 </TableCell>
                               </TableRow>
@@ -978,11 +988,11 @@ export default function AccessManagement({
             <div className="flex flex-col gap-2">
               <div className="flex items-center gap-2 text-lg font-semibold text-foreground">
                 <ShieldCheck className="h-4 w-4" />
-                Platform Access
+                Acesso à plataforma
               </div>
               <p className="text-sm text-muted-foreground">
-                Rare global administration. Most people should not need
-                platform-level access.
+                Rare administração global. A maioria das pessoas não precisa de
+                acesso a nível de plataforma.
               </p>
             </div>
 
@@ -996,7 +1006,7 @@ export default function AccessManagement({
                   <div className="flex flex-col gap-4">
                     <div className="flex flex-col gap-2">
                       <Label htmlFor="platform-access-member">
-                        Workspace member shortcut
+                        Atalho para membros do espaço de trabalho
                       </Label>
                       <Select
                         value={platformSuggestionUserId}
@@ -1009,7 +1019,7 @@ export default function AccessManagement({
                           id="platform-access-member"
                           className="w-full"
                         >
-                          <SelectValue placeholder="Pick a workspace member" />
+                          <SelectValue placeholder="Escolha um membro do espaço de trabalho" />
                         </SelectTrigger>
                         <SelectContent>
                           {members.map((member) => (
@@ -1028,7 +1038,7 @@ export default function AccessManagement({
 
                     <div className="flex flex-col gap-2">
                       <Label htmlFor="platform-access-user-id">
-                        Target user
+                        Utilizador alvo
                       </Label>
                       <Input
                         id="platform-access-user-id"
@@ -1036,13 +1046,13 @@ export default function AccessManagement({
                         onChange={(event) =>
                           setPlatformTargetUserId(event.target.value)
                         }
-                        placeholder="Paste a user UUID"
+                        placeholder="Colar um usuário UUID"
                       />
                     </div>
 
                     <div className="flex flex-col gap-2">
                       <Label htmlFor="platform-access-key">
-                        Platform access
+                        Acesso à plataforma
                       </Label>
                       <Select
                         value={platformAccessKey}
@@ -1054,7 +1064,7 @@ export default function AccessManagement({
                           id="platform-access-key"
                           className="w-full"
                         >
-                          <SelectValue placeholder="Select a platform access bundle" />
+                          <SelectValue placeholder="Selecionar um pacote de acesso à plataforma" />
                         </SelectTrigger>
                         <SelectContent>
                           {platformAccessOptions.map((option) => (
@@ -1083,7 +1093,7 @@ export default function AccessManagement({
                       <ShieldCheck className="h-4 w-4" />
                       {assigningPlatformAccess
                         ? "Granting..."
-                        : "Grant platform access"}
+                        : "Acesso à plataforma de subsídios"}
                     </Button>
                   </div>
 
@@ -1093,10 +1103,10 @@ export default function AccessManagement({
                     <Table>
                       <TableHeader>
                         <TableRow>
-                          <TableHead>User</TableHead>
-                          <TableHead>Access</TableHead>
-                          <TableHead>Source</TableHead>
-                          <TableHead className="text-right">Action</TableHead>
+                          <TableHead>Utilizador</TableHead>
+                          <TableHead>Acesso</TableHead>
+                          <TableHead>Fonte</TableHead>
+                          <TableHead className="text-right">Ação</TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
@@ -1106,7 +1116,7 @@ export default function AccessManagement({
                               colSpan={4}
                               className="py-10 text-center text-sm text-muted-foreground"
                             >
-                              No platform access has been granted.
+                              Não foi concedido acesso à plataforma.
                             </TableCell>
                           </TableRow>
                         ) : (
@@ -1132,7 +1142,7 @@ export default function AccessManagement({
                                 <TableCell>
                                   <Badge variant="outline">
                                     {managedByConfig
-                                      ? "Managed by config"
+                                      ? "Gerenciado por configuração"
                                       : titleize(assignment.source)}
                                   </Badge>
                                 </TableCell>
@@ -1152,10 +1162,10 @@ export default function AccessManagement({
                                     }
                                   >
                                     {managedByConfig
-                                      ? "Config managed"
+                                      ? "Config gerenciado"
                                       : revokingPlatformKey === key
                                         ? "Removing..."
-                                        : "Remove"}
+                                        : "Remover"}
                                   </Button>
                                 </TableCell>
                               </TableRow>
@@ -1177,11 +1187,11 @@ export default function AccessManagement({
           <div className="flex flex-col gap-2">
             <div className="flex items-center gap-2 text-lg font-semibold text-foreground">
               <UserRound className="h-4 w-4" />
-              People In This Workspace
+              Pessoas neste espaço de trabalho
             </div>
             <p className="text-sm text-muted-foreground">
-              Base membership is the default. Extra access appears only when it
-              has been granted.
+              A associação base é o padrão. O acesso extra só aparece quando foi
+              concedido.
             </p>
           </div>
 
@@ -1190,9 +1200,9 @@ export default function AccessManagement({
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>User</TableHead>
-                    <TableHead>Base Access</TableHead>
-                    <TableHead>Extra Access</TableHead>
+                    <TableHead>Utilizador</TableHead>
+                    <TableHead>Acesso base</TableHead>
+                    <TableHead>Acesso extra</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -1202,7 +1212,7 @@ export default function AccessManagement({
                         colSpan={3}
                         className="py-10 text-center text-sm text-muted-foreground"
                       >
-                        No workspace members found.
+                        Nenhum membro do espaço de trabalho encontrado.
                       </TableCell>
                     </TableRow>
                   ) : (
@@ -1230,7 +1240,7 @@ export default function AccessManagement({
                               ))
                             ) : (
                               <span className="text-sm text-muted-foreground">
-                                Base access only
+                                Apenas acesso base
                               </span>
                             )}
                           </div>

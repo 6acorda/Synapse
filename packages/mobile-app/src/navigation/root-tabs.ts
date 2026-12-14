@@ -18,25 +18,25 @@ export const ROOT_TAB_ORDER: RootTabKey[] = ["home", "chats", "contacts", "me"]
 export const ROOT_TAB_CONFIG: Record<RootTabKey, RootTabDefinition> = {
   home: {
     href: "/",
-    label: "首页",
+    label: "Início",
     activeIcon: "home",
     inactiveIcon: "home-outline",
   },
   chats: {
     href: "/chats",
-    label: "聊天",
+    label: "Conversas",
     activeIcon: "chatbubble",
     inactiveIcon: "chatbubble-outline",
   },
   contacts: {
     href: "/contacts",
-    label: "联系人",
+    label: "Contatos",
     activeIcon: "people",
     inactiveIcon: "people-outline",
   },
   me: {
     href: "/me",
-    label: "我的",
+    label: "Meus",
     activeIcon: "person",
     inactiveIcon: "person-outline",
   },

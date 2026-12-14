@@ -164,13 +164,13 @@ export function TablePreviewOverlay({
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Table preview"
+        aria-label="Pré-visualização da tabela"
         className="grid h-[100dvh] min-h-0 grid-rows-[auto_minmax(0,1fr)]"
       >
         <div className="border-b border-border bg-background/95 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-4 backdrop-blur">
           <div className="flex min-h-9 items-center justify-between gap-3">
             <div className="min-w-0 text-base font-medium text-foreground">
-              Preview
+              Prévia
             </div>
             <div className="flex items-center gap-2">
               <Tabs value={effectiveOrientation} className="items-center gap-0">
@@ -180,7 +180,7 @@ export function TablePreviewOverlay({
                     className="min-w-[6rem]"
                     onClick={() => toggleOrientation("portrait")}
                   >
-                    Portrait
+                    Reto
                     {lockedOrientation === "portrait" ? (
                       <Lock className="size-3.5" />
                     ) : null}
@@ -190,7 +190,7 @@ export function TablePreviewOverlay({
                     className="min-w-[6rem]"
                     onClick={() => toggleOrientation("landscape")}
                   >
-                    Landscape
+                    Paisagem
                     {lockedOrientation === "landscape" ? (
                       <Lock className="size-3.5" />
                     ) : null}
@@ -204,7 +204,9 @@ export function TablePreviewOverlay({
                 onClick={onClose}
               >
                 <X className="size-5" />
-                <span className="sr-only">Close table preview</span>
+                <span className="sr-only">
+                  Fechar pré-visualização da tabela
+                </span>
               </button>
             </div>
           </div>

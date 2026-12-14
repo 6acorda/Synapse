@@ -39,7 +39,8 @@ export default function InstalledList() {
 
   const handleUninstall = async (installId: string) => {
     if (!workspaceId) return
-    if (!confirm("Are you sure you want to uninstall this plugin?")) return
+    if (!confirm("Tens a certeza de que queres desinstalar este plugin?"))
+      return
     await uninstallPlugin(workspaceId, installId)
   }
 
@@ -67,7 +68,7 @@ export default function InstalledList() {
   if (loadingInstalled) {
     return (
       <div className="py-12 text-center text-muted-foreground">
-        Loading installed plugins...
+        Carregar plugins instalados...
       </div>
     )
   }
@@ -75,9 +76,11 @@ export default function InstalledList() {
   if (installations.length === 0) {
     return (
       <div className="py-12 text-center">
-        <p className="text-muted-foreground">No plugins installed yet.</p>
+        <p className="text-muted-foreground">
+          Não há plugins instalados ainda.
+        </p>
         <p className="mt-1 text-sm text-muted-foreground">
-          Browse the Marketplace to find plugins.
+          Explore o mercado para encontrar plugins.
         </p>
       </div>
     )
@@ -125,7 +128,7 @@ export default function InstalledList() {
                         className="gap-1 border-amber-500/30 text-xs text-amber-400"
                       >
                         <AlertTriangle className="h-3 w-3" />
-                        Config Required
+                        Requisito de configuração
                       </Badge>
                     ) : null}
                   </div>
@@ -138,7 +141,7 @@ export default function InstalledList() {
                   <p className="text-xs text-muted-foreground">
                     {install.orgDisplayName
                       ? `${install.orgDisplayName} · v${install.pluginVersion}`
-                      : `Version ${install.pluginVersion}`}
+                      : `Versão ${install.pluginVersion}`}
                   </p>
                 </div>
               </div>

@@ -142,7 +142,7 @@ export default function SetupWizardDialog({
       <DialogContent className="max-w-md border-gray-200 bg-white ring-1 ring-gray-200 dark:border-white/10 dark:bg-gray-900 dark:ring-white/10">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            Setup {plugin.displayName}
+            Configuração {plugin.displayName}
           </DialogTitle>
         </DialogHeader>
 
@@ -187,7 +187,7 @@ export default function SetupWizardDialog({
                 variant="outline"
                 className="border-gray-200 text-xs text-muted-foreground dark:border-white/10"
               >
-                Optional
+                Opcional
               </Badge>
             ) : null}
 
@@ -213,7 +213,7 @@ export default function SetupWizardDialog({
                   </div>
                   <Input
                     type={isSensitive ? "password" : "text"}
-                    placeholder={`Enter ${field}...`}
+                    placeholder={`Digite ${field} ...`}
                     value={stepValues[field] || ""}
                     onChange={(e) => handleFieldChange(field, e.target.value)}
                     className={`bg-white ring-1 ring-gray-200 dark:bg-gray-900 dark:ring-white/10 ${error ? "border-red-500/50" : "border-gray-200 dark:border-white/10"}`}
@@ -229,7 +229,7 @@ export default function SetupWizardDialog({
               <div className="space-y-1.5 rounded-lg border border-gray-200 bg-gray-50 p-3 dark:border-white/10 dark:bg-white/5">
                 <div className="flex items-center gap-1.5 text-xs font-medium text-blue-400">
                   <HelpCircle className="h-3.5 w-3.5" />
-                  Help
+                  Ajuda
                 </div>
                 {step.helpText ? (
                   <p className="text-xs text-muted-foreground">
@@ -243,7 +243,7 @@ export default function SetupWizardDialog({
                     rel="noopener noreferrer"
                     className="flex items-center gap-1 text-xs text-blue-400 hover:text-blue-300"
                   >
-                    Open documentation <ExternalLink className="h-3 w-3" />
+                    Documentação aberta <ExternalLink className="h-3 w-3" />
                   </a>
                 ) : null}
               </div>
@@ -253,15 +253,19 @@ export default function SetupWizardDialog({
           {/* Actions */}
           <div className="flex gap-2 pt-2">
             <Button onClick={handleNext} disabled={saving} className="flex-1">
-              {saving ? "Saving..." : isLastStep ? "Complete Setup" : "Next"}
+              {saving
+                ? "Saving..."
+                : isLastStep
+                  ? "Configuração completa"
+                  : "Avançar"}
             </Button>
             {step.optional ? (
               <Button variant="outline" onClick={handleSkip} disabled={saving}>
-                Skip
+                Escapar
               </Button>
             ) : null}
             <Button variant="outline" onClick={onClose}>
-              Cancel
+              Cancelar
             </Button>
           </div>
         </div>

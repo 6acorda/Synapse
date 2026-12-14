@@ -53,7 +53,7 @@ function PasswordInput({
         // immediately re-hide via onBlur) and doesn't break tab flow.
         onMouseDown={(event) => event.preventDefault()}
         onClick={() => setVisible((value) => !value)}
-        aria-label={visible ? "Hide password" : "Show password"}
+        aria-label={visible ? "Esconde a senha" : "Mostrar senha"}
         aria-pressed={visible}
         tabIndex={-1}
         className="absolute end-0 top-0 flex h-9 w-9 items-center justify-center rounded-e-4xl text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none"
@@ -69,7 +69,7 @@ function PasswordInput({
           role="status"
           className="mt-1.5 text-xs text-amber-600 dark:text-amber-500"
         >
-          Caps Lock is on
+          Caps Lock está ativado
         </p>
       ) : null}
     </div>

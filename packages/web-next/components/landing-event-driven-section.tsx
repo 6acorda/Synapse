@@ -17,69 +17,72 @@ import { cn } from "@/lib/utils"
 const eventHighlights = [
   {
     icon: BellRing,
-    title: "多源触发",
-    description: "人、服务、消息和系统信号都能成为工作的入口。",
+    title: "Disparo multi-fonte",
+    description:
+      "Pessoas, serviços, mensagens e sinais do sistema podem se tornar a entrada para o trabalho.",
   },
   {
     icon: Workflow,
-    title: "自动拉起",
-    description: "事件进来后，群聊、角色和资源会自动就位。",
+    title: "Acionamento automático",
+    description:
+      "Após um evento entrar, grupos de chat, papéis e recursos serão automaticamente posicionados.",
   },
   {
     icon: AlarmClockCheck,
-    title: "持续值守",
-    description: "定时任务、Webhook 和系统状态变化都能长期运行和唤醒团队。",
+    title: "Vigília contínua",
+    description:
+      "Tarefas agendadas, Webhooks e mudanças de estado do sistema podem rodar indefinidamente e acionar a equipe.",
   },
 ] as const
 
 const eventSources = [
   {
     icon: ServerCog,
-    title: "自定义服务器推送",
-    meta: "把异常事件直接推入当前运行时。",
-    badge: "已触发",
+    title: "Impulsão personalizada do servidor",
+    meta: "Envie eventos anômalos diretamente para o ambiente de execução atual.",
+    badge: "Acionado",
     active: true,
   },
   {
     icon: MessageSquareText,
-    title: "飞书 IM 接入",
-    meta: "群消息、@ 提及和机器人指令都能接入。",
-    badge: "等待中",
+    title: "Conexão IM Feishu",
+    meta: "Mensagens do grupo, menções @ e comandos de robô podem ser integrados.",
+    badge: "Em espera",
     active: false,
   },
   {
     icon: AlarmClockCheck,
-    title: "定时触发",
-    meta: "巡检、日报和周期任务都能按时自动开始。",
-    badge: "已配置",
+    title: "Disparo agendado",
+    meta: "Inspeções, relatórios diários e tarefas periódicas podem iniciar automaticamente no horário certo.",
+    badge: "Configurado",
     active: false,
   },
 ] as const
 
 const workflowSteps = [
   {
-    title: "创建 incident 群聊",
-    meta: "系统自动拉起战情群。",
+    title: "Criar grupo de incidente",
+    meta: "O sistema levantou automaticamente o grupo de crise.",
     state: "done",
   },
   {
-    title: "拉入值班 SRE",
-    meta: "值班角色自动入场。",
+    title: "Incluir SRE de turnos",
+    meta: "O papel de turno entrou automaticamente.",
     state: "done",
   },
   {
-    title: "调用内网日志服务",
-    meta: "通过本地接入查询错误日志。",
+    title: "Chamar serviço de logs interno",
+    meta: "Consulte logs de erro através da integração local.",
     state: "active",
   },
   {
-    title: "拉入诊断角色",
-    meta: "按规则补充数据库和服务诊断角色。",
+    title: "Incluir função de diagnóstico",
+    meta: "Complete os papéis de diagnóstico de banco de dados e serviços conforme as regras.",
     state: "pending",
   },
   {
-    title: "更新共享记忆",
-    meta: "把结论和 blocker 写回共享记忆。",
+    title: "Atualizar memória compartilhada",
+    meta: "Escreva conclusões e bloqueadores na memória compartilhada.",
     state: "pending",
   },
 ] as const
@@ -97,11 +100,13 @@ export function LandingEventDrivenSection() {
         <div className="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:items-center lg:gap-14">
           <LandingReveal className="max-w-xl" x={-24}>
             <h2 className="font-display text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-              工作不一定从你开口开始，事件也能直接叫醒团队
+              O trabalho nem sempre começa com você, eventos podem acionar a
+              equipe diretamente.
             </h2>
             <p className="mt-4 text-base leading-7 text-slate-600 sm:text-lg">
-              定时任务、Webhook、IM
-              消息和系统信号都能直接进入同一套运行时，自动开群、拉人、接资源
+              Tarefas agendadas, Webhooks, mensagens IM e sinais do sistema
+              podem entrar no mesmo ambiente de execução automaticamente,
+              criando grupos, incluindo pessoas e conectando recursos.
             </p>
 
             <LandingStagger className="mt-8 space-y-4" delay={0.08}>
@@ -194,21 +199,21 @@ export function LandingEventDrivenSection() {
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <div className="text-sm font-semibold text-slate-950">
-                        自动工作流
+                        Fluxo de trabalho automático
                       </div>
                       <div className="mt-1 text-[11px] text-slate-500">
-                        当前由服务器推送触发
+                        Atualmente disparado por impulsão do servidor
                       </div>
                     </div>
                     <div className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] leading-none text-emerald-700">
-                      运行中
+                      Rodando
                     </div>
                   </div>
 
                   <div className="mt-4 rounded-[22px] border border-slate-200 bg-white/88 p-4">
                     <div className="flex items-center gap-2 text-[12px] font-medium text-slate-500">
                       <ServerCog className="size-4 text-slate-700" />
-                      PROD API / CPU 持续异常
+                      PROD API / CPU com anomalias contínuas
                     </div>
 
                     <LandingStagger

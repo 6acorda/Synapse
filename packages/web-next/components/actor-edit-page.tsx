@@ -136,16 +136,16 @@ function BasicSection({
     <div className="flex flex-col gap-4">
       <Card>
         <CardHeader>
-          <CardTitle>Core identity</CardTitle>
+          <CardTitle>Identidade central</CardTitle>
           <CardDescription>
-            Stable fields for identity, hierarchy, and permission-aware
-            behavior.
+            Campos estáveis para identidade, hierarquia e comportamento
+            consciente de permissão.
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-6">
           <FieldGroup>
             <Field>
-              <FieldLabel htmlFor="actor-name">Display name</FieldLabel>
+              <FieldLabel htmlFor="actor-name">Nome de exibição</FieldLabel>
               <Input
                 id="actor-name"
                 value={form.displayName}
@@ -161,7 +161,7 @@ function BasicSection({
 
             <FieldGroup className="md:grid md:grid-cols-2 md:gap-4">
               <Field>
-                <FieldLabel>Role</FieldLabel>
+                <FieldLabel>Função</FieldLabel>
                 <Select
                   value={form.role}
                   onValueChange={(value) =>
@@ -172,7 +172,7 @@ function BasicSection({
                   }
                 >
                   <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select a role" />
+                    <SelectValue placeholder="Selecionar um papel" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectGroup>
@@ -187,7 +187,7 @@ function BasicSection({
               </Field>
 
               <Field>
-                <FieldLabel htmlFor="actor-title">Title</FieldLabel>
+                <FieldLabel htmlFor="actor-title">Título</FieldLabel>
                 <Input
                   id="actor-title"
                   value={form.title}
@@ -197,14 +197,14 @@ function BasicSection({
                       title: event.target.value,
                     }))
                   }
-                  placeholder="Principal Researcher"
+                  placeholder="Investigador principal"
                 />
               </Field>
             </FieldGroup>
 
             <FieldGroup className="md:grid md:grid-cols-2 md:gap-4">
               <Field>
-                <FieldLabel>Reports to</FieldLabel>
+                <FieldLabel>Relatórios a</FieldLabel>
                 <Select
                   value={form.parentId || "none"}
                   onValueChange={(value) =>
@@ -215,11 +215,11 @@ function BasicSection({
                   }
                 >
                   <SelectTrigger className="w-full">
-                    <SelectValue placeholder="No manager" />
+                    <SelectValue placeholder="Sem responsável" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectGroup>
-                      <SelectItem value="none">No manager</SelectItem>
+                      <SelectItem value="none">Sem responsável</SelectItem>
                       {parentOptions
                         .filter((option) => option.id !== actor.id)
                         .map((option) => (
@@ -240,11 +240,11 @@ function BasicSection({
               >
                 <FieldContent>
                   <FieldLabel htmlFor="represent-user">
-                    Can represent user
+                    Pode representar usuário
                   </FieldLabel>
                   <FieldDescription>
-                    Hard switch. The permission system still decides what is
-                    allowed at runtime.
+                    O sistema de permissão ainda decide o que é permitido no
+                    tempo de execução.
                   </FieldDescription>
                 </FieldContent>
                 <Switch
@@ -265,10 +265,9 @@ function BasicSection({
 
       <Card>
         <CardHeader>
-          <CardTitle>Avatar and structured specialties</CardTitle>
+          <CardTitle>Avatar e especialidades estruturadas</CardTitle>
           <CardDescription>
-            Structured specialties stay machine-readable. Installable skills are
-            managed separately.
+            As especialidades estruturadas permanecem legíveis por máquina.
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-6 xl:grid-cols-[280px_minmax(0,1fr)]">
@@ -285,7 +284,7 @@ function BasicSection({
               </Avatar>
               <div className="min-w-0">
                 <div className="truncate text-sm font-medium text-foreground">
-                  {form.displayName || "Unnamed actor"}
+                  {form.displayName || "Ator não identificado"}
                 </div>
                 <div className="text-sm text-muted-foreground">
                   {form.title || titleCase(form.role)}
@@ -307,13 +306,13 @@ function BasicSection({
             {avatarUploading ? (
               <div className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
                 <Loader2 className="size-4 animate-spin" />
-                Uploading avatar...
+                Carregar avatar...
               </div>
             ) : null}
           </div>
 
           <Field>
-            <FieldLabel htmlFor="actor-specialties">Specialties</FieldLabel>
+            <FieldLabel htmlFor="actor-specialties">Especialidades</FieldLabel>
             <Textarea
               id="actor-specialties"
               rows={3}
@@ -324,9 +323,9 @@ function BasicSection({
                   specialties: event.target.value,
                 }))
               }
-              placeholder="code.review, research, incident.response"
+              placeholder="código.revisão, investigação, incidente.resposta"
             />
-            <FieldDescription>Comma or newline separated.</FieldDescription>
+            <FieldDescription>Comma ou linha nova separada.</FieldDescription>
           </Field>
         </CardContent>
       </Card>
@@ -334,16 +333,16 @@ function BasicSection({
       {actor.sourceLink ? (
         <Card>
           <CardHeader>
-            <CardTitle>Package source</CardTitle>
+            <CardTitle>Fonte do pacote</CardTitle>
             <CardDescription>
-              This actor was installed from an official package and can receive
-              upgrade notices.
+              Este ator foi instalado a partir de um pacote oficial e pode
+              receber avisos de atualização.
             </CardDescription>
           </CardHeader>
           <CardContent className="grid gap-3 text-sm md:grid-cols-2">
             <div className="rounded-2xl border border-border p-4">
               <div className="text-xs tracking-wide text-muted-foreground uppercase">
-                Source
+                Fonte
               </div>
               <div className="mt-2 font-medium text-foreground">
                 {actor.sourceLink.packageDisplayName}
@@ -351,7 +350,7 @@ function BasicSection({
             </div>
             <div className="rounded-2xl border border-border p-4">
               <div className="text-xs tracking-wide text-muted-foreground uppercase">
-                Sync status
+                Status de sincronização
               </div>
               <div className="mt-2">
                 <Badge variant="outline">
@@ -365,9 +364,10 @@ function BasicSection({
 
       <Card>
         <CardHeader>
-          <CardTitle>Current profile preview</CardTitle>
+          <CardTitle>Previsão de perfil atual</CardTitle>
           <CardDescription>
-            This is the same definition summary other surfaces currently see.
+            Este é o mesmo resumo de definição que outras superfícies vêem
+            atualmente.
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
@@ -376,11 +376,11 @@ function BasicSection({
               <Badge variant="secondary">{titleCase(form.role)}</Badge>
               <Badge variant="outline">v{actor.currentVersion}</Badge>
               {form.canRepresentUser ? (
-                <Badge variant="outline">Can represent user</Badge>
+                <Badge variant="outline">Pode representar usuário</Badge>
               ) : null}
             </div>
             <p className="text-sm text-muted-foreground">
-              {form.title || "No title set"} · Updated{" "}
+              {form.title || "Nenhum conjunto de títulos"} · Atualizado{" "}
               {formatDate(actor.updatedAt)}
             </p>
           </div>
@@ -414,7 +414,7 @@ function DocSection({
         <CardContent className="flex flex-col gap-6">
           <FieldGroup className="md:grid md:grid-cols-[minmax(0,1fr)_140px_120px] md:gap-4">
             <Field>
-              <FieldLabel>Section title</FieldLabel>
+              <FieldLabel>Título da secção</FieldLabel>
               <Input
                 value={doc.title}
                 onChange={(event) =>
@@ -427,7 +427,7 @@ function DocSection({
             </Field>
 
             <Field>
-              <FieldLabel>Visibility</FieldLabel>
+              <FieldLabel>Visibilidade</FieldLabel>
               <Select
                 value={doc.visibility}
                 onValueChange={(value) =>
@@ -453,7 +453,7 @@ function DocSection({
             </Field>
 
             <Field>
-              <FieldLabel>Priority</FieldLabel>
+              <FieldLabel>Prioridade</FieldLabel>
               <Input
                 type="number"
                 value={String(doc.priority)}
@@ -473,7 +473,7 @@ function DocSection({
             onChange={(blocks) =>
               onChange((current) => ({ ...current, content: blocks }))
             }
-            placeholder="Write this actor the way you would describe a real person."
+            placeholder="Escreva este ator da maneira que descreveria uma pessoa real."
           />
         </CardContent>
       </Card>
@@ -481,16 +481,15 @@ function DocSection({
       {isCustomDocKey(doc.key) ? (
         <Card>
           <CardHeader>
-            <CardTitle>Custom section controls</CardTitle>
+            <CardTitle>Controle de secções personalizadas</CardTitle>
             <CardDescription>
-              Remove this section if it no longer belongs in the actor
-              definition.
+              Retire esta secção se já não pertencer à definição de ator.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <Button type="button" variant="outline" onClick={onRemove}>
               <Trash2 data-icon="inline-start" />
-              Remove custom section
+              Remover a seção personalizada
             </Button>
           </CardContent>
         </Card>
@@ -534,7 +533,9 @@ export function ActorEditPage({ actorId }: { actorId: string }) {
         clientLog.error("Failed to load actor editor:", error)
         if (!cancelled) {
           toast.error(
-            error instanceof Error ? error.message : "Failed to load actor"
+            error instanceof Error
+              ? error.message
+              : "Não conseguiu carregar o ator"
           )
         }
       } finally {
@@ -556,9 +557,9 @@ export function ActorEditPage({ actorId }: { actorId: string }) {
     return [
       {
         key: BASIC_SECTION_KEY,
-        title: "Basic information",
-        subtitle: `${form.title || titleCase(form.role)} · ${splitList(form.specialties).length} specialties`,
-        badge: "core",
+        title: "Informações básicas",
+        subtitle: `${form.title || titleCase(form.role)} · ${splitList(form.specialties).length} especialidades`,
+        badge: "núcleo",
       },
       ...form.docs.map((doc) => ({
         key: doc.id,
@@ -605,10 +606,10 @@ export function ActorEditPage({ actorId }: { actorId: string }) {
             }
           : current
       )
-      toast.success("Avatar uploaded")
+      toast.success("Avatar carregado")
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Avatar upload failed"
+        error instanceof Error ? error.message : "Avatar upload falhou"
       )
     } finally {
       setAvatarUploading(false)
@@ -634,7 +635,7 @@ export function ActorEditPage({ actorId }: { actorId: string }) {
   async function saveActor() {
     if (!workspaceId || !actor || !form) return
     if (!form.displayName.trim()) {
-      toast.error("Display name is required")
+      toast.error("É necessário o nome da tela")
       return
     }
 
@@ -664,10 +665,10 @@ export function ActorEditPage({ actorId }: { actorId: string }) {
       setActors((current) =>
         current.map((item) => (item.id === saved.id ? saved : item))
       )
-      toast.success("Actor updated")
+      toast.success("Actor atualizado")
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Failed to save actor"
+        error instanceof Error ? error.message : "Não conseguiu salvar o ator"
       )
     } finally {
       setSaving(false)
@@ -678,8 +679,7 @@ export function ActorEditPage({ actorId }: { actorId: string }) {
     return (
       <div className="flex h-full items-center justify-center">
         <div className="flex items-center gap-3 text-sm text-muted-foreground">
-          <Loader2 className="size-4 animate-spin" />
-          Loading actor editor...
+          <Loader2 className="size-4 animate-spin" />A editora de actores...
         </div>
       </div>
     )
@@ -690,16 +690,16 @@ export function ActorEditPage({ actorId }: { actorId: string }) {
       <div className="flex h-full items-center justify-center p-6">
         <Card className="max-w-lg">
           <CardHeader>
-            <CardTitle>Actor not found</CardTitle>
+            <CardTitle>Ator não encontrado</CardTitle>
             <CardDescription>
-              This actor is unavailable in the current workspace.
+              Este ator não está disponível no espaço de trabalho atual.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <Button asChild variant="outline">
               <Link href="/dashboard/contacts">
                 <ArrowLeft data-icon="inline-start" />
-                Back to contacts
+                Voltamos aos contactos
               </Link>
             </Button>
           </CardContent>
@@ -737,7 +737,7 @@ export function ActorEditPage({ actorId }: { actorId: string }) {
                 <Badge variant="secondary">{titleCase(form.role)}</Badge>
               </div>
               <div className="mt-1 text-sm text-muted-foreground">
-                {form.title || "No title set"}
+                {form.title || "Nenhum conjunto de títulos"}
               </div>
               <div className="mt-2 line-clamp-2 text-sm break-all text-muted-foreground">
                 {currentSummary}
@@ -749,13 +749,13 @@ export function ActorEditPage({ actorId }: { actorId: string }) {
             <Button asChild variant="outline" size="sm">
               <Link href="/dashboard/contacts">
                 <ArrowLeft data-icon="inline-start" />
-                Back
+                Voltar
               </Link>
             </Button>
             <Button asChild variant="outline" size="sm">
               <Link href={`/dashboard/actors/${actor.id}/history`}>
                 <History data-icon="inline-start" />
-                History
+                Histórico
               </Link>
             </Button>
             <Button
@@ -764,7 +764,7 @@ export function ActorEditPage({ actorId }: { actorId: string }) {
               onClick={() => setCreateDocDialogOpen(true)}
             >
               <Plus data-icon="inline-start" />
-              Add doc
+              Adicionar doc
             </Button>
           </div>
         </div>
@@ -773,7 +773,7 @@ export function ActorEditPage({ actorId }: { actorId: string }) {
           <div className="flex w-full max-w-full min-w-0 flex-col gap-6">
             <div className="flex flex-col gap-2">
               <div className="px-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                Structure
+                Estrutura
               </div>
               {sectionItems
                 .filter((item) => item.key === BASIC_SECTION_KEY)
@@ -856,17 +856,17 @@ export function ActorEditPage({ actorId }: { actorId: string }) {
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <h1 className="text-2xl font-semibold text-foreground">
-                    {selectedDoc ? selectedDoc.title : "Edit actor"}
+                    {selectedDoc ? selectedDoc.title : "Edição de ator"}
                   </h1>
                   <Badge variant="outline">v{actor.currentVersion}</Badge>
                   {avatarUploading ? (
-                    <Badge variant="outline">Uploading avatar</Badge>
+                    <Badge variant="outline">Carregar avatar</Badge>
                   ) : null}
                 </div>
                 <p className="mt-2 text-sm text-muted-foreground">
                   {selectedDoc
-                    ? "Narrative sections participate directly in context construction."
-                    : "Structured fields define identity, hierarchy, and hard switches."}
+                    ? "As seções narrativas participam diretamente da construção do contexto."
+                    : "Os campos estruturados definem a identidade, a hierarquia e os interruptores rígidos."}
                 </p>
               </div>
 
@@ -879,7 +879,7 @@ export function ActorEditPage({ actorId }: { actorId: string }) {
                 ) : (
                   <Save data-icon="inline-start" />
                 )}
-                Save changes
+                Salvar alterações
               </Button>
             </div>
           </div>

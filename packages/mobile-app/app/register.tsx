@@ -23,17 +23,19 @@ export default function RegisterScreen() {
 
   async function handleRegister() {
     if (!name.trim() || !email.trim() || !password) {
-      setError("请完整填写昵称、邮箱和密码。")
+      setError("Por favor, preencha completamente o apelido, e-mail e senha.")
       return
     }
 
     if (password.length < 8) {
-      setError("密码至少需要 8 位。")
+      setError("A senha deve ter pelo menos 8 caracteres.")
       return
     }
 
     if (!acceptedPolicy) {
-      setError("请先勾选隐私政策与用户协议。")
+      setError(
+        "Aceite os termos de uso e a política de privacidade para continuar."
+      )
       return
     }
 
@@ -44,7 +46,12 @@ export default function RegisterScreen() {
       await signUp(name.trim(), email.trim(), password)
       router.replace("/")
     } catch (nextError) {
-      setError(getAuthErrorMessage(nextError, "注册失败，请检查填写信息。"))
+      setError(
+        getAuthErrorMessage(
+          nextError,
+          "Não foi possível criar a conta. Confira os dados informados."
+        )
+      )
     } finally {
       setSubmitting(false)
     }
@@ -63,20 +70,20 @@ export default function RegisterScreen() {
             style={styles.logoImage}
             contentFit="contain"
           />
-          <Text style={styles.appName}>注册 {APP_NAME}</Text>
+          <Text style={styles.appName}>Criar conta {APP_NAME}</Text>
         </View>
 
         <View style={styles.formSection}>
           <Field
-            label="昵称"
-            placeholder="请输入你的名字"
+            label="Apelido"
+            placeholder="Digite seu nome"
             autoCorrect={false}
             value={name}
             onChangeText={setName}
           />
           <EmailField
-            label="邮箱"
-            placeholder="请输入邮箱"
+            label="E-mail"
+            placeholder="Informe seu e-mail"
             autoCapitalize="none"
             keyboardType="email-address"
             autoCorrect={false}
@@ -86,8 +93,8 @@ export default function RegisterScreen() {
             onChangeText={setEmail}
           />
           <Field
-            label="密码"
-            placeholder="至少 8 位密码"
+            label="Senha"
+            placeholder="Pelo menos 8 caracteres de senha"
             secureTextEntry
             autoComplete="password-new"
             textContentType="newPassword"
@@ -115,25 +122,26 @@ export default function RegisterScreen() {
               ) : null}
             </View>
             <Text style={styles.policyText}>
-              我已阅读并同意
-              <Text style={styles.policyLink}>《用户协议》</Text>和
-              <Text style={styles.policyLink}>《隐私政策》</Text>
+              Li e aceito os{" "}
+              <Text style={styles.policyLink}>Termos de uso</Text>
+              {" e a "}
+              <Text style={styles.policyLink}>Política de privacidade</Text>
             </Text>
           </Pressable>
 
           {error ? <Text style={styles.errorText}>{error}</Text> : null}
 
           <Button
-            label={submitting ? "注册中..." : "注册"}
+            label={submitting ? "Criando conta…" : "Criar conta"}
             onPress={() => void handleRegister()}
             disabled={submitting}
           />
 
           <View style={styles.footerRow}>
-            <Text style={styles.footerLabel}>已有账号？</Text>
+            <Text style={styles.footerLabel}>Já tem uma conta?</Text>
             <Link href="/login" asChild>
               <Pressable>
-                <Text style={styles.footerLink}>去登录</Text>
+                <Text style={styles.footerLink}>Entrar</Text>
               </Pressable>
             </Link>
           </View>

@@ -92,8 +92,8 @@ const EMPTY_FORM: EventSourceFormState = {
 }
 
 function formatDateTime(value?: string) {
-  if (!value) return "Never"
-  return new Date(value).toLocaleString()
+  if (!value) return "Nunca"
+  return new Date(value).toLocaleString("pt-BR")
 }
 
 function eventSourceStatusVariant(status: EventSourceStatus) {
@@ -137,7 +137,7 @@ function occurrenceSummary(occurrence: AutomationOccurrence) {
 
   const payloadKeys = Object.keys(occurrence.payload || {})
   if (payloadKeys.length === 0) {
-    return "No payload fields"
+    return "Nenhum campo nos dados recebidos"
   }
 
   return payloadKeys.slice(0, 6).join(", ")
@@ -170,7 +170,7 @@ function sourceModeLabel(mode: EventSourceMode) {
 function integrationProviderLabel(provider?: AutomationIntegrationProvider) {
   if (provider === "github") return "GitHub"
   if (provider === "gitlab") return "GitLab"
-  return "Integration"
+  return "Integração"
 }
 
 function sourceProviderLabel(source: AutomationEventSource) {
@@ -338,17 +338,17 @@ export default function EventSourcesPage() {
 
     if (integrationProvider) {
       if (!formState.installationId) {
-        toast.error("Select an installed integration first")
+        toast.error("Selecione primeiro uma integração instalada")
         return
       }
       if (!formState.targetId.trim()) {
         toast.error(
-          `Enter the ${integrationProvider === "github" ? "repository" : "project"} to watch`
+          `Digite o ${integrationProvider === "github" ? "repository" : "project"} para assistir`
         )
         return
       }
       if (formState.selectedIntegrationSourceKeys.length === 0) {
-        toast.error("Select at least one event source")
+        toast.error("Selecione pelo menos uma fonte de eventos")
         return
       }
 
@@ -362,7 +362,7 @@ export default function EventSourcesPage() {
           targetLabel: formState.targetLabel,
           sourceKeys: formState.selectedIntegrationSourceKeys,
         })
-        toast.success("Integration event sources saved")
+        toast.success("Fontes de eventos da integração salvas")
         setCreateDialogOpen(false)
         setFormState(EMPTY_FORM)
         await reloadSources()
@@ -371,7 +371,7 @@ export default function EventSourcesPage() {
         toast.error(
           error instanceof Error
             ? error.message
-            : "Failed to create integration event sources"
+            : "Falha ao criar fontes de eventos da integração"
         )
       } finally {
         setSavingSource(false)
@@ -385,12 +385,12 @@ export default function EventSourcesPage() {
     const providerRef = formState.providerRef.trim()
 
     if (!name || !description) {
-      toast.error("Name and description are required")
+      toast.error("Nome e descrição são obrigatórios")
       return
     }
 
     if (formState.mode === "webhook" && !providerRef) {
-      toast.error("This provider requires providerRef")
+      toast.error("Este provedor requer providerRef")
       return
     }
 
@@ -413,14 +413,16 @@ export default function EventSourcesPage() {
           "example payload"
         ),
       })
-      toast.success("Event source saved")
+      toast.success("Fonte de evento salva")
       setCreateDialogOpen(false)
       setFormState(EMPTY_FORM)
       await reloadSources()
     } catch (error) {
       clientLog.error("Failed to create automation event source:", error)
       toast.error(
-        error instanceof Error ? error.message : "Failed to create event source"
+        error instanceof Error
+          ? error.message
+          : "Falha ao criar fonte de evento"
       )
     } finally {
       setSavingSource(false)
@@ -436,7 +438,7 @@ export default function EventSourcesPage() {
     setSavingSource(true)
     try {
       await api.updateAutomationEventSource(workspaceId, source.id, { status })
-      toast.success(`Event source marked ${status}`)
+      toast.success(`Fonte de evento marcada como ${status}`)
       await reloadSources()
       if (selectedSourceId === source.id) {
         await reloadOccurrences(source.id)
@@ -444,7 +446,9 @@ export default function EventSourcesPage() {
     } catch (error) {
       clientLog.error("Failed to update event source:", error)
       toast.error(
-        error instanceof Error ? error.message : "Failed to update event source"
+        error instanceof Error
+          ? error.message
+          : "Falha ao atualizar fonte de evento"
       )
     } finally {
       setSavingSource(false)
@@ -455,7 +459,7 @@ export default function EventSourcesPage() {
     if (!workspaceId) return
     if (
       !window.confirm(
-        `Archive event source "${source.name}"? Existing subscriptions will be paused.`
+        `Arquivar fonte de evento &quot;${source.name}&quot;? As assinaturas existentes serão suspensas.`
       )
     ) {
       return
@@ -464,14 +468,14 @@ export default function EventSourcesPage() {
     setSavingSource(true)
     try {
       await api.archiveAutomationEventSource(workspaceId, source.id)
-      toast.success("Event source archived")
+      toast.success("Fonte de evento arquivada")
       await reloadSources()
     } catch (error) {
       clientLog.error("Failed to archive event source:", error)
       toast.error(
         error instanceof Error
           ? error.message
-          : "Failed to archive event source"
+          : "Falha ao arquivar fonte de evento"
       )
     } finally {
       setSavingSource(false)
@@ -481,7 +485,8 @@ export default function EventSourcesPage() {
   if (!workspaceId) {
     return (
       <div className="px-4 pt-6 pb-6 text-sm text-muted-foreground lg:px-6">
-        Select a workspace to manage automation event sources.
+        Selecione um espaço de trabalho para gerenciar fontes de eventos de
+        automação.
       </div>
     )
   }
@@ -491,12 +496,12 @@ export default function EventSourcesPage() {
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            Event Sources
+            Fontes de Eventos
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Register durable event definitions for{" "}
-            {workspaceName || "this workspace"}, inspect their lifecycle, and
-            review every reported occurrence.
+            Registre definições de eventos duráveis para{" "}
+            {workspaceName || "este espaço de trabalho"}, inspecione seu ciclo
+            de vida e revise cada ocorrência relatada.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -510,11 +515,11 @@ export default function EventSourcesPage() {
               className={cn(loadingSources && "animate-spin")}
               data-icon="inline-start"
             />
-            Refresh
+            Atualizar
           </Button>
           <Button type="button" onClick={() => setCreateDialogOpen(true)}>
             <Plus data-icon="inline-start" />
-            Create Source
+            Criar Fonte
           </Button>
         </div>
       </div>
@@ -524,10 +529,10 @@ export default function EventSourcesPage() {
           <AppCardHeader className="gap-4">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <AppCardTitle>Registered Sources</AppCardTitle>
+                <AppCardTitle>Fontes Registradas</AppCardTitle>
                 <AppCardDescription>
-                  Active, deprecated, disabled, and archived sources stay
-                  discoverable for auditability.
+                  Fontes ativas, descontinuadas, desativadas e arquivadas
+                  permanecem descobritíveis para auditoria.
                 </AppCardDescription>
               </div>
               <Badge variant="outline">{sources.length}</Badge>
@@ -536,7 +541,7 @@ export default function EventSourcesPage() {
               <Input
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search by name, key, provider..."
+                placeholder="Pesquisar por nome, chave, provedor..."
               />
               <div className="grid gap-3 sm:grid-cols-2">
                 <Select
@@ -549,11 +554,11 @@ export default function EventSourcesPage() {
                     <SelectValue placeholder="Status" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">All statuses</SelectItem>
-                    <SelectItem value="active">Active</SelectItem>
-                    <SelectItem value="deprecated">Deprecated</SelectItem>
-                    <SelectItem value="disabled">Disabled</SelectItem>
-                    <SelectItem value="archived">Archived</SelectItem>
+                    <SelectItem value="all">Todos os status</SelectItem>
+                    <SelectItem value="active">Ativo</SelectItem>
+                    <SelectItem value="deprecated">Descontinuado</SelectItem>
+                    <SelectItem value="disabled">Desativado</SelectItem>
+                    <SelectItem value="archived">Arquivado</SelectItem>
                   </SelectContent>
                 </Select>
                 <Select
@@ -563,11 +568,11 @@ export default function EventSourcesPage() {
                   }
                 >
                   <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Provider" />
+                    <SelectValue placeholder="Provedor" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">All providers</SelectItem>
-                    <SelectItem value="integration">Integration</SelectItem>
+                    <SelectItem value="all">Todos os provedores</SelectItem>
+                    <SelectItem value="integration">Integração</SelectItem>
                     <SelectItem value="internal">Internal</SelectItem>
                     <SelectItem value="webhook">Webhook</SelectItem>
                   </SelectContent>
@@ -578,11 +583,11 @@ export default function EventSourcesPage() {
           <AppCardContent className="flex flex-col gap-3">
             {loadingSources ? (
               <div className="rounded-[22px] border border-dashed border-border px-4 py-10 text-center text-sm text-muted-foreground">
-                Loading event sources...
+                Carregando fontes de eventos...
               </div>
             ) : filteredSources.length === 0 ? (
               <div className="rounded-[22px] border border-dashed border-border px-4 py-10 text-center text-sm text-muted-foreground">
-                No event sources match the current filters.
+                Nenhuma fonte de evento corresponde aos filtros atuais.
               </div>
             ) : (
               filteredSources.map((source) => {
@@ -630,13 +635,13 @@ export default function EventSourcesPage() {
                     </p>
                     {source.recommendedUsage ? (
                       <p className="mt-2 line-clamp-2 text-xs text-muted-foreground/80">
-                        Suggested use: {source.recommendedUsage}
+                        Uso sugerido: {source.recommendedUsage}
                       </p>
                     ) : null}
                     <div className="mt-3 flex flex-wrap gap-2 text-xs text-muted-foreground">
-                      <span>Updated {formatDateTime(source.updatedAt)}</span>
+                      <span>Atualizado {formatDateTime(source.updatedAt)}</span>
                       <span>
-                        Last event {formatDateTime(source.lastTriggeredAt)}
+                        Último evento {formatDateTime(source.lastTriggeredAt)}
                       </span>
                     </div>
                   </button>
@@ -678,7 +683,7 @@ export default function EventSourcesPage() {
                           }
                           disabled={savingSource}
                         >
-                          Activate
+                          Ativar
                         </Button>
                       ) : null}
                       {selectedSource.status !== "deprecated" ? (
@@ -694,7 +699,7 @@ export default function EventSourcesPage() {
                           }
                           disabled={savingSource}
                         >
-                          Deprecate
+                          Descontinuar
                         </Button>
                       ) : null}
                       {selectedSource.status !== "disabled" ? (
@@ -707,7 +712,7 @@ export default function EventSourcesPage() {
                           }
                           disabled={savingSource}
                         >
-                          Disable
+                          Desativar
                         </Button>
                       ) : null}
                       {selectedSource.status !== "archived" ? (
@@ -721,7 +726,7 @@ export default function EventSourcesPage() {
                           disabled={savingSource}
                         >
                           <Archive data-icon="inline-start" />
-                          Archive
+                          Arquivar
                         </Button>
                       ) : null}
                     </div>
@@ -730,23 +735,25 @@ export default function EventSourcesPage() {
                 <AppCardContent className="grid gap-6 xl:grid-cols-3">
                   <div className="rounded-[22px] border border-border/70 bg-muted/20 p-4">
                     <div className="text-sm font-medium text-foreground">
-                      Identity
+                      Identidade
                     </div>
                     <dl className="mt-3 grid gap-3 text-sm">
                       <div>
-                        <dt className="text-muted-foreground">Provider</dt>
+                        <dt className="text-muted-foreground">Provedor</dt>
                         <dd className="font-medium text-foreground">
                           {sourceProviderLabel(selectedSource)}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-muted-foreground">Provider ref</dt>
+                        <dt className="text-muted-foreground">
+                          Ref do provedor
+                        </dt>
                         <dd className="font-medium text-foreground">
                           {selectedSource.providerKind === "integration"
                             ? selectedSource.integration?.targetLabel ||
                               selectedSource.integration?.targetId ||
-                              "None"
-                            : selectedSource.providerRef || "None"}
+                              "Nenhum"
+                            : selectedSource.providerRef || "Nenhum"}
                         </dd>
                       </div>
                       {selectedSource.providerKind === "integration" &&
@@ -767,20 +774,22 @@ export default function EventSourcesPage() {
                         </>
                       ) : null}
                       <div>
-                        <dt className="text-muted-foreground">Source key</dt>
+                        <dt className="text-muted-foreground">
+                          Chave da fonte
+                        </dt>
                         <dd className="font-medium text-foreground">
                           {selectedSource.sourceKey}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-muted-foreground">Created</dt>
+                        <dt className="text-muted-foreground">Criado</dt>
                         <dd className="font-medium text-foreground">
                           {formatDateTime(selectedSource.createdAt)}
                         </dd>
                       </div>
                       <div>
                         <dt className="text-muted-foreground">
-                          Last triggered
+                          Último acionado
                         </dt>
                         <dd className="font-medium text-foreground">
                           {formatDateTime(selectedSource.lastTriggeredAt)}
@@ -790,21 +799,21 @@ export default function EventSourcesPage() {
                   </div>
                   <div className="rounded-[22px] border border-border/70 bg-muted/20 p-4">
                     <div className="text-sm font-medium text-foreground">
-                      Suggested Usage
+                      Uso Sugerido
                     </div>
                     <p className="mt-3 text-sm whitespace-pre-wrap text-muted-foreground">
                       {selectedSource.recommendedUsage ||
-                        "No suggested usage guidance provided for this source."}
+                        "Nenhuma orientação de uso sugerida fornecida para esta fonte."}
                     </p>
                   </div>
                   <div className="rounded-[22px] border border-border/70 bg-muted/20 p-4">
                     <div className="text-sm font-medium text-foreground">
-                      Contract
+                      Contrato
                     </div>
                     <div className="mt-3 grid gap-4">
                       <div>
                         <div className="text-xs tracking-wide text-muted-foreground uppercase">
-                          Payload schema
+                          Esquema do payload
                         </div>
                         <pre className="mt-2 overflow-x-auto rounded-2xl bg-background px-3 py-3 text-xs">
                           {serializeJson(selectedSource.payloadSchema)}
@@ -812,7 +821,7 @@ export default function EventSourcesPage() {
                       </div>
                       <div>
                         <div className="text-xs tracking-wide text-muted-foreground uppercase">
-                          Example payload
+                          Exemplo de payload
                         </div>
                         <pre className="mt-2 overflow-x-auto rounded-2xl bg-background px-3 py-3 text-xs">
                           {serializeJson(selectedSource.examplePayload)}
@@ -827,10 +836,10 @@ export default function EventSourcesPage() {
                 <AppCardHeader className="gap-3">
                   <div className="flex items-center justify-between gap-3">
                     <div>
-                      <AppCardTitle>History</AppCardTitle>
+                      <AppCardTitle>Histórico</AppCardTitle>
                       <AppCardDescription>
-                        Every reported occurrence is stored even if no trigger
-                        subscribed to it.
+                        Todas as ocorrências relatadas são armazenadas, mesmo se
+                        nenhum gatilho estiver assinado a ela.
                       </AppCardDescription>
                     </div>
                     <Button
@@ -844,18 +853,19 @@ export default function EventSourcesPage() {
                         className={cn(loadingOccurrences && "animate-spin")}
                         data-icon="inline-start"
                       />
-                      Refresh
+                      Atualizar
                     </Button>
                   </div>
                 </AppCardHeader>
                 <AppCardContent className="flex flex-col gap-4">
                   {loadingOccurrences ? (
                     <div className="rounded-[22px] border border-dashed border-border px-4 py-10 text-center text-sm text-muted-foreground">
-                      Loading history...
+                      Carregando histórico...
                     </div>
                   ) : occurrences.length === 0 ? (
                     <div className="rounded-[22px] border border-dashed border-border px-4 py-10 text-center text-sm text-muted-foreground">
-                      No occurrences recorded for this event source yet.
+                      Nenhuma ocorrência registrada para esta fonte de evento
+                      ainda.
                     </div>
                   ) : (
                     occurrences.map((occurrence, index) => (
@@ -902,7 +912,7 @@ export default function EventSourcesPage() {
                           </div>
                           <div>
                             <div className="text-xs tracking-wide text-muted-foreground uppercase">
-                              Source snapshot
+                              Instantâneo da fonte
                             </div>
                             <pre className="mt-2 overflow-x-auto rounded-2xl bg-muted/30 px-3 py-3 text-xs">
                               {serializeJson(occurrence.sourceSnapshot)}
@@ -921,7 +931,8 @@ export default function EventSourcesPage() {
           ) : (
             <AppCard variant="panel">
               <AppCardContent className="py-16 text-center text-sm text-muted-foreground">
-                Select an event source to inspect its definition and history.
+                Selecione uma fonte de evento para inspecionar sua definição e
+                histórico.
               </AppCardContent>
             </AppCard>
           )}
@@ -931,12 +942,13 @@ export default function EventSourcesPage() {
       <Dialog open={createDialogOpen} onOpenChange={setCreateDialogOpen}>
         <DialogContent className="max-w-3xl">
           <DialogHeader>
-            <DialogTitle>Create Event Source</DialogTitle>
+            <DialogTitle>Criar Fonte de Evento</DialogTitle>
             <DialogDescription>
-              Register a durable event definition. Internal and generic webhook
-              sources are configured manually. GitHub and GitLab sources reuse
-              an installed official MCP credential, but events still arrive
-              through the platform's official webhook APIs.
+              Registre uma definição de evento durável. Fontes de webhook
+              internas e genéricas são configuradas manualmente. Fontes do
+              GitHub e GitLab reutilizam credenciais oficiais MCP instaladas,
+              mas os eventos ainda chegam através das APIs de webhook oficiais
+              da plataforma.
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4">
@@ -946,7 +958,7 @@ export default function EventSourcesPage() {
                   className="text-sm font-medium text-foreground"
                   htmlFor="event-source-provider-kind"
                 >
-                  Provider
+                  Provedor
                 </label>
                 <Select
                   value={formState.mode}
@@ -961,7 +973,7 @@ export default function EventSourcesPage() {
                     id="event-source-provider-kind"
                     className="w-full"
                   >
-                    <SelectValue placeholder="Select provider" />
+                    <SelectValue placeholder="Selecione o provedor" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="github">GitHub</SelectItem>
@@ -977,7 +989,7 @@ export default function EventSourcesPage() {
                     className="text-sm font-medium text-foreground"
                     htmlFor="event-source-installation"
                   >
-                    Installed integration
+                    Integração instalada
                   </label>
                   <Select
                     value={formState.installationId}
@@ -993,7 +1005,7 @@ export default function EventSourcesPage() {
                       className="w-full"
                     >
                       <SelectValue
-                        placeholder={`Select a ${sourceModeLabel(formState.mode)} installation`}
+                        placeholder={`Selecione uma instalação ${sourceModeLabel(formState.mode)}`}
                       />
                     </SelectTrigger>
                     <SelectContent>
@@ -1012,8 +1024,8 @@ export default function EventSourcesPage() {
                         )
                       ) : (
                         <SelectItem value="__none" disabled>
-                          No active {sourceModeLabel(formState.mode)}{" "}
-                          installation found
+                          Nenhuma ativa encontrada{" "}
+                          {sourceModeLabel(formState.mode)} instalação
                         </SelectItem>
                       )}
                     </SelectContent>
@@ -1025,7 +1037,7 @@ export default function EventSourcesPage() {
                     className="text-sm font-medium text-foreground"
                     htmlFor="event-source-provider-ref"
                   >
-                    Provider ref
+                    Ref do provedor
                   </label>
                   <Input
                     id="event-source-provider-ref"
@@ -1038,8 +1050,8 @@ export default function EventSourcesPage() {
                     }
                     placeholder={
                       formState.mode === "webhook"
-                        ? "Webhook endpoint ID"
-                        : "Optional provider reference"
+                        ? "ID do endpoint de webhook"
+                        : "Referência opcional ao provedor"
                     }
                   />
                 </div>
@@ -1055,8 +1067,8 @@ export default function EventSourcesPage() {
                       htmlFor="event-source-target-id"
                     >
                       {integrationProvider === "github"
-                        ? "Repository"
-                        : "Project"}
+                        ? "Repositório"
+                        : "Projeto"}
                     </label>
                     <Input
                       id="event-source-target-id"
@@ -1069,8 +1081,8 @@ export default function EventSourcesPage() {
                       }
                       placeholder={
                         integrationProvider === "github"
-                          ? "owner/repo"
-                          : "group/project"
+                          ? "proprietário/repositório"
+                          : "grupo/projeto"
                       }
                     />
                   </div>
@@ -1079,7 +1091,7 @@ export default function EventSourcesPage() {
                       className="text-sm font-medium text-foreground"
                       htmlFor="event-source-target-label"
                     >
-                      Display label
+                      Rótulo de exibição
                     </label>
                     <Input
                       id="event-source-target-label"
@@ -1090,14 +1102,14 @@ export default function EventSourcesPage() {
                           targetLabel: event.target.value,
                         }))
                       }
-                      placeholder="Optional custom label"
+                      placeholder="Rótulo personalizado opcional"
                     />
                   </div>
                 </div>
 
                 <div className="grid gap-2">
                   <label className="text-sm font-medium text-foreground">
-                    Event definitions
+                    Definições de evento
                   </label>
                   <div className="grid gap-3">
                     {availableIntegrationDefinitions.map((definition) => {
@@ -1152,10 +1164,10 @@ export default function EventSourcesPage() {
                 </div>
 
                 <div className="rounded-[22px] border border-border/70 bg-muted/20 px-4 py-3 text-sm text-muted-foreground">
-                  Synapse will create one durable event source and one official
-                  platform webhook per selected definition. Incoming events
-                  still use GitHub/GitLab official webhook delivery, not the MCP
-                  server.
+                  O Synapse criará uma fonte de eventos durável e um webhook
+                  oficial da plataforma por definição selecionada. Eventos
+                  recebidos ainda usam a entrega de webhook oficial do
+                  GitHub/GitLab, não o servidor MCP.
                 </div>
               </>
             ) : (
@@ -1165,7 +1177,7 @@ export default function EventSourcesPage() {
                     className="text-sm font-medium text-foreground"
                     htmlFor="event-source-name"
                   >
-                    Name
+                    Nome
                   </label>
                   <Input
                     id="event-source-name"
@@ -1176,7 +1188,7 @@ export default function EventSourcesPage() {
                         name: event.target.value,
                       }))
                     }
-                    placeholder="Device Online"
+                    placeholder="Dispositivo online"
                   />
                 </div>
 
@@ -1185,7 +1197,7 @@ export default function EventSourcesPage() {
                     className="text-sm font-medium text-foreground"
                     htmlFor="event-source-description"
                   >
-                    Description
+                    Descrição
                   </label>
                   <Textarea
                     id="event-source-description"
@@ -1196,7 +1208,7 @@ export default function EventSourcesPage() {
                         description: event.target.value,
                       }))
                     }
-                    placeholder="Explain when the event fires and what the payload means."
+                    placeholder="Explique quando o evento é disparado e o que significa o payload."
                     rows={4}
                   />
                 </div>
@@ -1206,7 +1218,7 @@ export default function EventSourcesPage() {
                     className="text-sm font-medium text-foreground"
                     htmlFor="event-source-recommended-usage"
                   >
-                    Suggested usage
+                    Uso sugerido
                   </label>
                   <Textarea
                     id="event-source-recommended-usage"
@@ -1217,7 +1229,7 @@ export default function EventSourcesPage() {
                         recommendedUsage: event.target.value,
                       }))
                     }
-                    placeholder="Explain the scenarios where this source is especially useful, for example what kinds of subscriptions or wakeups it should drive."
+                    placeholder="Explique os cenários onde esta fonte é especialmente útil, por exemplo, quais tipos de assinaturas ou despertares ela deve impulsionar."
                     rows={4}
                   />
                 </div>
@@ -1228,7 +1240,7 @@ export default function EventSourcesPage() {
                       className="text-sm font-medium text-foreground"
                       htmlFor="event-source-payload-schema"
                     >
-                      Payload schema
+                      Esquema do payload
                     </label>
                     <Textarea
                       id="event-source-payload-schema"
@@ -1247,7 +1259,7 @@ export default function EventSourcesPage() {
                       className="text-sm font-medium text-foreground"
                       htmlFor="event-source-example-payload"
                     >
-                      Example payload
+                      Exemplo de payload
                     </label>
                     <Textarea
                       id="event-source-example-payload"
@@ -1266,15 +1278,15 @@ export default function EventSourcesPage() {
             )}
 
             <div className="rounded-[22px] border border-border/70 bg-muted/20 px-4 py-3 text-sm text-muted-foreground">
-              Source keys are allocated by the system to avoid collisions for
-              manual sources. Integration-backed GitHub/GitLab sources use
-              reserved keys such as `github.issue_comment` and
+              As chaves da fonte são alocadas pelo sistema para evitar colisões
+              em fontes manuais. Fontes do GitHub/GitLab apoiadas por integração
+              usam chaves reservadas como `github.issue_comment` e
               `gitlab.pipeline`.
             </div>
             <div className="rounded-[22px] border border-border/70 bg-muted/20 px-4 py-3 text-sm text-muted-foreground">
-              Device lifecycle event sources are best managed from the device
-              detail page, where online/offline sources can be enabled without
-              creating duplicates.
+              As fontes de eventos do ciclo de vida do dispositivo são melhor
+              gerenciadas na página de detalhes do dispositivo, onde as fontes
+              online/offline podem ser ativadas sem criar duplicatas.
             </div>
           </div>
           <DialogFooter>
@@ -1284,7 +1296,7 @@ export default function EventSourcesPage() {
               onClick={() => setCreateDialogOpen(false)}
               disabled={savingSource}
             >
-              Cancel
+              Cancelar
             </Button>
             <Button
               type="button"
@@ -1296,7 +1308,7 @@ export default function EventSourcesPage() {
               ) : (
                 <Radio data-icon="inline-start" />
               )}
-              Save Source
+              Salvar Fonte
             </Button>
           </DialogFooter>
         </DialogContent>

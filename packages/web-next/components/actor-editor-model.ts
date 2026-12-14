@@ -35,7 +35,7 @@ export const ACTOR_ROLE_OPTIONS: ActorRole[] = [
 export const ACTOR_DOC_GROUPS = [
   {
     value: "identity",
-    label: "Identity",
+    label: "Identidade",
     keys: [
       "identity_card",
       "public_persona",
@@ -46,7 +46,7 @@ export const ACTOR_DOC_GROUPS = [
   },
   {
     value: "social",
-    label: "Social",
+    label: "Sociedade",
     keys: [
       "relationship_with_user",
       "relationship_with_team",
@@ -56,7 +56,7 @@ export const ACTOR_DOC_GROUPS = [
   },
   {
     value: "work",
-    label: "Work",
+    label: "Trabalho",
     keys: [
       "role_charter",
       "mission",
@@ -67,7 +67,7 @@ export const ACTOR_DOC_GROUPS = [
   },
   {
     value: "voice",
-    label: "Voice",
+    label: "Voz",
     keys: [
       "quirks_and_signatures",
       "conversation_examples",
@@ -79,10 +79,10 @@ export const VISIBILITY_OPTIONS: Array<{
   value: ActorDocVisibility
   label: string
 }> = [
-  { value: "always", label: "Always" },
-  { value: "direct_only", label: "Direct only" },
-  { value: "multi_member_only", label: "Multi-member only" },
-  { value: "internal_only", label: "Internal only" },
+  { value: "always", label: "Sempre" },
+  { value: "direct_only", label: "Somente conversas diretas" },
+  { value: "multi_member_only", label: "Somente com vários membros" },
+  { value: "internal_only", label: "Somente internas" },
 ]
 
 export type FileRefBlock = Extract<CanonicalContentBlock, { type: "file_ref" }>
@@ -140,7 +140,7 @@ function hasMeaningfulContent(blocks: CanonicalContentBlock[]) {
 export function formatDate(dateString?: string) {
   if (!dateString) return "Unknown"
   try {
-    return new Date(dateString).toLocaleDateString([], {
+    return new Date(dateString).toLocaleDateString("pt-BR", {
       year: "numeric",
       month: "short",
       day: "numeric",
@@ -208,7 +208,7 @@ export function docToEditableDoc(doc: ActorDoc): EditableDoc {
     id: doc.id,
     key: doc.key,
     title: doc.title,
-    description: template?.description || "Custom narrative section.",
+    description: template?.description || "Seção narrativa personalizada.",
     visibility: doc.visibility,
     priority: doc.priority,
     content: normalizeCanonicalContentBlocks(doc.content),
@@ -238,9 +238,9 @@ export function buildEditableCustomDoc(): EditableDoc {
   return {
     id: crypto.randomUUID(),
     key: "custom",
-    title: "Custom section",
+    title: "Secção personalizada",
     description:
-      "Additional profile context that does not fit the common sections.",
+      "Contexto de perfil adicional que não corresponda às secções comuns.",
     visibility: "always",
     priority: 40,
     content: [createLocalTextBlock("")],
@@ -293,7 +293,7 @@ export function editableDocToActorDoc(doc: EditableDoc): ActorDoc | null {
   return {
     id: doc.id,
     key: doc.key,
-    title: doc.title.trim() || "Untitled section",
+    title: doc.title.trim() || "Seção sem título",
     content,
     visibility: doc.visibility,
     priority: doc.priority,

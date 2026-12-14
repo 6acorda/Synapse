@@ -13,7 +13,7 @@ interface Props {
 }
 
 export default function PluginHeroCard({ plugin, eyebrow, action }: Props) {
-  const locale = getLocale(plugin?.defaultLocale)
+  const locale = getLocale()
   const title =
     translate(plugin?.displayNameI18n, locale, plugin?.defaultLocale || "en") ||
     plugin?.displayName ||

@@ -27,7 +27,7 @@ export default function DevicesIndexPage() {
     mutationFn: () =>
       api.startDevicePairingSession(workspaceId!, {
         mode: "local_qr",
-        title: "Local Device",
+        title: "Dispositivo Local",
       }),
     onSuccess: (ticket) => setPairingTicket(ticket),
   })
@@ -47,10 +47,10 @@ export default function DevicesIndexPage() {
     <div className="space-y-6 p-6">
       <header className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-semibold">Devices</h1>
+          <h1 className="text-xl font-semibold">Dispositivos</h1>
           <p className="text-sm text-muted-foreground">
-            Local and cloud devices paired with this workspace. v3.0 skeleton —
-            full UX lands across PR #7 / PR #11 / PR #12.
+            Dispositivos locais e na nuvem pareados com este espaço de trabalho.
+            v3.0 skeleton — full UX lands across PR #7 / PR #11 / PR #12.
           </p>
         </div>
         <Button onClick={startPairing} disabled={pairingInProgress}>
@@ -59,7 +59,7 @@ export default function DevicesIndexPage() {
           ) : (
             <Plus className="size-4" />
           )}
-          <span>Pair new device</span>
+          <span>Parear novo dispositivo</span>
         </Button>
       </header>
 
@@ -71,9 +71,9 @@ export default function DevicesIndexPage() {
 
       {pairingTicket ? (
         <div className="rounded border p-4">
-          <h2 className="font-semibold">Pairing ticket</h2>
+          <h2 className="font-semibold">Bilhete de pareamento</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Already have the device runtime installed? Run:
+            Já tem o runtime do dispositivo instalado? Execute:
           </p>
           <pre className="mt-2 overflow-x-auto rounded bg-muted p-3 text-sm">
             synapse-device pair --code={pairingTicket.pairingCode} --title=
@@ -82,8 +82,8 @@ export default function DevicesIndexPage() {
           {pairingTicket.oneClickCommands ? (
             <div className="mt-4 space-y-2">
               <p className="text-sm text-muted-foreground">
-                Or one-click install (bootstraps Node, no prerequisites) — Linux
-                / macOS:
+                Ou instale com um clique (instala o Node, sem pré-requisitos) —
+                Linux / macOS:
               </p>
               <pre className="overflow-x-auto rounded bg-muted p-3 text-xs">
                 {pairingTicket.oneClickCommands.unix}
@@ -95,18 +95,19 @@ export default function DevicesIndexPage() {
             </div>
           ) : null}
           <p className="mt-2 text-xs text-muted-foreground">
-            Expires at {pairingTicket.expiresAt}
+            Expira em {pairingTicket.expiresAt}
           </p>
         </div>
       ) : null}
 
       {devices === null ? (
         <div className="flex items-center gap-2 text-sm">
-          <Loader2 className="size-4 animate-spin" /> Loading devices…
+          <Loader2 className="size-4 animate-spin" /> Carregando dispositivos…
         </div>
       ) : devices.length === 0 ? (
         <div className="rounded border border-dashed p-8 text-center text-sm text-muted-foreground">
-          No devices paired yet. Click &quot;Pair new device&quot; to start.
+          Nenhum dispositivo pareado ainda. Clique em &quot;Parear novo
+          dispositivo&quot; para começar.
         </div>
       ) : (
         <ul className="divide-y rounded border">
@@ -122,7 +123,7 @@ export default function DevicesIndexPage() {
                     <div className="font-medium">{device.title}</div>
                     <div className="text-xs text-muted-foreground">
                       {device.deviceType} ·{" "}
-                      {device.platform ?? "unknown platform"}
+                      {device.platform ?? "plataforma desconhecida"}
                     </div>
                   </div>
                 </div>

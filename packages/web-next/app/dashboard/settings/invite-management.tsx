@@ -108,26 +108,26 @@ export default function InviteManagement() {
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-lg font-semibold text-foreground">
-            Invite Links
+            Convite Links
           </h3>
           <p className="text-sm text-muted-foreground">
-            Manage invite links for this workspace
+            Gerenciar links de convite para este espaço de trabalho
           </p>
         </div>
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
           <DialogTrigger asChild>
             <Button size="sm" className="gap-2">
               <Plus className="h-4 w-4" />
-              Create Invite
+              Criar convite
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Create Invite Link</DialogTitle>
+              <DialogTitle>Criar um link de convite</DialogTitle>
             </DialogHeader>
             <div className="space-y-4 pt-2">
               <div>
-                <Label>Role</Label>
+                <Label>Função</Label>
                 <select
                   value={trustLevel}
                   onChange={(e) =>
@@ -135,30 +135,30 @@ export default function InviteManagement() {
                   }
                   className="mt-1.5 block w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-sm text-foreground dark:border-white/10 dark:bg-white/5"
                 >
-                  <option value="member">Member</option>
+                  <option value="member">Membro</option>
                   <option value="admin">Admin</option>
-                  <option value="guest">Guest</option>
+                  <option value="guest">Convidado</option>
                 </select>
               </div>
               <div>
-                <Label>Max uses (optional)</Label>
+                <Label>Utilizações máximas (opcionais)</Label>
                 <Input
                   type="number"
                   min="1"
                   value={maxUses}
                   onChange={(e) => setMaxUses(e.target.value)}
-                  placeholder="Unlimited"
+                  placeholder="Sem limites"
                   className="mt-1.5"
                 />
               </div>
               <div>
-                <Label>Expires in hours (optional)</Label>
+                <Label>Expirar em horas (opcional)</Label>
                 <Input
                   type="number"
                   min="1"
                   value={expiresIn}
                   onChange={(e) => setExpiresIn(e.target.value)}
-                  placeholder="Never"
+                  placeholder="Nunca"
                   className="mt-1.5"
                 />
               </div>
@@ -167,7 +167,7 @@ export default function InviteManagement() {
                 disabled={creating}
                 className="w-full"
               >
-                {creating ? "Creating..." : "Create Invite Link"}
+                {creating ? "Creating..." : "Criar um link de convite"}
               </Button>
             </div>
           </DialogContent>
@@ -177,7 +177,8 @@ export default function InviteManagement() {
       {invites.length === 0 ? (
         <Card>
           <CardContent className="py-8 text-center text-muted-foreground">
-            No active invites. Create one to invite people to this workspace.
+            Não há convites ativos, crie um para convidar as pessoas para este
+            espaço de trabalho.
           </CardContent>
         </Card>
       ) : (
@@ -201,24 +202,26 @@ export default function InviteManagement() {
                       </Badge>
                       {isExpired ? (
                         <Badge variant="destructive" className="text-xs">
-                          Expired
+                          Expirado
                         </Badge>
                       ) : null}
                       {isUsedUp ? (
                         <Badge variant="destructive" className="text-xs">
-                          Used up
+                          Esgotado
                         </Badge>
                       ) : null}
                     </div>
                     <div className="mt-1 text-xs text-muted-foreground">
-                      Used {invite.useCount}
+                      Utilizado {invite.useCount}
                       {invite.maxUses !== null ? `/${invite.maxUses}` : ""}{" "}
-                      times
+                      vezes
                       {invite.expiresAt && !isExpired ? (
                         <>
                           {" "}
-                          &middot; Expires{" "}
-                          {new Date(invite.expiresAt).toLocaleDateString()}
+                          &middot; Expirar{" "}
+                          {new Date(invite.expiresAt).toLocaleDateString(
+                            "pt-BR"
+                          )}
                         </>
                       ) : null}
                     </div>
@@ -229,7 +232,7 @@ export default function InviteManagement() {
                       size="sm"
                       onClick={() => copyLink(invite.token, invite.id)}
                       className="h-8 w-8 p-0"
-                      title="Copy invite link"
+                      title="Copiar o link de convite"
                     >
                       {copiedId === invite.id ? (
                         <Check className="h-4 w-4 text-green-600" />
@@ -242,7 +245,7 @@ export default function InviteManagement() {
                       size="sm"
                       onClick={() => handleRevoke(invite.id)}
                       className="h-8 w-8 p-0 text-red-500 hover:text-red-600"
-                      title="Revoke invite"
+                      title="Revocar o convite"
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>

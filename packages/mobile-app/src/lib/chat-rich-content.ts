@@ -44,10 +44,10 @@ export function serializeMarkdownBlocks(blocks: CanonicalContentBlock[]) {
 }
 
 export function getAttachmentLabel(category: ChatPreviewCategory) {
-  if (category === "image") return "图片"
-  if (category === "video") return "视频"
-  if (category === "audio") return "音频"
-  return "文件"
+  if (category === "image") return "Imagem"
+  if (category === "video") return "Vídeo"
+  if (category === "audio") return "Áudio"
+  return "Arquivos"
 }
 
 export function isMarkdownMimeType(mimeType: string) {

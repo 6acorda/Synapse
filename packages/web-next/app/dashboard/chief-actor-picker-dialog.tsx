@@ -100,7 +100,7 @@ function ChiefActorPickerDialogBody({
         if (cancelled) return
         clientLog.error("Failed to load chief actor candidates:", error)
         setActors([])
-        setErrorMessage("Failed to load available actors.")
+        setErrorMessage("Falha ao carregar agentes disponíveis.")
       })
       .finally(() => {
         if (!cancelled) {
@@ -146,20 +146,21 @@ function ChiefActorPickerDialogBody({
     })
   }
 
-  const primaryLabel = mode === "settings" ? "Save chief actor" : "Continue"
+  const primaryLabel =
+    mode === "settings" ? "Salvar chefe do ator" : "Continuar"
 
   return (
     <>
       <DialogHeader>
         <DialogTitle>
           {mode === "settings"
-            ? "Choose your chief actor"
-            : "Choose who should take this conversation"}
+            ? "Escolha seu agente principal"
+            : "Escolha quem deve assumir esta conversa"}
         </DialogTitle>
         <DialogDescription>
           {mode === "settings"
-            ? "This actor becomes the default launch target for new conversations from the dashboard home page."
-            : "Pick one actor for this new conversation. You can also save the choice as your default chief actor."}
+            ? "Este agente se torna o alvo de lançamento padrão para novas conversas a partir da página inicial do dashboard."
+            : "Escolha um agente para esta nova conversa. Você também pode salvar essa escolha como seu agente principal padrão."}
         </DialogDescription>
       </DialogHeader>
 
@@ -169,7 +170,7 @@ function ChiefActorPickerDialogBody({
           <Input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search actors"
+            placeholder="Pesquisar agentes"
             className="pl-9"
           />
         </div>
@@ -224,7 +225,7 @@ function ChiefActorPickerDialogBody({
 
             {loading ? (
               <div className="rounded-3xl border border-dashed border-border px-4 py-10 text-center text-sm text-muted-foreground">
-                Loading actors...
+                Carregando agentes...
               </div>
             ) : null}
 
@@ -234,8 +235,8 @@ function ChiefActorPickerDialogBody({
                   <Bot className="size-5" />
                 </div>
                 {normalizedQuery
-                  ? "No actors matched your search."
-                  : "No active actors are available in this workspace."}
+                  ? "Nenhum agente correspondeu à sua pesquisa."
+                  : "Nenhum agente ativo está disponível neste espaço de trabalho."}
               </div>
             ) : null}
           </div>
@@ -253,11 +254,11 @@ function ChiefActorPickerDialogBody({
               />
               <FieldContent>
                 <FieldLabel htmlFor="save-chief-actor">
-                  Save as my chief actor
+                  Salvar como meu agente principal
                 </FieldLabel>
                 <FieldDescription>
-                  Future conversations started from the dashboard home page will
-                  launch directly to this actor.
+                  Conversas futuras iniciadas a partir da página inicial do
+                  dashboard serão lançadas diretamente para este agente.
                 </FieldDescription>
               </FieldContent>
             </Field>
@@ -276,7 +277,7 @@ function ChiefActorPickerDialogBody({
           onClick={() => onOpenChange(false)}
           disabled={busy}
         >
-          Cancel
+          Cancelar
         </Button>
         <Button
           type="button"

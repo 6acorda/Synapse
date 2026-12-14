@@ -54,7 +54,7 @@ export default function PluginDetailPage() {
   if (loading) {
     return (
       <div className="py-16 text-center text-sm text-muted-foreground">
-        Loading plugin details...
+        Carregar detalhes do plugin...
       </div>
     )
   }
@@ -69,10 +69,10 @@ export default function PluginDetailPage() {
           onClick={() => router.push("/dashboard/plugins")}
         >
           <ArrowLeft data-icon="inline-start" />
-          Back
+          Voltar
         </Button>
         <div className="rounded-3xl border border-dashed border-gray-300 p-10 text-center text-sm text-muted-foreground dark:border-white/10">
-          Plugin not found.
+          Plugin não encontrado.
         </div>
       </div>
     )
@@ -88,7 +88,7 @@ export default function PluginDetailPage() {
           onClick={() => router.push("/dashboard/plugins")}
         >
           <ArrowLeft data-icon="inline-start" />
-          Back
+          Voltar
         </Button>
       </div>
 

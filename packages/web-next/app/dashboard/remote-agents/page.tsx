@@ -56,8 +56,8 @@ import { Textarea } from "@/components/ui/textarea"
 import { toast } from "sonner"
 
 function formatDateTime(value?: string) {
-  if (!value) return "Never"
-  return new Date(value).toLocaleString()
+  if (!value) return "Nunca"
+  return new Date(value).toLocaleString("pt-BR")
 }
 
 function trustVariant(status?: RemoteAgentMachineTrustStatus) {
@@ -119,7 +119,7 @@ function sessionStateLabel(state?: RemoteAgentRuntimeSummaryView["state"]) {
 
 async function copyText(value: string, label: string) {
   await navigator.clipboard.writeText(value)
-  toast.success(`${label} copied`)
+  toast.success(`${label} copiado`)
 }
 
 const emptyMachineDraft = {
@@ -239,10 +239,10 @@ export default function RemoteAgentsPage() {
       setMachineDialogOpen(false)
       setMachineDraft(emptyMachineDraft)
       reloadConsole()
-      toast.success("Remote machine created")
+      toast.success("Máquina remota criada")
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Failed to create machine"
+        error instanceof Error ? error.message : "Não conseguiu criar máquina"
       )
     } finally {
       setCreatingMachine(false)
@@ -263,11 +263,11 @@ export default function RemoteAgentsPage() {
       setAgentDialogOpen(false)
       setAgentDraft(emptyAgentDraft)
       reloadConsole()
-      toast.success("Remote agent created")
+      toast.success("Agente remoto criado")
       window.location.href = `/dashboard/remote-agents/agents/${result.remoteAgent.id}`
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Failed to create agent"
+        error instanceof Error ? error.message : "Não conseguiu criar agente"
       )
     } finally {
       setCreatingAgent(false)
@@ -282,12 +282,13 @@ export default function RemoteAgentsPage() {
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <SquareTerminal className="size-4" />
-                Desktop web console
+                Consola web de desktop
               </div>
-              <CardTitle className="text-2xl">Remote Agents</CardTitle>
+              <CardTitle className="text-2xl">Agentes remotos</CardTitle>
               <CardDescription className="max-w-2xl text-sm">
-                Pair a machine, create a RemoteAgent, then bind that agent to a
-                local CLI session. One daemon can host multiple RemoteAgents.
+                Faça o pareamento de uma máquina, crie um agente remoto e
+                vincule esse agente a uma sessão local do terminal. Um serviço
+                pode hospedar vários agentes remotos.
               </CardDescription>
             </div>
             <div className="flex flex-col gap-2 sm:flex-row">
@@ -298,7 +299,7 @@ export default function RemoteAgentsPage() {
                 disabled={refreshing}
               >
                 <RefreshCcw className="mr-2 size-4" />
-                {refreshing ? "Refreshing..." : "Refresh"}
+                {refreshing ? "Refreshing..." : "Atualizar"}
               </Button>
               <Button
                 variant="outline"
@@ -306,21 +307,21 @@ export default function RemoteAgentsPage() {
                 onClick={() => setMachineDialogOpen(true)}
               >
                 <Plus className="mr-2 size-4" />
-                Create machine
+                Crie máquina
               </Button>
               <Button
                 className="rounded-full"
                 onClick={() => setAgentDialogOpen(true)}
               >
                 <Bot className="mr-2 size-4" />
-                Create agent
+                Criar agente
               </Button>
             </div>
           </div>
           <Input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search machines, runtimes, root paths"
+            placeholder="Máquinas de busca, horários de execução, rotas raiz"
             className="rounded-2xl"
           />
         </CardHeader>
@@ -331,10 +332,10 @@ export default function RemoteAgentsPage() {
           <CardHeader>
             <div className="flex items-center justify-between gap-3">
               <div>
-                <CardTitle>Machines</CardTitle>
+                <CardTitle>Máquinas</CardTitle>
                 <CardDescription>
-                  Pair a daemon once, then bind one or more RemoteAgents onto
-                  it.
+                  Parem um demônio uma vez, e depois amarrem um ou mais
+                  RemoteAgents nele.
                 </CardDescription>
               </div>
               <Badge variant="outline">{machines.length}</Badge>
@@ -359,7 +360,7 @@ export default function RemoteAgentsPage() {
                         {machine.title}
                       </div>
                       <div className="text-sm text-muted-foreground">
-                        {machine.description || "No description yet"}
+                        {machine.description || "Ainda não há descrição."}
                       </div>
                     </div>
                     <div className="flex flex-col items-end gap-2">
@@ -378,14 +379,16 @@ export default function RemoteAgentsPage() {
                     </div>
                   </div>
                   <div className="mt-4 grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
-                    <div>Bindings: {machine.bindingCount}</div>
-                    <div>Last seen: {formatDateTime(machine.lastSeenAt)}</div>
+                    <div>Posições de ligação: {machine.bindingCount}</div>
+                    <div>
+                      Última vez visto: {formatDateTime(machine.lastSeenAt)}
+                    </div>
                   </div>
                 </Link>
               ))
             ) : (
               <div className="rounded-[24px] border border-dashed border-border px-4 py-10 text-center text-sm text-muted-foreground">
-                No machine matched this view yet.
+                Nenhuma máquina corresponde a esta vista ainda.
               </div>
             )}
           </CardContent>
@@ -395,9 +398,10 @@ export default function RemoteAgentsPage() {
           <CardHeader>
             <div className="flex items-center justify-between gap-3">
               <div>
-                <CardTitle>Agents</CardTitle>
+                <CardTitle>Agentes</CardTitle>
                 <CardDescription>
-                  Each RemoteAgent maps to one independent local CLI session.
+                  Cada RemoteAgent mapeia para uma sessão local independente de
+                  CLI.
                 </CardDescription>
               </div>
               <Badge variant="outline">{agents.length}</Badge>
@@ -427,7 +431,7 @@ export default function RemoteAgentsPage() {
                     </div>
                     <div className="flex flex-col items-end gap-2">
                       <Badge variant={agent.isActive ? "secondary" : "outline"}>
-                        {agent.isActive ? "active" : "disabled"}
+                        {agent.isActive ? "ativo" : "deficientes"}
                       </Badge>
                       <Badge
                         variant={runtimeVariant(
@@ -455,25 +459,26 @@ export default function RemoteAgentsPage() {
                   ) : null}
                   <div className="mt-4 grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
                     <div>
-                      Machine: {agent.binding?.machineTitle || "Not bound yet"}
+                      Máquina:{" "}
+                      {agent.binding?.machineTitle || "Ainda não amarrado"}
                     </div>
                     <div className="sm:col-span-2">
-                      Root: {agent.binding?.localRootPath || "Not configured"}
+                      Raiz: {agent.binding?.localRootPath || "Não configurado"}
                     </div>
                     {agent.runtimeSummary ? (
                       <>
                         <div>
-                          Pending conversations:{" "}
+                          Conversas pendentes:{" "}
                           {agent.runtimeSummary.pendingConversationCount}
                         </div>
                         <div>
-                          Unread deliveries:{" "}
+                          Entrega sem leitura:{" "}
                           {agent.runtimeSummary.unreadDeliveryCount}
                         </div>
                         <div className="sm:col-span-2">
                           Status:{" "}
                           {agent.runtimeSummary.statusText ||
-                            "No live status text"}
+                            "Nenhum texto de status ao vivo"}
                         </div>
                       </>
                     ) : null}
@@ -482,7 +487,7 @@ export default function RemoteAgentsPage() {
               ))
             ) : (
               <div className="rounded-[24px] border border-dashed border-border px-4 py-10 text-center text-sm text-muted-foreground">
-                No RemoteAgent matched this view yet.
+                Nenhum agente remoto corresponde a esta visão ainda.
               </div>
             )}
           </CardContent>
@@ -492,15 +497,15 @@ export default function RemoteAgentsPage() {
       <Dialog open={machineDialogOpen} onOpenChange={setMachineDialogOpen}>
         <DialogContent className="max-w-2xl rounded-[28px]">
           <DialogHeader>
-            <DialogTitle>Create remote machine</DialogTitle>
+            <DialogTitle>Criar máquina remota</DialogTitle>
             <DialogDescription>
-              This creates a machine key and daemon command for one
-              workspace-scoped daemon process.
+              Isso cria uma chave de máquina e um comando de daemon para um
+              processo de daemon com escala de espaço de trabalho.
             </DialogDescription>
           </DialogHeader>
           <FieldGroup>
             <Field>
-              <FieldLabel htmlFor="machine-title">Title</FieldLabel>
+              <FieldLabel htmlFor="machine-title">Título</FieldLabel>
               <FieldContent>
                 <Input
                   id="machine-title"
@@ -511,13 +516,13 @@ export default function RemoteAgentsPage() {
                       title: event.target.value,
                     }))
                   }
-                  placeholder="My workstation"
+                  placeholder="A minha estação de trabalho"
                   className="rounded-2xl"
                 />
               </FieldContent>
             </Field>
             <Field>
-              <FieldLabel htmlFor="machine-description">Description</FieldLabel>
+              <FieldLabel htmlFor="machine-description">Descrição</FieldLabel>
               <FieldContent>
                 <Textarea
                   id="machine-description"
@@ -528,11 +533,11 @@ export default function RemoteAgentsPage() {
                       description: event.target.value,
                     }))
                   }
-                  placeholder="macOS laptop in the office"
+                  placeholder="MacOS laptop no escritório"
                   className="min-h-28 rounded-2xl"
                 />
                 <FieldDescription>
-                  The API key is shown once after creation.
+                  A chave API é mostrada uma vez após a criação.
                 </FieldDescription>
               </FieldContent>
             </Field>
@@ -543,14 +548,14 @@ export default function RemoteAgentsPage() {
               className="rounded-full"
               onClick={() => setMachineDialogOpen(false)}
             >
-              Cancel
+              Cancelar
             </Button>
             <Button
               className="rounded-full"
               onClick={() => void handleCreateMachine()}
               disabled={creatingMachine}
             >
-              {creatingMachine ? "Creating..." : "Create machine"}
+              {creatingMachine ? "Creating..." : "Crie máquina"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -559,14 +564,14 @@ export default function RemoteAgentsPage() {
       <Dialog open={agentDialogOpen} onOpenChange={setAgentDialogOpen}>
         <DialogContent className="max-w-2xl rounded-[28px]">
           <DialogHeader>
-            <DialogTitle>Create remote agent</DialogTitle>
+            <DialogTitle>Criar um agente remoto</DialogTitle>
             <DialogDescription>
-              A RemoteAgent is one persistent local CLI session identity.
+              Um RemoteAgent é uma identidade local persistente de sessão CLI.
             </DialogDescription>
           </DialogHeader>
           <FieldGroup>
             <Field>
-              <FieldLabel htmlFor="agent-name">Display name</FieldLabel>
+              <FieldLabel htmlFor="agent-name">Nome de exibição</FieldLabel>
               <FieldContent>
                 <Input
                   id="agent-name"
@@ -583,7 +588,7 @@ export default function RemoteAgentsPage() {
               </FieldContent>
             </Field>
             <Field>
-              <FieldLabel htmlFor="agent-title">Title</FieldLabel>
+              <FieldLabel htmlFor="agent-title">Título</FieldLabel>
               <FieldContent>
                 <Input
                   id="agent-title"
@@ -594,13 +599,13 @@ export default function RemoteAgentsPage() {
                       title: event.target.value,
                     }))
                   }
-                  placeholder="Repository assistant"
+                  placeholder="Assistente de repositório"
                   className="rounded-2xl"
                 />
               </FieldContent>
             </Field>
             <Field>
-              <FieldLabel htmlFor="agent-runtime">Runtime</FieldLabel>
+              <FieldLabel htmlFor="agent-runtime">Tempo de execução</FieldLabel>
               <FieldContent>
                 <Select
                   value={agentDraft.runtimeKind}
@@ -619,15 +624,15 @@ export default function RemoteAgentsPage() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectGroup>
-                      <SelectItem value="claude_code">Claude Code</SelectItem>
-                      <SelectItem value="codex">Codex CLI</SelectItem>
+                      <SelectItem value="claude_code">Código Claude</SelectItem>
+                      <SelectItem value="codex">Códice CLI</SelectItem>
                     </SelectGroup>
                   </SelectContent>
                 </Select>
               </FieldContent>
             </Field>
             <Field>
-              <FieldLabel htmlFor="agent-description">Description</FieldLabel>
+              <FieldLabel htmlFor="agent-description">Descrição</FieldLabel>
               <FieldContent>
                 <Textarea
                   id="agent-description"
@@ -638,20 +643,20 @@ export default function RemoteAgentsPage() {
                       description: event.target.value,
                     }))
                   }
-                  placeholder="What this session is responsible for"
+                  placeholder="O que esta sessão é responsável por"
                   className="min-h-28 rounded-2xl"
                 />
               </FieldContent>
             </Field>
             <Field orientation="horizontal">
               <FieldLabel htmlFor="agent-public-shared">
-                Public sharing
+                Partilha pública
               </FieldLabel>
               <FieldContent>
                 <div className="flex items-center justify-between rounded-2xl border border-border/70 px-4 py-3">
                   <div className="text-sm text-muted-foreground">
-                    Allow other workspaces to discover this agent by
-                    relationship.
+                    Permita que outros espaços de trabalho descubram este agente
+                    por relação.
                   </div>
                   <Switch
                     id="agent-public-shared"
@@ -673,7 +678,7 @@ export default function RemoteAgentsPage() {
               className="rounded-full"
               onClick={() => setAgentDialogOpen(false)}
             >
-              Cancel
+              Cancelar
             </Button>
             <Button
               className="rounded-full"
@@ -684,7 +689,7 @@ export default function RemoteAgentsPage() {
                 !agentDraft.title.trim()
               }
             >
-              {creatingAgent ? "Creating..." : "Create agent"}
+              {creatingAgent ? "Creating..." : "Criar agente"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -696,10 +701,10 @@ export default function RemoteAgentsPage() {
       >
         <DialogContent className="max-w-3xl rounded-[28px]">
           <DialogHeader>
-            <DialogTitle>Machine pairing ready</DialogTitle>
+            <DialogTitle>Paragem de máquina pronta</DialogTitle>
             <DialogDescription>
-              Start the daemon on the target machine with this command. The API
-              key is only shown once.
+              Inicie o demônio na máquina-alvo com este comando. A chave API só
+              é mostrada uma vez.
             </DialogDescription>
           </DialogHeader>
           {pairingResult ? (
@@ -711,7 +716,7 @@ export default function RemoteAgentsPage() {
                       {pairingResult.machine.title}
                     </div>
                     <div className="text-sm text-muted-foreground">
-                      {pairingResult.machine.description || "No description"}
+                      {pairingResult.machine.description || "Nenhuma descrição"}
                     </div>
                   </div>
                   <Badge
@@ -725,7 +730,7 @@ export default function RemoteAgentsPage() {
               <FieldGroup>
                 <Field>
                   <FieldLabel htmlFor="pairing-api-key">
-                    Machine API key
+                    Chave de API de máquina
                   </FieldLabel>
                   <FieldContent>
                     <Textarea
@@ -742,13 +747,13 @@ export default function RemoteAgentsPage() {
                       }
                     >
                       <Copy className="mr-2 size-4" />
-                      Copy API key
+                      Copiar a chave API
                     </Button>
                   </FieldContent>
                 </Field>
                 <Field>
                   <FieldLabel htmlFor="pairing-command">
-                    Daemon command
+                    Comando Daemon
                   </FieldLabel>
                   <FieldContent>
                     <Textarea
@@ -769,13 +774,13 @@ export default function RemoteAgentsPage() {
                         }
                       >
                         <Copy className="mr-2 size-4" />
-                        Copy command
+                        Copiar o comando
                       </Button>
                       <Link
                         href={`/dashboard/remote-agents/machines/${pairingResult.machine.id}`}
                       >
                         <Button className="w-full rounded-full">
-                          Open machine detail
+                          Detalhes da máquina aberta
                         </Button>
                       </Link>
                     </div>
@@ -784,11 +789,11 @@ export default function RemoteAgentsPage() {
                 {pairingResult.oneClickCommands ? (
                   <Field>
                     <FieldLabel htmlFor="pairing-oneclick-unix">
-                      One-click install (no Node required)
+                      Instalação com um clique (não é necessário Node)
                     </FieldLabel>
                     <FieldContent>
                       <p className="text-xs text-muted-foreground">
-                        Bootstraps Node + installs the daemon, then starts it.
+                        Bootstraps Node + instala o daemon, e depois inicia-o.
                         Linux / macOS:
                       </p>
                       <Textarea
@@ -808,7 +813,7 @@ export default function RemoteAgentsPage() {
                         }
                       >
                         <Copy className="mr-2 size-4" />
-                        Copy Linux / macOS command
+                        Copiar comando Linux / macOS
                       </Button>
                       <p className="text-xs text-muted-foreground">Windows:</p>
                       <Textarea
@@ -828,7 +833,7 @@ export default function RemoteAgentsPage() {
                         }
                       >
                         <Copy className="mr-2 size-4" />
-                        Copy Windows command
+                        Copiar o comando Windows
                       </Button>
                     </FieldContent>
                   </Field>

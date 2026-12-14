@@ -7,7 +7,7 @@ import type { ChatConversationView, PendingConversationRead } from "@shared"
 import { formatChatTimestamp } from "@shared/datetime"
 
 function formatMessageTime(value?: string) {
-  return formatChatTimestamp(value, "inboxShort")
+  return formatChatTimestamp(value, "inboxShort", { locale: "pt-BR" })
 }
 
 export function ConversationItem({
@@ -26,7 +26,8 @@ export function ConversationItem({
   const title = conversation.title
   const avatar = getConversationAvatarSpec(conversation, workspaceMemberId)
   const preview =
-    conversation.lastItem?.previewText?.trim() || "打开会话继续沟通"
+    conversation.lastItem?.previewText?.trim() ||
+    "Abrir a conversa para continuar a comunicação"
   const messageAt = conversation.lastItem?.createdAt || conversation.createdAt
   const latestSequence = conversation.lastItem?.sequence ?? 0
   const unreadCount =

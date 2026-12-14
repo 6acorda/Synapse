@@ -162,38 +162,42 @@ const skillConversationTypeOptions: Array<{
 }> = [
   {
     key: "direct",
-    label: "Direct",
-    description: "1:1 conversations in the app (non-IM).",
+    label: "Direta",
+    description: "Conversas 1:1 no aplicativo (não IM).",
   },
   {
     key: "group",
-    label: "Group",
-    description: "Group conversations in the app (non-IM).",
+    label: "Grupo",
+    description: "Conversas em grupo no aplicativo (não IM).",
   },
   {
     key: "im_direct",
-    label: "IM direct",
-    description: "1:1 conversations bridged from a third-party IM.",
+    label: "Direito IM",
+    description: "Conversas de 1 a 1 feitas a partir de um IM de terceiros.",
   },
   {
     key: "im_group",
-    label: "IM group",
-    description: "Group conversations bridged from a third-party IM.",
+    label: "Grupo de IM",
+    description:
+      "As conversas em grupo são transmitidas a partir de um intermediário de terceiros.",
   },
 ]
 
 const skillConversationTypePresets = [
-  { label: "All", value: CONVERSATION_TYPE_MASK_PRESETS.ALL },
+  { label: "Todos", value: CONVERSATION_TYPE_MASK_PRESETS.ALL },
   {
-    label: "Native only",
+    label: "Apenas nativos",
     value: CONVERSATION_TYPE_MASK_PRESETS.NATIVE_ONLY,
   },
   {
-    label: "IM only",
+    label: "Somente IM",
     value: CONVERSATION_TYPE_MASK_PRESETS.IM_ONLY,
   },
-  { label: "Group only", value: CONVERSATION_TYPE_MASK_PRESETS.GROUP_ONLY },
-  { label: "Direct only", value: CONVERSATION_TYPE_MASK_PRESETS.DIRECT_ONLY },
+  { label: "Somente grupos", value: CONVERSATION_TYPE_MASK_PRESETS.GROUP_ONLY },
+  {
+    label: "Somente conversas diretas",
+    value: CONVERSATION_TYPE_MASK_PRESETS.DIRECT_ONLY,
+  },
 ] as const
 
 type EditorDraft = {
@@ -234,25 +238,25 @@ const scopeOptions: Array<{
 }> = [
   {
     value: "workspace",
-    label: "Entire workspace",
+    label: "Espaço de trabalho completo",
     description:
-      "Every conversation and actor in this workspace can use the skill.",
+      "Todas as conversas e atores neste espaço de trabalho podem usar a habilidade.",
   },
   {
     value: "conversation",
-    label: "One conversation",
+    label: "Uma conversa.",
     description:
-      "Only one conversation can see and use the skill, across every workspace participating in it.",
+      "Apenas uma conversa pode ver e usar a habilidade, em todos os espaços de trabalho que a participam.",
   },
   {
     value: "actor",
-    label: "One actor",
-    description: "One actor can use this skill across its conversations.",
+    label: "Um ator",
+    description: "Um ator pode usar essa habilidade em suas conversas.",
   },
   {
     value: "actor_conversation",
-    label: "Actor in conversation",
-    description: "One actor can use this skill inside one conversation.",
+    label: "Ator em conversa",
+    description: "Um ator pode usar esta habilidade dentro de uma conversa.",
   },
 ]
 
@@ -331,10 +335,10 @@ function ensureSingleDescriptionBlock(blocks: CanonicalContentBlock[]) {
 }
 
 function formatDate(value?: string) {
-  if (!value) return "Unknown"
+  if (!value) return "Desconhecido"
   const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return "Unknown"
-  return date.toLocaleDateString([], {
+  if (Number.isNaN(date.getTime())) return "Desconhecido"
+  return date.toLocaleDateString("pt-BR", {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -344,19 +348,19 @@ function formatDate(value?: string) {
 function skillVersionText(skill?: InstalledSkill | null) {
   if (!skill) return ""
   if (!skill.sourceVersion) {
-    return "Workspace skill"
+    return "Habilidade do espaço de trabalho"
   }
   if (
     skill.latestSourceVersion &&
     skill.latestSourceVersion !== skill.sourceVersion
   ) {
-    return `Version ${skill.sourceVersion} · latest ${skill.latestSourceVersion}`
+    return `Versão ${skill.sourceVersion} · mais recente: ${skill.latestSourceVersion}`
   }
-  return `Version ${skill.sourceVersion}`
+  return `Versão ${skill.sourceVersion}`
 }
 
 function skillFileName(path?: string) {
-  if (!path) return "Preview"
+  if (!path) return "Prévia"
   const segments = path.split("/").filter(Boolean)
   return segments[segments.length - 1] || path
 }
@@ -389,7 +393,7 @@ function normalizeConversationOption(group: unknown): ConversationOption {
     title:
       typeof groupRecord.title === "string"
         ? groupRecord.title
-        : "Untitled conversation",
+        : "Conversa sem título",
   }
 }
 
@@ -460,7 +464,7 @@ function resolveScopeTarget(
   void members
   switch (draft.useScope) {
     case "workspace":
-      return "Entire workspace"
+      return "Espaço de trabalho completo"
     case "conversation":
       return (
         conversations.find((item) => item.id === draft.conversationId)?.title ||
@@ -481,7 +485,7 @@ function resolveScopeTarget(
       return `${actorName} in ${conversationName}`
     }
     default:
-      return "Not configured"
+      return "Não configurado"
   }
 }
 
@@ -558,7 +562,7 @@ function SkillIconField({
             {resolvedPreviewUrl ? (
               <img
                 src={resolvedPreviewUrl}
-                alt="Skill icon preview"
+                alt="Previsão do ícone de habilidades"
                 className="h-full w-full object-cover"
               />
             ) : (
@@ -591,7 +595,7 @@ function SkillIconField({
               ) : (
                 <UploadCloud data-icon="inline-start" />
               )}
-              Upload icon
+              Carregar ícone
             </Button>
             {previewUrl ? (
               <Button
@@ -601,15 +605,15 @@ function SkillIconField({
                 disabled={uploading}
               >
                 <Trash2 data-icon="inline-start" />
-                Remove icon
+                Remover ícone
               </Button>
             ) : null}
           </div>
         </div>
 
         <FieldDescription className="mt-3">
-          Upload an image file. The editor stores its internal file id; the URL
-          is derived by the API.
+          Faça o upload de um arquivo de imagem. O editor armazena sua
+          identificação interna de arquivo; o URL é derivado pela API.
         </FieldDescription>
       </div>
     </Field>
@@ -715,9 +719,9 @@ function rowStatusLabel(row: SkillListRow) {
     case "custom":
       return "Custom"
     case "official-installed":
-      return "Installed"
+      return "Instalado"
     case "official-available":
-      return "Available"
+      return "Disponível"
     default:
       return ""
   }
@@ -752,7 +756,7 @@ function ScopeFields({
   return (
     <FieldGroup>
       <Field>
-        <FieldLabel>Initial access scope</FieldLabel>
+        <FieldLabel>Ámbito de acesso inicial</FieldLabel>
         <Select
           value={value.useScope}
           onValueChange={(nextValue: SkillUseScope) =>
@@ -772,7 +776,7 @@ function ScopeFields({
           }
         >
           <SelectTrigger>
-            <SelectValue placeholder="Choose access scope" />
+            <SelectValue placeholder="Escolher o escopo de acesso" />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
@@ -790,7 +794,7 @@ function ScopeFields({
       {value.useScope === "conversation" ||
       value.useScope === "actor_conversation" ? (
         <Field>
-          <FieldLabel>Conversation</FieldLabel>
+          <FieldLabel>Conversa</FieldLabel>
           <Select
             value={value.conversationId || undefined}
             onValueChange={(nextValue) =>
@@ -798,7 +802,7 @@ function ScopeFields({
             }
           >
             <SelectTrigger>
-              <SelectValue placeholder="Choose conversation" />
+              <SelectValue placeholder="Escolha a conversa" />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
@@ -815,7 +819,7 @@ function ScopeFields({
 
       {value.useScope === "actor" || value.useScope === "actor_conversation" ? (
         <Field>
-          <FieldLabel>Actor</FieldLabel>
+          <FieldLabel>Agente</FieldLabel>
           <Select
             value={value.actorId || undefined}
             onValueChange={(nextValue) =>
@@ -823,7 +827,7 @@ function ScopeFields({
             }
           >
             <SelectTrigger>
-              <SelectValue placeholder="Choose actor" />
+              <SelectValue placeholder="Escolha um ator" />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
@@ -925,10 +929,12 @@ function SkillEditorDialog({
         ...current,
         ...nextIcon,
       }))
-      toast.success("Skill icon uploaded")
+      toast.success("Icon de habilidade carregado")
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Skill icon upload failed"
+        error instanceof Error
+          ? error.message
+          : "A carga do ícone de habilidade falhou"
       )
     } finally {
       setIconUploading(false)
@@ -974,11 +980,11 @@ function SkillEditorDialog({
   function addFile() {
     const nextPath = normalizeFilePath(newFilePath)
     if (!nextPath) {
-      toast.error("Enter a file path first")
+      toast.error("Digite um caminho de arquivo primeiro")
       return
     }
     if (draft.attachmentFiles.some((file) => file.path === nextPath)) {
-      toast.error("That file already exists")
+      toast.error("Esse arquivo já existe")
       return
     }
 
@@ -1003,7 +1009,7 @@ function SkillEditorDialog({
       nextPath !== selectedFile.path &&
       draft.attachmentFiles.some((file) => file.path === nextPath)
     ) {
-      toast.error("That file path is already in use")
+      toast.error("Esse caminho de arquivo já está em uso")
       return
     }
 
@@ -1035,7 +1041,9 @@ function SkillEditorDialog({
       description = ensureSingleDescriptionBlock(draft.descriptionBlocks)
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Skill description is invalid"
+        error instanceof Error
+          ? error.message
+          : "Descrição de habilidade é inválida"
       )
       return
     }
@@ -1046,15 +1054,15 @@ function SkillEditorDialog({
     }))
 
     if (!draft.name.trim()) {
-      toast.error("Skill name is required")
+      toast.error("É necessário um nome de habilidade")
       return
     }
     if (mode === "marketplace" && !draft.slug.trim()) {
-      toast.error("Skill slug is required")
+      toast.error("É necessário um tiro de habilidade")
       return
     }
     if (attachmentFiles.some((file) => !file.path)) {
-      toast.error("Every attachment needs a valid path")
+      toast.error("Cada apego precisa de um caminho válido")
       return
     }
 
@@ -1075,8 +1083,8 @@ function SkillEditorDialog({
         })
         toast.success(
           draft.skillId
-            ? "Marketplace skill updated"
-            : "Marketplace skill published"
+            ? "Avaliação das competências do mercado"
+            : "Publicação de competências no mercado"
         )
         onOpenChange(false)
         await onSaved(result.skill.id)
@@ -1095,7 +1103,7 @@ function SkillEditorDialog({
             workspaceId
           ),
         })
-        toast.success("Workspace skill created")
+        toast.success("Criação de competências no espaço de trabalho")
         onOpenChange(false)
         await onSaved(result.skill.id)
         return
@@ -1103,7 +1111,7 @@ function SkillEditorDialog({
 
       const installedSkill = initialSkill as InstalledSkill | null
       if (!installedSkill?.id) {
-        toast.error("Missing installed skill context")
+        toast.error("Falta de contexto de habilidades instaladas")
         return
       }
       await api.updateInstalledSkill(workspaceId, installedSkill.id, {
@@ -1113,11 +1121,11 @@ function SkillEditorDialog({
         tags: parseTags(draft.tagsText),
         attachmentFiles,
       })
-      toast.success("Installed skill updated")
+      toast.success("Competências instaladas atualizadas")
       onOpenChange(false)
       await onSaved(installedSkill.id)
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Save failed")
+      toast.error(error instanceof Error ? error.message : "Salvar falhou")
     } finally {
       setSaving(false)
     }
@@ -1129,17 +1137,17 @@ function SkillEditorDialog({
         <DialogHeader className="border-b border-border px-6 py-5">
           <DialogTitle>
             {mode === "marketplace"
-              ? "Skill marketplace editor"
+              ? "Editor de mercado de habilidades"
               : mode === "installed"
-                ? "Edit skill"
-                : "New workspace skill"}
+                ? "Edição de habilidade"
+                : "Novas habilidades no espaço de trabalho"}
           </DialogTitle>
           <DialogDescription>
             {mode === "marketplace"
-              ? "Publish a platform skill with one canonical description block and path-based attachments."
+              ? "Publicar uma habilidade de plataforma com um bloco de descrição canônica e anexos baseados em caminho."
               : mode === "installed"
-                ? "Edit the installed skill. The marketplace source stays linked so you can still upgrade later."
-                : "Create a blank workspace skill, choose the first access grant, and add attachments when needed."}
+                ? "Editar a habilidade instalada. A fonte do mercado permanece ligada para que você ainda possa atualizar mais tarde."
+                : "Criar uma habilidade de espaço de trabalho em branco, escolher a primeira concessão de acesso e adicionar anexos quando necessário."}
           </DialogDescription>
         </DialogHeader>
 
@@ -1148,22 +1156,23 @@ function SkillEditorDialog({
             <div className="flex items-center justify-between gap-2 px-5 py-4">
               <div>
                 <div className="text-sm font-medium text-foreground">
-                  Attachments
+                  Anexos
                 </div>
                 <div className="text-xs text-muted-foreground">
-                  {draft.attachmentFiles.length} path
-                  {draft.attachmentFiles.length === 1 ? "" : "s"} in this skill
+                  {draft.attachmentFiles.length} caminho
+                  {draft.attachmentFiles.length === 1 ? "" : "s"} nesta
+                  habilidade
                 </div>
               </div>
               <Badge variant="outline">
-                {draft.descriptionBlocks.length} description block
+                {draft.descriptionBlocks.length} Bloco de descrição
               </Badge>
             </div>
 
             <div className="max-h-[42vh] overflow-y-auto px-3 pb-3 lg:max-h-[68vh]">
               {treeEntries.length === 0 ? (
                 <div className="rounded-[24px] border border-dashed border-border bg-background/60 px-4 py-6 text-sm text-muted-foreground">
-                  No attachments yet.
+                  Ainda não há apegos.
                 </div>
               ) : (
                 <div className="flex flex-col gap-1">
@@ -1203,16 +1212,16 @@ function SkillEditorDialog({
             <div className="border-t border-border px-4 py-4">
               <FieldGroup>
                 <Field>
-                  <FieldLabel>New attachment path</FieldLabel>
+                  <FieldLabel>Novo caminho de ligação</FieldLabel>
                   <Input
                     value={newFilePath}
                     onChange={(event) => setNewFilePath(event.target.value)}
-                    placeholder="references/new-note.md"
+                    placeholder="Referências/new-note.md"
                   />
                 </Field>
                 <Button type="button" variant="outline" onClick={addFile}>
                   <FilePlus2 data-icon="inline-start" />
-                  Add attachment
+                  Adicionar anexo
                 </Button>
               </FieldGroup>
             </div>
@@ -1222,17 +1231,17 @@ function SkillEditorDialog({
             <div className="flex flex-col gap-6 p-6">
               <Card>
                 <CardHeader>
-                  <CardTitle>Skill basics</CardTitle>
+                  <CardTitle>Principais competências</CardTitle>
                   <CardDescription>
-                    Keep the naming and metadata readable in both the
-                    marketplace and workspace views.
+                    Mantenha os nomes e metadados legíveis nas vistas do mercado
+                    e do espaço de trabalho.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <FieldGroup>
                     {mode === "marketplace" ? (
                       <Field>
-                        <FieldLabel>Slug</FieldLabel>
+                        <FieldLabel>Cachorro</FieldLabel>
                         <Input
                           value={draft.slug}
                           onChange={(event) =>
@@ -1247,7 +1256,7 @@ function SkillEditorDialog({
                     ) : null}
 
                     <Field>
-                      <FieldLabel>Name</FieldLabel>
+                      <FieldLabel>Nome</FieldLabel>
                       <Input
                         value={draft.name}
                         onChange={(event) =>
@@ -1256,7 +1265,7 @@ function SkillEditorDialog({
                             name: event.target.value,
                           }))
                         }
-                        placeholder="Meeting Brief"
+                        placeholder="Breve reunião"
                       />
                     </Field>
 
@@ -1270,7 +1279,7 @@ function SkillEditorDialog({
                             tagsText: event.target.value,
                           }))
                         }
-                        placeholder="meetings, summary, writing"
+                        placeholder="reuniões, resumo, escrita"
                       />
                     </Field>
 
@@ -1287,11 +1296,11 @@ function SkillEditorDialog({
               {mode === "marketplace" ? (
                 <Card>
                   <CardHeader>
-                    <CardTitle>Conversation Types</CardTitle>
+                    <CardTitle>Tipos de conversação</CardTitle>
                     <CardDescription>
-                      Set the default conversation topologies where installed
-                      copies of this skill may appear before any installation
-                      override is applied.
+                      Defina os tipos de conversa em que uma cópia instalada
+                      desta habilidade pode aparecer por padrão. Cada instalação
+                      pode restringir esses tipos.
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="flex flex-col gap-5">
@@ -1342,7 +1351,7 @@ function SkillEditorDialog({
 
                     <div className="rounded-2xl border border-border bg-muted/20 p-4">
                       <div className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                        Default mask preview
+                        Previsão da máscara por padrão
                       </div>
                       <div className="mt-2 text-sm font-medium text-foreground">
                         {draft.defaultConversationTypeMask}
@@ -1354,10 +1363,10 @@ function SkillEditorDialog({
 
               <Card>
                 <CardHeader>
-                  <CardTitle>Description</CardTitle>
+                  <CardTitle>Descrição</CardTitle>
                   <CardDescription>
-                    This is the fixed skill body. It is stored as a single
-                    canonical content block.
+                    Este é o corpo fixo de habilidades. É armazenado como um
+                    único bloco de conteúdo canônico.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -1370,8 +1379,8 @@ function SkillEditorDialog({
                         descriptionBlocks: nextBlocks,
                       }))
                     }
-                    label="Skill description"
-                    description="Keep exactly one block here. Use attachments for longer reference material."
+                    label="Descrição das competências"
+                    description="Mantenha aqui exactamente um bloco e use anexos para material de referência mais longo."
                     showCount
                   />
                 </CardContent>
@@ -1380,10 +1389,10 @@ function SkillEditorDialog({
               {mode === "workspace" ? (
                 <Card>
                   <CardHeader>
-                    <CardTitle>Initial access</CardTitle>
+                    <CardTitle>Acesso inicial</CardTitle>
                     <CardDescription>
-                      Choose the first access grant. You can manage more access
-                      rules after the skill is created.
+                      Escolha a primeira concessão de acesso. Pode gerenciar
+                      mais regras de acesso após a habilidade ser criada.
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="flex flex-col gap-5">
@@ -1397,7 +1406,7 @@ function SkillEditorDialog({
 
                     <div className="rounded-2xl border border-border bg-muted/10 px-4 py-3 text-sm text-muted-foreground">
                       <div className="font-medium text-foreground">
-                        Initial access target
+                        Objetivo inicial de acesso
                       </div>
                       <div className="mt-1">
                         {resolveScopeTarget(
@@ -1415,16 +1424,16 @@ function SkillEditorDialog({
               {mode === "marketplace" ? (
                 <Card>
                   <CardHeader>
-                    <CardTitle>Release metadata</CardTitle>
+                    <CardTitle>Libertação de metadados</CardTitle>
                     <CardDescription>
-                      Publishing a new version updates the latest marketplace
-                      release for this skill.
+                      A publicação de uma nova versão atualiza o último
+                      lançamento de mercado para esta habilidade.
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
                     <FieldGroup>
                       <Field>
-                        <FieldLabel>Version</FieldLabel>
+                        <FieldLabel>Versão</FieldLabel>
                         <Input
                           value={draft.version}
                           onChange={(event) =>
@@ -1437,7 +1446,7 @@ function SkillEditorDialog({
                         />
                       </Field>
                       <Field>
-                        <FieldLabel>Changelog</FieldLabel>
+                        <FieldLabel>Registro de mudanças</FieldLabel>
                         <Textarea
                           value={draft.changelog}
                           onChange={(event) =>
@@ -1447,7 +1456,7 @@ function SkillEditorDialog({
                             }))
                           }
                           rows={3}
-                          placeholder="What changed in this release?"
+                          placeholder="O que mudou neste lançamento?"
                         />
                       </Field>
                     </FieldGroup>
@@ -1459,10 +1468,10 @@ function SkillEditorDialog({
                 <CardHeader>
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                     <div>
-                      <CardTitle>Selected attachment</CardTitle>
+                      <CardTitle>Anexo selecionado</CardTitle>
                       <CardDescription>
-                        Attachments are edited as path plus canonical content
-                        blocks. Folder hierarchy is derived from the path.
+                        Os anexos são editados como caminho mais blocos de
+                        conteúdo canônico.
                       </CardDescription>
                     </div>
                     {selectedFile ? (
@@ -1473,7 +1482,7 @@ function SkillEditorDialog({
                           onClick={removeSelectedFile}
                         >
                           <Trash2 data-icon="inline-start" />
-                          Remove
+                          Remover
                         </Button>
                       </div>
                     ) : null}
@@ -1484,7 +1493,7 @@ function SkillEditorDialog({
                     <>
                       <FieldGroup>
                         <Field>
-                          <FieldLabel>Attachment path</FieldLabel>
+                          <FieldLabel>Caminho de ligação</FieldLabel>
                           <Input
                             value={selectedFile.path}
                             onChange={(event) =>
@@ -1492,8 +1501,9 @@ function SkillEditorDialog({
                             }
                           />
                           <FieldDescription>
-                            Use nested paths like `references/checklist.md` to
-                            keep the skill organized.
+                            Use caminhos aninhados, como
+                            `references/checklist.md`, para organizar a
+                            habilidade.
                           </FieldDescription>
                         </Field>
                       </FieldGroup>
@@ -1508,13 +1518,13 @@ function SkillEditorDialog({
                           }))
                         }
                         label={selectedFile.path}
-                        description="Compose this file with ordered text blocks and optional file references."
+                        description="Compõe este arquivo com blocos de texto ordenados e referências de arquivo opcionais."
                         showCount
                       />
                     </>
                   ) : (
                     <div className="rounded-[24px] border border-dashed border-border bg-muted/10 px-5 py-10 text-sm text-muted-foreground">
-                      Add an attachment on the left to start editing.
+                      Adicione um anexo à esquerda para começar a editar.
                     </div>
                   )}
                 </CardContent>
@@ -1525,7 +1535,7 @@ function SkillEditorDialog({
 
         <DialogFooter className="border-t border-border px-6 py-5">
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            Cancelar
           </Button>
           <Button onClick={() => void handleSave()} disabled={saving}>
             {saving ? (
@@ -1533,7 +1543,7 @@ function SkillEditorDialog({
             ) : (
               <Save data-icon="inline-start" />
             )}
-            Save
+            Salvar
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -1577,11 +1587,11 @@ function InstallSkillDialog({
         marketSkillId: skill.id,
         accessTarget: buildAccessTargetFromScopeDraft(scopeDraft, workspaceId),
       })
-      toast.success("Skill installed")
+      toast.success("Habilidade instalada")
       onOpenChange(false)
       await onInstalled(result.skill.id)
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Install failed")
+      toast.error(error instanceof Error ? error.message : "Instalação falhou")
     } finally {
       setInstalling(false)
     }
@@ -1591,10 +1601,10 @@ function InstallSkillDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Install skill</DialogTitle>
+          <DialogTitle>Instalação de habilidade</DialogTitle>
           <DialogDescription>
-            Install this skill in the workspace and choose the first access
-            grant. You can add more access rules later.
+            Instale esta habilidade no espaço de trabalho e escolha a primeira
+            concessão de acesso.
           </DialogDescription>
         </DialogHeader>
 
@@ -1612,7 +1622,7 @@ function InstallSkillDialog({
                     </CardTitle>
                     <CardDescription className="mt-1">
                       {skillDescriptionText(skill.description) ||
-                        "No description provided."}
+                        "Nenhuma descrição fornecida."}
                     </CardDescription>
                   </div>
                 </div>
@@ -1629,7 +1639,7 @@ function InstallSkillDialog({
 
             <div className="rounded-2xl border border-border bg-muted/10 px-4 py-3 text-sm text-muted-foreground">
               <div className="font-medium text-foreground">
-                Initial access target
+                Objetivo inicial de acesso
               </div>
               <div className="mt-1">
                 {resolveScopeTarget(scopeDraft, actors, conversations, members)}
@@ -1640,7 +1650,7 @@ function InstallSkillDialog({
 
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            Cancelar
           </Button>
           <Button
             onClick={() => void handleInstall()}
@@ -1651,7 +1661,7 @@ function InstallSkillDialog({
             ) : (
               <UploadCloud data-icon="inline-start" />
             )}
-            Install
+            Instalar
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -1692,7 +1702,7 @@ export function InstalledSkillConfigurationPage({
       toast.error(
         error instanceof Error
           ? error.message
-          : "Failed to load installed skill"
+          : "Não conseguiu carregar a habilidade instalada"
       )
     } finally {
       setLoading(false)
@@ -1723,12 +1733,12 @@ export function InstalledSkillConfigurationPage({
         isEnabled: enabledDraft,
       })
       await refreshSkill()
-      toast.success("Skill settings updated")
+      toast.success("Configurações de competências atualizadas")
     } catch (error) {
       toast.error(
         error instanceof Error
           ? error.message
-          : "Failed to update skill settings"
+          : "Falhou em atualizar as configurações de habilidades"
       )
     } finally {
       setSavingSettings(false)
@@ -1741,9 +1751,11 @@ export function InstalledSkillConfigurationPage({
     try {
       await api.upgradeInstalledSkill(workspaceId, skill.id)
       await refreshSkill()
-      toast.success("Skill upgraded to the latest marketplace version")
+      toast.success("Competências atualizadas para a última versão de mercado")
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Upgrade failed")
+      toast.error(
+        error instanceof Error ? error.message : "A atualização falhou"
+      )
     } finally {
       setUpgradingSkill(false)
     }
@@ -1754,11 +1766,13 @@ export function InstalledSkillConfigurationPage({
     setRemovingSkill(true)
     try {
       await api.uninstallInstalledSkill(workspaceId, skill.id)
-      toast.success("Skill uninstalled")
+      toast.success("Habilidade desinstalada")
       router.push("/dashboard/skills")
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Failed to uninstall skill"
+        error instanceof Error
+          ? error.message
+          : "Não conseguiu desinstalar a habilidade"
       )
     } finally {
       setRemovingSkill(false)
@@ -1789,7 +1803,7 @@ export function InstalledSkillConfigurationPage({
           onClick={() => router.push("/dashboard/skills")}
         >
           <ArrowLeft data-icon="inline-start" />
-          Back
+          Voltar
         </Button>
       </div>
 
@@ -1798,12 +1812,12 @@ export function InstalledSkillConfigurationPage({
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
               <CardTitle>
-                {skill?.displayName || "Skill configuration"}
+                {skill?.displayName || "Configuração de competências"}
               </CardTitle>
               <div className="mt-2 space-y-1">
                 <CardDescription>
                   {skillDescriptionText(skill?.description) ||
-                    "No description provided."}
+                    "Nenhuma descrição fornecida."}
                 </CardDescription>
                 {skill ? (
                   <div className="text-sm text-muted-foreground">
@@ -1822,7 +1836,7 @@ export function InstalledSkillConfigurationPage({
                   }
                 >
                   <FileText data-icon="inline-start" />
-                  Edit
+                  Edição
                 </Button>
                 {skill.sourceSkillId ? (
                   <Button
@@ -1838,7 +1852,7 @@ export function InstalledSkillConfigurationPage({
                     ) : (
                       <UploadCloud data-icon="inline-start" />
                     )}
-                    Upgrade
+                    Avaliar
                   </Button>
                 ) : null}
                 <Button
@@ -1854,7 +1868,7 @@ export function InstalledSkillConfigurationPage({
                   ) : (
                     <Trash2 data-icon="inline-start" />
                   )}
-                  Uninstall
+                  Desinstalação
                 </Button>
               </div>
             ) : null}
@@ -1864,11 +1878,11 @@ export function InstalledSkillConfigurationPage({
           {loading ? (
             <div className="flex items-center justify-center py-16 text-sm text-muted-foreground">
               <Loader2 className="mr-2 animate-spin" />
-              Loading skill...
+              Habilidade de carregamento...
             </div>
           ) : !skill ? (
             <div className="rounded-[24px] border border-dashed border-border bg-muted/10 px-5 py-14 text-sm text-muted-foreground">
-              Skill not found.
+              Habilidade não encontrada.
             </div>
           ) : (
             <Tabs
@@ -1879,8 +1893,8 @@ export function InstalledSkillConfigurationPage({
               className="flex flex-col"
             >
               <TabsList>
-                <TabsTrigger value="content">Content</TabsTrigger>
-                <TabsTrigger value="access">Access</TabsTrigger>
+                <TabsTrigger value="content">Conteúdo</TabsTrigger>
+                <TabsTrigger value="access">Acesso</TabsTrigger>
               </TabsList>
 
               <TabsContent value="content" className="mt-0 flex flex-col gap-6">
@@ -1888,17 +1902,17 @@ export function InstalledSkillConfigurationPage({
                   <div className="rounded-[24px] border border-border bg-muted/10 p-4">
                     <div className="mb-4">
                       <div className="text-base font-medium text-foreground">
-                        Files
+                        Arquivos
                       </div>
                       <div className="mt-1 text-sm text-muted-foreground">
-                        {skill.attachmentFiles?.length || 0} path
+                        {skill.attachmentFiles?.length || 0} caminho
                         {skill.attachmentFiles?.length === 1 ? "" : "s"}
                       </div>
                     </div>
                     <div>
                       {installedAttachmentTree.length === 0 ? (
                         <div className="rounded-[24px] border border-dashed border-border bg-muted/10 px-5 py-10 text-sm text-muted-foreground">
-                          No attachments in this skill.
+                          Não há apego nesta habilidade.
                         </div>
                       ) : (
                         <div className="flex flex-col gap-1">
@@ -1950,7 +1964,7 @@ export function InstalledSkillConfigurationPage({
                             {skillFileName(selectedAttachment.path)}
                           </div>
                           <div className="mt-1 text-sm text-muted-foreground">
-                            Preview
+                            Prévia
                           </div>
                         </div>
                         <CanonicalContentRenderer
@@ -1959,7 +1973,7 @@ export function InstalledSkillConfigurationPage({
                       </div>
                     ) : (
                       <div className="rounded-[24px] border border-dashed border-border bg-muted/10 px-5 py-14 text-sm text-muted-foreground">
-                        No attachment selected.
+                        Nenhum anexo selecionado.
                       </div>
                     )}
                   </div>
@@ -1971,11 +1985,11 @@ export function InstalledSkillConfigurationPage({
                   <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                     <div className="max-w-2xl">
                       <div className="text-sm font-medium text-foreground">
-                        Enabled
+                        Ativado
                       </div>
                       <div className="mt-1 text-sm text-muted-foreground">
-                        Disabled skills stay installed but are hidden from
-                        runtime resolution.
+                        As habilidades com deficiência permanecem instaladas,
+                        mas são escondidas da resolução do tempo de execução.
                       </div>
                     </div>
                     <Switch
@@ -1997,7 +2011,7 @@ export function InstalledSkillConfigurationPage({
                       ) : (
                         <ShieldCheck data-icon="inline-start" />
                       )}
-                      Save settings
+                      Salvar configurações
                     </Button>
                   </div>
                 </div>
@@ -2006,7 +2020,7 @@ export function InstalledSkillConfigurationPage({
                   installation={skill}
                   grantAdapter={skillGrantAdapter}
                   resourceLabel="skill"
-                  description="Choose who can use this skill. The workspace keeps ownership of the installed skill content."
+                  description="O espaço de trabalho mantém a propriedade do conteúdo das habilidades instaladas."
                   addAccessLabel="Add Access"
                   emptyMessage="Install the skill first. Once it is installed, you can grant use access here."
                   dialogTitle="Add skill access"
@@ -2083,7 +2097,7 @@ export function InstalledSkillEditorPage({ skillId }: { skillId: string }) {
       toast.error(
         error instanceof Error
           ? error.message
-          : "Failed to load installed skill"
+          : "Não conseguiu carregar a habilidade instalada"
       )
     } finally {
       setLoading(false)
@@ -2132,10 +2146,12 @@ export function InstalledSkillEditorPage({ skillId }: { skillId: string }) {
         ...current,
         ...nextIcon,
       }))
-      toast.success("Skill icon uploaded")
+      toast.success("Icon de habilidade carregado")
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Skill icon upload failed"
+        error instanceof Error
+          ? error.message
+          : "A carga do ícone de habilidade falhou"
       )
     } finally {
       setIconUploading(false)
@@ -2153,11 +2169,11 @@ export function InstalledSkillEditorPage({ skillId }: { skillId: string }) {
   function addPath() {
     const nextPath = normalizeFilePath(newPath)
     if (!nextPath) {
-      toast.error("Enter a path first")
+      toast.error("Informe um caminho primeiro")
       return
     }
     if (draft.attachmentFiles.some((file) => file.path === nextPath)) {
-      toast.error("That path already exists")
+      toast.error("Esse caminho já existe.")
       return
     }
 
@@ -2189,7 +2205,7 @@ export function InstalledSkillEditorPage({ skillId }: { skillId: string }) {
       nextPath !== selectedFile.path &&
       draft.attachmentFiles.some((file) => file.path === nextPath)
     ) {
-      toast.error("That path is already in use")
+      toast.error("Esse caminho já está em uso .")
       setSelectedPathDraft(selectedFile.path)
       return
     }
@@ -2207,7 +2223,9 @@ export function InstalledSkillEditorPage({ skillId }: { skillId: string }) {
   function removeSelectedPath() {
     if (!selectedFile) return
     if (isRequiredSkillPath(selectedFile.path)) {
-      toast.error(`${REQUIRED_SKILL_PATH} is required and cannot be removed`)
+      toast.error(
+        `${REQUIRED_SKILL_PATH} é obrigatório e não pode ser removido`
+      )
       return
     }
     const remaining = draft.attachmentFiles.filter(
@@ -2230,7 +2248,9 @@ export function InstalledSkillEditorPage({ skillId }: { skillId: string }) {
       description = ensureSingleDescriptionBlock(draft.descriptionBlocks)
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Skill description is invalid"
+        error instanceof Error
+          ? error.message
+          : "Descrição de habilidade é inválida"
       )
       return
     }
@@ -2241,11 +2261,11 @@ export function InstalledSkillEditorPage({ skillId }: { skillId: string }) {
     }))
 
     if (!draft.name.trim()) {
-      toast.error("Skill name is required")
+      toast.error("É necessário um nome de habilidade")
       return
     }
     if (attachmentFiles.some((file) => !file.path)) {
-      toast.error("Every path needs a valid value")
+      toast.error("Cada caminho precisa de um valor válido")
       return
     }
 
@@ -2259,9 +2279,9 @@ export function InstalledSkillEditorPage({ skillId }: { skillId: string }) {
         attachmentFiles,
       })
       await refreshSkill()
-      toast.success("Skill updated")
+      toast.success("Competências actualizadas")
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Save failed")
+      toast.error(error instanceof Error ? error.message : "Salvar falhou")
     } finally {
       setSaving(false)
     }
@@ -2277,20 +2297,22 @@ export function InstalledSkillEditorPage({ skillId }: { skillId: string }) {
           onClick={() => router.push(`/dashboard/skills/installed/${skillId}`)}
         >
           <ArrowLeft data-icon="inline-start" />
-          Back
+          Voltar
         </Button>
       </div>
 
       <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
         <div className="max-w-3xl">
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            {loading ? "Edit skill" : skill?.displayName || "Edit skill"}
+            {loading
+              ? "Edição de habilidade"
+              : skill?.displayName || "Edição de habilidade"}
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
             {loading
-              ? "Loading skill metadata..."
+              ? "Carregar metadados de habilidades..."
               : skillDescriptionText(skill?.description) ||
-                "No description provided."}
+                "Nenhuma descrição fornecida."}
           </p>
           {!loading && skill ? (
             <div className="mt-2 text-sm text-muted-foreground">
@@ -2308,7 +2330,7 @@ export function InstalledSkillEditorPage({ skillId }: { skillId: string }) {
                 router.push(`/dashboard/skills/installed/${skill.id}`)
               }
             >
-              Cancel
+              Cancelar
             </Button>
             <Button
               type="button"
@@ -2320,7 +2342,7 @@ export function InstalledSkillEditorPage({ skillId }: { skillId: string }) {
               ) : (
                 <Save data-icon="inline-start" />
               )}
-              Save
+              Salvar
             </Button>
           </div>
         ) : null}
@@ -2330,12 +2352,12 @@ export function InstalledSkillEditorPage({ skillId }: { skillId: string }) {
         <div className="rounded-[28px] border border-border bg-card px-6 py-16 text-sm text-muted-foreground">
           <div className="flex items-center justify-center">
             <Loader2 className="mr-2 animate-spin" />
-            Loading skill...
+            Habilidade de carregamento...
           </div>
         </div>
       ) : !skill ? (
         <div className="rounded-[28px] border border-dashed border-border bg-card px-6 py-16 text-sm text-muted-foreground">
-          Skill not found.
+          Habilidade não encontrada.
         </div>
       ) : (
         <Tabs
@@ -2346,8 +2368,8 @@ export function InstalledSkillEditorPage({ skillId }: { skillId: string }) {
           className="flex flex-col"
         >
           <TabsList>
-            <TabsTrigger value="metadata">Metadata</TabsTrigger>
-            <TabsTrigger value="content">Content</TabsTrigger>
+            <TabsTrigger value="metadata">Metadados</TabsTrigger>
+            <TabsTrigger value="content">Conteúdo</TabsTrigger>
           </TabsList>
 
           <TabsContent value="metadata" className="mt-6">
@@ -2355,16 +2377,17 @@ export function InstalledSkillEditorPage({ skillId }: { skillId: string }) {
               <div className="rounded-[28px] border border-border bg-card p-6">
                 <div className="mb-5">
                   <div className="text-base font-medium text-foreground">
-                    Metadata
+                    Metadados
                   </div>
                   <div className="mt-1 text-sm text-muted-foreground">
-                    Update the name, tags, and icon shown across skill pages.
+                    Atualize o nome, as etiquetas e o ícone mostrados nas
+                    páginas de habilidades.
                   </div>
                 </div>
 
                 <FieldGroup>
                   <Field>
-                    <FieldLabel>Name</FieldLabel>
+                    <FieldLabel>Nome</FieldLabel>
                     <Input
                       value={draft.name}
                       onChange={(event) =>
@@ -2373,7 +2396,7 @@ export function InstalledSkillEditorPage({ skillId }: { skillId: string }) {
                           name: event.target.value,
                         }))
                       }
-                      placeholder="Meeting Brief"
+                      placeholder="Breve reunião"
                     />
                   </Field>
 
@@ -2387,7 +2410,7 @@ export function InstalledSkillEditorPage({ skillId }: { skillId: string }) {
                           tagsText: event.target.value,
                         }))
                       }
-                      placeholder="meetings, summary, writing"
+                      placeholder="reuniões, resumo, escrita"
                     />
                   </Field>
 
@@ -2403,11 +2426,11 @@ export function InstalledSkillEditorPage({ skillId }: { skillId: string }) {
               <div className="rounded-[28px] border border-border bg-card p-6">
                 <div className="mb-5">
                   <div className="text-base font-medium text-foreground">
-                    Description
+                    Descrição
                   </div>
                   <div className="mt-1 text-sm text-muted-foreground">
-                    Keep exactly one canonical content block for the skill
-                    summary.
+                    Mantenha exatamente um bloco de conteúdo canônico para o
+                    resumo das habilidades.
                   </div>
                 </div>
 
@@ -2420,8 +2443,8 @@ export function InstalledSkillEditorPage({ skillId }: { skillId: string }) {
                       descriptionBlocks: nextBlocks,
                     }))
                   }
-                  label="Skill description"
-                  description="This summary is shown in the skill header and list views."
+                  label="Descrição das competências"
+                  description="Este resumo é exibido no cabeçalho de habilidades e nas visualizações de lista."
                   showCount
                 />
               </div>
@@ -2433,34 +2456,34 @@ export function InstalledSkillEditorPage({ skillId }: { skillId: string }) {
               <div className="rounded-[28px] border border-border bg-card p-5">
                 <div className="mb-5">
                   <div className="text-base font-medium text-foreground">
-                    Paths
+                    Caminhos
                   </div>
                   <div className="mt-1 text-sm text-muted-foreground">
-                    {draft.attachmentFiles.length} path
-                    {draft.attachmentFiles.length === 1 ? "" : "s"} in this
-                    skill
+                    {draft.attachmentFiles.length} caminho
+                    {draft.attachmentFiles.length === 1 ? "" : "s"} nesta
+                    habilidade
                   </div>
                 </div>
 
                 <FieldGroup>
                   <Field>
-                    <FieldLabel>New path</FieldLabel>
+                    <FieldLabel>Novo caminho</FieldLabel>
                     <Input
                       value={newPath}
                       onChange={(event) => setNewPath(event.target.value)}
-                      placeholder="content/new-note.md"
+                      placeholder="conteúdo/new-note.md"
                     />
                   </Field>
                   <Button type="button" variant="outline" onClick={addPath}>
                     <FilePlus2 data-icon="inline-start" />
-                    Add path
+                    Adicionar caminho
                   </Button>
                 </FieldGroup>
 
                 <div className="mt-5">
                   {treeEntries.length === 0 ? (
                     <div className="rounded-[24px] border border-dashed border-border bg-muted/10 px-4 py-8 text-sm text-muted-foreground">
-                      No paths yet.
+                      Ainda não há caminhos.
                     </div>
                   ) : (
                     <div className="flex flex-col gap-1">
@@ -2508,7 +2531,7 @@ export function InstalledSkillEditorPage({ skillId }: { skillId: string }) {
                     <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                       <div className="min-w-0 flex-1">
                         <Field>
-                          <FieldLabel>Path</FieldLabel>
+                          <FieldLabel>Caminho</FieldLabel>
                           <Input
                             value={selectedPathDraft}
                             onChange={(event) =>
@@ -2527,8 +2550,8 @@ export function InstalledSkillEditorPage({ skillId }: { skillId: string }) {
                           />
                           <FieldDescription>
                             {isRequiredSkillPath(selectedFile.path)
-                              ? `${REQUIRED_SKILL_PATH} is required and its path is fixed.`
-                              : "Rename this path with nested values like `references/checklist.md`."}
+                              ? `${REQUIRED_SKILL_PATH} é obrigatório e tem um caminho fixo.`
+                              : "Renomeie o caminho usando um valor como `references/checklist.md`."}
                           </FieldDescription>
                         </Field>
                       </div>
@@ -2540,7 +2563,7 @@ export function InstalledSkillEditorPage({ skillId }: { skillId: string }) {
                         disabled={isRequiredSkillPath(selectedFile.path)}
                       >
                         <Trash2 data-icon="inline-start" />
-                        Remove path
+                        Remover caminho
                       </Button>
                     </div>
 
@@ -2554,13 +2577,13 @@ export function InstalledSkillEditorPage({ skillId }: { skillId: string }) {
                         }))
                       }
                       label={skillFileName(selectedFile.path)}
-                      description="Edit the blocks stored at this path."
+                      description="Edite os blocos armazenados neste caminho."
                       showCount
                     />
                   </div>
                 ) : (
                   <div className="rounded-[24px] border border-dashed border-border bg-muted/10 px-5 py-14 text-sm text-muted-foreground">
-                    Create a path on the left to start editing content.
+                    Criar um caminho à esquerda para começar a editar conteúdo.
                   </div>
                 )}
               </div>
@@ -2626,7 +2649,9 @@ export function WorkspaceSkillCreationPage() {
       .catch((error) => {
         if (cancelled) return
         toast.error(
-          error instanceof Error ? error.message : "Failed to load skill editor"
+          error instanceof Error
+            ? error.message
+            : "Não conseguiu carregar o editor de habilidades"
         )
       })
       .finally(() => {
@@ -2664,10 +2689,12 @@ export function WorkspaceSkillCreationPage() {
         ...current,
         ...nextIcon,
       }))
-      toast.success("Skill icon uploaded")
+      toast.success("Icon de habilidade carregado")
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Skill icon upload failed"
+        error instanceof Error
+          ? error.message
+          : "A carga do ícone de habilidade falhou"
       )
     } finally {
       setIconUploading(false)
@@ -2685,11 +2712,11 @@ export function WorkspaceSkillCreationPage() {
   function addPath() {
     const nextPath = normalizeFilePath(newPath)
     if (!nextPath) {
-      toast.error("Enter a path first")
+      toast.error("Informe um caminho primeiro")
       return
     }
     if (draft.attachmentFiles.some((file) => file.path === nextPath)) {
-      toast.error("That path already exists")
+      toast.error("Esse caminho já existe.")
       return
     }
 
@@ -2719,7 +2746,7 @@ export function WorkspaceSkillCreationPage() {
       nextPath !== selectedFile.path &&
       draft.attachmentFiles.some((file) => file.path === nextPath)
     ) {
-      toast.error("That path is already in use")
+      toast.error("Esse caminho já está em uso .")
       setSelectedPathDraft(selectedFile.path)
       return
     }
@@ -2737,7 +2764,9 @@ export function WorkspaceSkillCreationPage() {
   function removeSelectedPath() {
     if (!selectedFile) return
     if (isRequiredSkillPath(selectedFile.path)) {
-      toast.error(`${REQUIRED_SKILL_PATH} is required and cannot be removed`)
+      toast.error(
+        `${REQUIRED_SKILL_PATH} é obrigatório e não pode ser removido`
+      )
       return
     }
     const remaining = draft.attachmentFiles.filter(
@@ -2763,7 +2792,9 @@ export function WorkspaceSkillCreationPage() {
       description = ensureSingleDescriptionBlock(draft.descriptionBlocks)
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Skill description is invalid"
+        error instanceof Error
+          ? error.message
+          : "Descrição de habilidade é inválida"
       )
       return
     }
@@ -2774,7 +2805,7 @@ export function WorkspaceSkillCreationPage() {
     }))
 
     if (!draft.name.trim()) {
-      toast.error("Skill name is required")
+      toast.error("É necessário um nome de habilidade")
       return
     }
 
@@ -2788,11 +2819,13 @@ export function WorkspaceSkillCreationPage() {
         attachmentFiles,
         accessTarget: buildAccessTargetFromScopeDraft(scopeDraft, workspaceId),
       })
-      toast.success("Workspace skill created")
+      toast.success("Criação de competências no espaço de trabalho")
       router.push(`/dashboard/skills/installed/${result.skill.id}`)
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Failed to create skill"
+        error instanceof Error
+          ? error.message
+          : "Não conseguiu criar habilidade"
       )
     } finally {
       setSaving(false)
@@ -2803,14 +2836,14 @@ export function WorkspaceSkillCreationPage() {
     {
       key: "metadata" as const,
       number: 1,
-      title: "Basic info",
-      description: "Name, summary, and initial access",
+      title: "Informações básicas",
+      description: "Nome, resumo e acesso inicial",
     },
     {
       key: "content" as const,
       number: 2,
-      title: "Content",
-      description: "Edit SKILL.md and any extra paths",
+      title: "Conteúdo",
+      description: "Editar SKILL.md e quaisquer caminhos extras",
     },
   ]
 
@@ -2824,18 +2857,19 @@ export function WorkspaceSkillCreationPage() {
           onClick={() => router.push("/dashboard/skills")}
         >
           <ArrowLeft data-icon="inline-start" />
-          Back
+          Voltar
         </Button>
       </div>
 
       <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
         <div className="max-w-3xl">
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            New skill
+            Novas habilidades
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Create a workspace skill in two steps. {REQUIRED_SKILL_PATH} is
-            always included and must be edited as the primary content file.
+            Crie uma habilidade de espaço de trabalho em dois passos.{" "}
+            {REQUIRED_SKILL_PATH} é sempre incluído e deve ser editado como o
+            arquivo de conteúdo principal.
           </p>
         </div>
 
@@ -2845,7 +2879,7 @@ export function WorkspaceSkillCreationPage() {
             variant="outline"
             onClick={() => router.push("/dashboard/skills")}
           >
-            Cancel
+            Cancelar
           </Button>
           {step === "content" ? (
             <Button
@@ -2858,7 +2892,7 @@ export function WorkspaceSkillCreationPage() {
               ) : (
                 <Save data-icon="inline-start" />
               )}
-              Create skill
+              Criar habilidade
             </Button>
           ) : null}
         </div>
@@ -2916,7 +2950,7 @@ export function WorkspaceSkillCreationPage() {
         <div className="rounded-[28px] border border-border bg-card px-6 py-16 text-sm text-muted-foreground">
           <div className="flex items-center justify-center">
             <Loader2 className="mr-2 animate-spin" />
-            Loading skill setup...
+            Configuração de habilidades de carregamento...
           </div>
         </div>
       ) : step === "metadata" ? (
@@ -2924,17 +2958,17 @@ export function WorkspaceSkillCreationPage() {
           <div className="rounded-[28px] border border-border bg-card p-6">
             <div className="mb-5">
               <div className="text-base font-medium text-foreground">
-                Basic info
+                Informações básicas
               </div>
               <div className="mt-1 text-sm text-muted-foreground">
-                Set the skill title and list metadata. Workspace skills do not
-                expose a custom slug.
+                Defina o título da habilidade e lista metadados. Habilidades de
+                espaço de trabalho não expõem uma bala personalizada.
               </div>
             </div>
 
             <FieldGroup>
               <Field>
-                <FieldLabel>Name</FieldLabel>
+                <FieldLabel>Nome</FieldLabel>
                 <Input
                   value={draft.name}
                   onChange={(event) =>
@@ -2943,7 +2977,7 @@ export function WorkspaceSkillCreationPage() {
                       name: event.target.value,
                     }))
                   }
-                  placeholder="Meeting Brief"
+                  placeholder="Breve reunião"
                 />
               </Field>
 
@@ -2957,7 +2991,7 @@ export function WorkspaceSkillCreationPage() {
                       tagsText: event.target.value,
                     }))
                   }
-                  placeholder="meetings, summary, writing"
+                  placeholder="reuniões, resumo, escrita"
                 />
               </Field>
 
@@ -2973,10 +3007,11 @@ export function WorkspaceSkillCreationPage() {
           <div className="rounded-[28px] border border-border bg-card p-6">
             <div className="mb-5">
               <div className="text-base font-medium text-foreground">
-                Description
+                Descrição
               </div>
               <div className="mt-1 text-sm text-muted-foreground">
-                This summary appears in the skill header and skills list.
+                Este resumo aparece no cabeçalho das competências e na lista das
+                competências.
               </div>
             </div>
 
@@ -2989,18 +3024,18 @@ export function WorkspaceSkillCreationPage() {
                   descriptionBlocks: nextBlocks,
                 }))
               }
-              label="Skill description"
-              description="Keep exactly one canonical content block here."
+              label="Descrição das competências"
+              description="Mantenha exactamente um bloco de conteúdo canônico aqui."
               showCount
             />
 
             <div className="mt-6 border-t border-border pt-6">
               <div className="mb-5">
                 <div className="text-base font-medium text-foreground">
-                  Initial access
+                  Acesso inicial
                 </div>
                 <div className="mt-1 text-sm text-muted-foreground">
-                  Choose who can use this skill right after creation.
+                  Escolha quem pode usar essa habilidade logo após a criação.
                 </div>
               </div>
 
@@ -3014,7 +3049,7 @@ export function WorkspaceSkillCreationPage() {
 
               <div className="mt-5 rounded-2xl border border-border bg-muted/10 px-4 py-3 text-sm text-muted-foreground">
                 <div className="font-medium text-foreground">
-                  Initial access target
+                  Objetivo inicial de acesso
                 </div>
                 <div className="mt-1">
                   {resolveScopeTarget(
@@ -3030,7 +3065,7 @@ export function WorkspaceSkillCreationPage() {
 
           <div className="flex justify-end xl:col-span-2">
             <Button type="button" onClick={() => setStep("content")}>
-              Continue to content
+              Continuar com o conteúdo
             </Button>
           </div>
         </div>
@@ -3038,31 +3073,33 @@ export function WorkspaceSkillCreationPage() {
         <div className="grid gap-6 xl:grid-cols-[320px_minmax(0,1fr)]">
           <div className="rounded-[28px] border border-border bg-card p-5">
             <div className="mb-5">
-              <div className="text-base font-medium text-foreground">Paths</div>
+              <div className="text-base font-medium text-foreground">
+                Caminhos
+              </div>
               <div className="mt-1 text-sm text-muted-foreground">
-                {draft.attachmentFiles.length} path
-                {draft.attachmentFiles.length === 1 ? "" : "s"} in this skill
+                {draft.attachmentFiles.length} caminho
+                {draft.attachmentFiles.length === 1 ? "" : "s"} nesta habilidade
               </div>
             </div>
 
             <FieldGroup>
               <Field>
-                <FieldLabel>New path</FieldLabel>
+                <FieldLabel>Novo caminho</FieldLabel>
                 <Input
                   value={newPath}
                   onChange={(event) => setNewPath(event.target.value)}
-                  placeholder="content/new-note.md"
+                  placeholder="conteúdo/new-note.md"
                 />
               </Field>
               <Button type="button" variant="outline" onClick={addPath}>
                 <FilePlus2 data-icon="inline-start" />
-                Add path
+                Adicionar caminho
               </Button>
             </FieldGroup>
 
             <div className="mt-5">
               <div className="mb-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900 dark:border-emerald-900/70 dark:bg-emerald-950/40 dark:text-emerald-100">
-                {REQUIRED_SKILL_PATH} is required and cannot be removed.
+                {REQUIRED_SKILL_PATH} É necessário e não pode ser retirado.
               </div>
 
               <div className="flex flex-col gap-1">
@@ -3105,7 +3142,7 @@ export function WorkspaceSkillCreationPage() {
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                   <div className="min-w-0 flex-1">
                     <Field>
-                      <FieldLabel>Path</FieldLabel>
+                      <FieldLabel>Caminho</FieldLabel>
                       <Input
                         value={selectedPathDraft}
                         onChange={(event) =>
@@ -3124,8 +3161,8 @@ export function WorkspaceSkillCreationPage() {
                       />
                       <FieldDescription>
                         {isRequiredSkillPath(selectedFile.path)
-                          ? `${REQUIRED_SKILL_PATH} is required and its path is fixed.`
-                          : "Rename this path with nested values like `references/checklist.md`."}
+                          ? `${REQUIRED_SKILL_PATH} é obrigatório e tem um caminho fixo.`
+                          : "Renomeie o caminho usando um valor como `references/checklist.md`."}
                       </FieldDescription>
                     </Field>
                   </div>
@@ -3137,7 +3174,7 @@ export function WorkspaceSkillCreationPage() {
                     disabled={isRequiredSkillPath(selectedFile.path)}
                   >
                     <Trash2 data-icon="inline-start" />
-                    Remove path
+                    Remover caminho
                   </Button>
                 </div>
 
@@ -3151,7 +3188,7 @@ export function WorkspaceSkillCreationPage() {
                     }))
                   }
                   label={skillFileName(selectedFile.path)}
-                  description="Edit the blocks stored at this path."
+                  description="Edite os blocos armazenados neste caminho."
                   showCount
                 />
 
@@ -3161,7 +3198,7 @@ export function WorkspaceSkillCreationPage() {
                     variant="outline"
                     onClick={() => setStep("metadata")}
                   >
-                    Back to basic info
+                    Voltar às informações básicas
                   </Button>
                   <Button
                     type="button"
@@ -3176,13 +3213,13 @@ export function WorkspaceSkillCreationPage() {
                     ) : (
                       <Save data-icon="inline-start" />
                     )}
-                    Create skill
+                    Criar habilidade
                   </Button>
                 </div>
               </div>
             ) : (
               <div className="rounded-[24px] border border-dashed border-border bg-muted/10 px-5 py-14 text-sm text-muted-foreground">
-                Create a path on the left to start editing content.
+                Criar um caminho à esquerda para começar a editar conteúdo.
               </div>
             )}
           </div>
@@ -3239,7 +3276,7 @@ export function MarketplaceSkillPreviewPage({ skillId }: { skillId: string }) {
       toast.error(
         error instanceof Error
           ? error.message
-          : "Failed to load marketplace skill"
+          : "Não conseguiu carregar habilidades de mercado"
       )
     } finally {
       setLoading(false)
@@ -3284,7 +3321,7 @@ export function MarketplaceSkillPreviewPage({ skillId }: { skillId: string }) {
           onClick={() => router.push("/dashboard/skills")}
         >
           <ArrowLeft data-icon="inline-start" />
-          Back
+          Voltar
         </Button>
       </div>
 
@@ -3292,11 +3329,11 @@ export function MarketplaceSkillPreviewPage({ skillId }: { skillId: string }) {
         <CardHeader className="border-b border-border bg-muted/20">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
-              <CardTitle>{skill?.name || "Skill preview"}</CardTitle>
+              <CardTitle>{skill?.name || "Previsão de competências"}</CardTitle>
               <CardDescription>
                 {skill
-                  ? "Preview this official skill before installing it in the workspace."
-                  : "Select a skill from the list to preview it."}
+                  ? "Verifique esta habilidade oficial antes de instalá-la no espaço de trabalho."
+                  : "Selecione uma habilidade da lista para preveja-la."}
               </CardDescription>
             </div>
 
@@ -3312,12 +3349,12 @@ export function MarketplaceSkillPreviewPage({ skillId }: { skillId: string }) {
                     }
                   >
                     <FileText data-icon="inline-start" />
-                    Open installed skill
+                    Habilidade instalada aberta
                   </Button>
                 ) : (
                   <Button onClick={() => setInstallDialogOpen(true)}>
                     <UploadCloud data-icon="inline-start" />
-                    Install
+                    Instalar
                   </Button>
                 )}
               </div>
@@ -3328,11 +3365,11 @@ export function MarketplaceSkillPreviewPage({ skillId }: { skillId: string }) {
           {loading ? (
             <div className="flex items-center justify-center py-16 text-sm text-muted-foreground">
               <Loader2 className="mr-2 animate-spin" />
-              Loading skill preview...
+              Previsão de habilidades de carregamento...
             </div>
           ) : !skill ? (
             <div className="rounded-[24px] border border-dashed border-border bg-muted/10 px-5 py-14 text-sm text-muted-foreground">
-              Skill not found.
+              Habilidade não encontrada.
             </div>
           ) : (
             <div className="flex flex-col gap-6">
@@ -3340,14 +3377,14 @@ export function MarketplaceSkillPreviewPage({ skillId }: { skillId: string }) {
                 <div className="flex flex-col gap-4">
                   <Card>
                     <CardHeader>
-                      <CardTitle className="text-base">Overview</CardTitle>
+                      <CardTitle className="text-base">Visão geral</CardTitle>
                       <CardDescription>
-                        Marketplace metadata for discovery and installation.
+                        Metadados do mercado para descoberta e instalação.
                       </CardDescription>
                     </CardHeader>
                     <CardContent className="flex flex-col gap-4">
                       <div className="flex flex-wrap gap-2">
-                        <Badge variant="outline">Official</Badge>
+                        <Badge variant="outline">Oficial</Badge>
                         <Badge variant="outline">{skill.slug}</Badge>
                         {skill.latestVersion?.version ? (
                           <Badge variant="secondary">
@@ -3357,56 +3394,57 @@ export function MarketplaceSkillPreviewPage({ skillId }: { skillId: string }) {
                       </div>
                       <div className="text-sm text-muted-foreground">
                         {skillDescriptionText(skill.description) ||
-                          "No description provided."}
+                          "Nenhuma descrição fornecida."}
                       </div>
                       <div className="grid gap-3 md:grid-cols-2">
                         <div className="rounded-2xl border border-border bg-muted/10 p-4">
                           <div className="text-xs tracking-[0.16em] text-muted-foreground uppercase">
-                            Publisher
+                            Editora
                           </div>
                           <div className="mt-2 text-sm font-medium text-foreground">
-                            {skill.authorName || "Platform admin"}
+                            {skill.authorName || "Administrador de plataforma"}
                           </div>
                           <div className="mt-1 text-sm text-muted-foreground">
-                            Updated {formatDate(skill.updatedAt)}
+                            Atualizado {formatDate(skill.updatedAt)}
                           </div>
                         </div>
                         <div className="rounded-2xl border border-border bg-muted/10 p-4">
                           <div className="text-xs tracking-[0.16em] text-muted-foreground uppercase">
-                            Attachments
+                            Anexos
                           </div>
                           <div className="mt-2 text-sm font-medium text-foreground">
                             {skill.latestVersion?.attachmentFiles?.length || 0}{" "}
-                            path
+                            caminho
                             {skill.latestVersion?.attachmentFiles?.length === 1
                               ? ""
                               : "s"}
                           </div>
                           <div className="mt-1 text-sm text-muted-foreground">
                             {skill.latestVersion?.version
-                              ? `Version ${skill.latestVersion.version}`
-                              : "Latest release"}
+                              ? `Versão ${skill.latestVersion.version}`
+                              : "Última versão"}
                           </div>
                         </div>
                       </div>
                       <div className="rounded-2xl border border-border bg-muted/10 p-4 text-sm text-muted-foreground">
-                        Install this skill to create a workspace-managed version
-                        with its own description, attachments, and access rules.
+                        Instale esta habilidade para criar uma versão gerenciada
+                        no espaço de trabalho com sua própria descrição, anexos
+                        e regras de acesso.
                       </div>
                     </CardContent>
                   </Card>
 
                   <Card>
                     <CardHeader>
-                      <CardTitle className="text-base">Attachments</CardTitle>
+                      <CardTitle className="text-base">Anexos</CardTitle>
                       <CardDescription>
-                        Attachments included in the latest published version.
+                        Anexos incluídos na última versão publicada.
                       </CardDescription>
                     </CardHeader>
                     <CardContent>
                       {marketplaceAttachmentTree.length === 0 ? (
                         <div className="rounded-[24px] border border-dashed border-border bg-muted/10 px-5 py-10 text-sm text-muted-foreground">
-                          No attachments in this release.
+                          Não há anexos neste comunicado.
                         </div>
                       ) : (
                         <div className="flex flex-col gap-1">
@@ -3453,9 +3491,9 @@ export function MarketplaceSkillPreviewPage({ skillId }: { skillId: string }) {
 
                 <Card>
                   <CardHeader>
-                    <CardTitle className="text-base">Description</CardTitle>
+                    <CardTitle className="text-base">Descrição</CardTitle>
                     <CardDescription>
-                      The fixed skill body published in the latest release.
+                      O corpo de competências fixas publicado na última versão.
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
@@ -3466,12 +3504,10 @@ export function MarketplaceSkillPreviewPage({ skillId }: { skillId: string }) {
 
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-base">
-                    Attachment preview
-                  </CardTitle>
+                  <CardTitle className="text-base">Previsão do anexo</CardTitle>
                   <CardDescription>
                     {selectedAttachment?.path ||
-                      "Select an attachment to preview it."}
+                      "Selecione um anexo para visualizá-lo."}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -3523,11 +3559,11 @@ function MarketplaceImportDialog({
 
   async function handleSubmit() {
     if (sourceType === "github" && !githubRepoUrl.trim()) {
-      toast.error("Repository URL is required")
+      toast.error("É necessário o URL do repositório")
       return
     }
     if (sourceType === "clawhub" && !clawhubSlug.trim()) {
-      toast.error("ClawHub slug is required")
+      toast.error("ClawHub é necessário")
       return
     }
 
@@ -3550,14 +3586,16 @@ function MarketplaceImportDialog({
 
       toast.success(
         sourceType === "github"
-          ? "GitHub skill mirrored"
-          : "ClawHub skill mirrored"
+          ? "Habilidade GitHub espelhada"
+          : "Habilidade ClawHub espelhada"
       )
       onOpenChange(false)
       await onImported(result.skill)
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Failed to import skill"
+        error instanceof Error
+          ? error.message
+          : "Não conseguiu importar habilidades"
       )
     } finally {
       setSubmitting(false)
@@ -3568,10 +3606,11 @@ function MarketplaceImportDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Import mirrored skill</DialogTitle>
+          <DialogTitle>Importar habilidades espelhadas</DialogTitle>
           <DialogDescription>
-            Platform admins can mirror a skill into the marketplace from a
-            GitHub repository path or a ClawHub release archive.
+            Os administradores da plataforma podem espelhar uma habilidade no
+            mercado a partir de um caminho de repositório do GitHub ou de um
+            arquivo de lançamento do ClawHub.
           </DialogDescription>
         </DialogHeader>
 
@@ -3588,7 +3627,7 @@ function MarketplaceImportDialog({
           <TabsContent value="github" className="space-y-4">
             <FieldGroup>
               <Field>
-                <FieldLabel>Repository URL</FieldLabel>
+                <FieldLabel>URL do repositório</FieldLabel>
                 <FieldContent>
                   <Input
                     value={githubRepoUrl}
@@ -3597,13 +3636,14 @@ function MarketplaceImportDialog({
                     autoComplete="off"
                   />
                   <FieldDescription>
-                    Use the repository root URL. The importer will mirror only
-                    the path below, and that path must contain `SKILL.md`.
+                    Use a URL raiz do repositório. O importador irá refletir
+                    apenas o caminho abaixo, e esse caminho deve conter
+                    `SKILL.md`.
                   </FieldDescription>
                 </FieldContent>
               </Field>
               <Field>
-                <FieldLabel>Path</FieldLabel>
+                <FieldLabel>Caminho</FieldLabel>
                 <FieldContent>
                   <Input
                     value={githubPath}
@@ -3612,23 +3652,24 @@ function MarketplaceImportDialog({
                     autoComplete="off"
                   />
                   <FieldDescription>
-                    `.` imports from the repository root. Use a subdirectory
-                    when the repo contains many unrelated files.
+                    `.` importações a partir da raiz do repositório. Use um
+                    subdirectório quando o repo contém muitos arquivos não
+                    relacionados.
                   </FieldDescription>
                 </FieldContent>
               </Field>
               <Field>
-                <FieldLabel>Ref</FieldLabel>
+                <FieldLabel>Refereiro</FieldLabel>
                 <FieldContent>
                   <Input
                     value={githubRef}
                     onChange={(event) => setGitHubRef(event.target.value)}
-                    placeholder="main"
+                    placeholder="principal"
                     autoComplete="off"
                   />
                   <FieldDescription>
-                    Optional branch, tag, or commit. Leave empty to use the
-                    repository default branch.
+                    Facultativo ramo, tag, ou commit. Deixe vazio para usar o
+                    ramo padrão do repositório.
                   </FieldDescription>
                 </FieldContent>
               </Field>
@@ -3638,22 +3679,24 @@ function MarketplaceImportDialog({
           <TabsContent value="clawhub" className="space-y-4">
             <FieldGroup>
               <Field>
-                <FieldLabel>Owner ID (optional)</FieldLabel>
+                <FieldLabel>
+                  Identificação do proprietário (opcional)
+                </FieldLabel>
                 <FieldContent>
                   <Input
                     value={clawhubOwnerId}
                     onChange={(event) => setClawhubOwnerId(event.target.value)}
-                    placeholder="kn73rqfztb1dtgk3pwgas0j7ed823j8d"
+                    placeholder="N.e.r.r.fztb1dtgk3pwgas0j7ed823j8d"
                     autoComplete="off"
                   />
                   <FieldDescription>
-                    Optional. Keep it when you have the legacy owner ID and want
-                    extra archive verification.
+                    Fica com ele quando tiver a identificação do proprietário e
+                    quiser verificação extra de arquivo.
                   </FieldDescription>
                 </FieldContent>
               </Field>
               <Field>
-                <FieldLabel>Slug</FieldLabel>
+                <FieldLabel>Cachorro</FieldLabel>
                 <FieldContent>
                   <Input
                     value={clawhubSlug}
@@ -3662,12 +3705,12 @@ function MarketplaceImportDialog({
                     autoComplete="off"
                   />
                   <FieldDescription>
-                    Skill slug used by the official ClawHub download API.
+                    Skill slug usado pela API oficial de download do ClawHub.
                   </FieldDescription>
                 </FieldContent>
               </Field>
               <Field>
-                <FieldLabel>Version</FieldLabel>
+                <FieldLabel>Versão</FieldLabel>
                 <FieldContent>
                   <Input
                     value={clawhubVersion}
@@ -3676,8 +3719,8 @@ function MarketplaceImportDialog({
                     autoComplete="off"
                   />
                   <FieldDescription>
-                    Optional published version. Leave empty to mirror the latest
-                    archive returned by ClawHub.
+                    A versão publicada é opcional. Deixe vazia para espelhar o
+                    último arquivo devolvido pelo ClawHub.
                   </FieldDescription>
                 </FieldContent>
               </Field>
@@ -3691,7 +3734,7 @@ function MarketplaceImportDialog({
             onClick={() => onOpenChange(false)}
             disabled={submitting}
           >
-            Cancel
+            Cancelar
           </Button>
           <Button onClick={() => void handleSubmit()} disabled={submitting}>
             {submitting ? (
@@ -3699,7 +3742,7 @@ function MarketplaceImportDialog({
             ) : (
               <UploadCloud data-icon="inline-start" />
             )}
-            Import mirror
+            Espelho de importação
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -3819,7 +3862,9 @@ export default function SkillsPage() {
       setInstalled(nextInstalled)
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Failed to load skills"
+        error instanceof Error
+          ? error.message
+          : "Falhou em carregar habilidades"
       )
     } finally {
       setLoadingPage(false)
@@ -3865,11 +3910,14 @@ export default function SkillsPage() {
       <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
         <div className="max-w-3xl">
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            Skills
+            Habilidades
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Browse workspace skills and official skills in one list.
-            {workspaceName ? ` Current workspace: ${workspaceName}.` : ""}
+            Explore as competências no espaço de trabalho e as competências
+            oficiais numa lista.
+            {workspaceName
+              ? ` Espaço de trabalho atual: ${workspaceName} .`
+              : ""}
           </p>
         </div>
 
@@ -3879,19 +3927,19 @@ export default function SkillsPage() {
             <Input
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search skills"
+              placeholder="Habilidades de pesquisa"
               className="pl-10"
             />
           </div>
 
           <Button onClick={() => router.push("/dashboard/skills/new")}>
             <Plus data-icon="inline-start" />
-            New skill
+            Novas habilidades
           </Button>
           {canManagePlatformSkills ? (
             <Button variant="outline" onClick={() => setImportDialogOpen(true)}>
               <UploadCloud data-icon="inline-start" />
-              Import mirror
+              Espelho de importação
             </Button>
           ) : null}
           <Button
@@ -3904,7 +3952,7 @@ export default function SkillsPage() {
             ) : (
               <ArrowUpRight data-icon="inline-start" />
             )}
-            Refresh
+            Atualizar
           </Button>
         </div>
       </div>
@@ -3914,27 +3962,27 @@ export default function SkillsPage() {
           {loadingPage ? (
             <div className="flex items-center justify-center px-6 py-12 text-sm text-muted-foreground">
               <Loader2 className="mr-2 animate-spin" />
-              Loading skills...
+              Habilidades de carregamento...
             </div>
           ) : skillRows.length === 0 ? (
             <div className="px-6 py-12 text-sm text-muted-foreground">
-              No skills matched this view.
+              Nenhuma habilidade correspondia a esta visão.
             </div>
           ) : (
             <Table className="table-fixed">
               <TableHeader>
                 <TableRow>
                   <TableHead className="w-[52%] whitespace-normal">
-                    Skill
+                    Competências
                   </TableHead>
                   <TableHead className="w-[18%] whitespace-normal">
-                    Source
+                    Fonte
                   </TableHead>
                   <TableHead className="w-[14%] whitespace-normal">
                     Status
                   </TableHead>
                   <TableHead className="w-[16%] whitespace-normal">
-                    Updated
+                    Atualizado
                   </TableHead>
                 </TableRow>
               </TableHeader>
@@ -3964,7 +4012,8 @@ export default function SkillsPage() {
                             ) : null}
                           </div>
                           <div className="mt-1 line-clamp-2 text-sm text-muted-foreground">
-                            {row.descriptionText || "No description provided."}
+                            {row.descriptionText ||
+                              "Nenhuma descrição fornecida."}
                           </div>
                           {row.sourceSlug ? (
                             <div className="mt-2 text-xs text-muted-foreground">

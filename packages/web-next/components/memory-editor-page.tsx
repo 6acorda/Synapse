@@ -76,7 +76,7 @@ export default function MemoryEditorPage({ memoryId }: { memoryId?: string }) {
     useWorkspace()
   const { user } = useAuthStore()
   const effectiveCurrentWorkspaceMemberId = currentWorkspaceMemberId || ""
-  const currentWorkspaceMemberLabel = user?.name || user?.email || "Me"
+  const currentWorkspaceMemberLabel = user?.name || user?.email || "Perfil"
 
   const returnTo = searchParams.get("returnTo") || "/dashboard/memories"
 
@@ -153,7 +153,9 @@ export default function MemoryEditorPage({ memoryId }: { memoryId?: string }) {
     } catch (error) {
       clientLog.error("Failed to load memory editor:", error)
       toast.error(
-        error instanceof Error ? error.message : "Failed to load memory"
+        error instanceof Error
+          ? error.message
+          : "Não conseguiu carregar memória"
       )
     } finally {
       setLoading(false)
@@ -237,7 +239,10 @@ export default function MemoryEditorPage({ memoryId }: { memoryId?: string }) {
   }
 
   function leavePage() {
-    if (dirty && !window.confirm("Discard unsaved memory changes?")) {
+    if (
+      dirty &&
+      !window.confirm("Descarregar mudanças de memória não guardadas?")
+    ) {
       return
     }
     router.push(returnTo)
@@ -250,7 +255,7 @@ export default function MemoryEditorPage({ memoryId }: { memoryId?: string }) {
       !editor.textDigest.trim()
     ) {
       toast.error(
-        "Add at least one non-empty block or a text digest before saving."
+        "Adicionar pelo menos um bloco não vazio ou um texto antes de guardar."
       )
       return
     }
@@ -265,7 +270,7 @@ export default function MemoryEditorPage({ memoryId }: { memoryId?: string }) {
       const savedMemory = (result?.memory || result) as Memory
 
       if (editor.mode === "create") {
-        toast.success("Memory created")
+        toast.success("Memória criada")
         router.push(
           `/dashboard/memories/${savedMemory.id}?returnTo=${encodeURIComponent(returnTo)}`
         )
@@ -276,11 +281,13 @@ export default function MemoryEditorPage({ memoryId }: { memoryId?: string }) {
       setMemory(savedMemory)
       setEditor(nextEditor)
       setBaselineSignature(serializeEditorState(nextEditor))
-      toast.success("Memory updated")
+      toast.success("Memória atualizada")
     } catch (error) {
       clientLog.error("Failed to save memory:", error)
       toast.error(
-        error instanceof Error ? error.message : "Failed to save memory"
+        error instanceof Error
+          ? error.message
+          : "Não conseguiu salvar a memória"
       )
     } finally {
       setSaving(false)
@@ -289,16 +296,18 @@ export default function MemoryEditorPage({ memoryId }: { memoryId?: string }) {
 
   async function deleteMemory() {
     if (!workspaceId || !editor?.id) return
-    if (!window.confirm("Delete this memory?")) return
+    if (!window.confirm("Eliminar esta memória?")) return
 
     try {
       await api.deleteMemory(workspaceId, editor.id)
-      toast.success("Memory deleted")
+      toast.success("Memória apagada")
       router.push(returnTo)
     } catch (error) {
       clientLog.error("Failed to delete memory:", error)
       toast.error(
-        error instanceof Error ? error.message : "Failed to delete memory"
+        error instanceof Error
+          ? error.message
+          : "Não conseguiu excluir a memória"
       )
     }
   }
@@ -309,15 +318,15 @@ export default function MemoryEditorPage({ memoryId }: { memoryId?: string }) {
         <div className="flex items-center gap-3">
           <Button type="button" variant="outline" size="sm" onClick={leavePage}>
             <ArrowLeft data-icon="inline-start" />
-            Back
+            Voltar
           </Button>
           <div className="flex flex-col gap-1">
             <div className="text-xl font-semibold text-foreground">
-              {memoryId ? "Edit Memory" : "New Memory"}
+              {memoryId ? "Edição Memória" : "Nova Memória"}
             </div>
             <div className="text-sm text-muted-foreground">
-              Edit the content or move it to another path to change who can read
-              it.
+              Edite o conteúdo ou mude-o para outro caminho para mudar quem pode
+              lê-lo.
             </div>
           </div>
         </div>
@@ -333,7 +342,7 @@ export default function MemoryEditorPage({ memoryId }: { memoryId?: string }) {
                 disabled={saving}
               >
                 <Trash2 data-icon="inline-start" />
-                Delete
+                Excluir
               </Button>
             ) : null}
             <Button
@@ -343,7 +352,7 @@ export default function MemoryEditorPage({ memoryId }: { memoryId?: string }) {
               disabled={saving}
             >
               <Save data-icon="inline-start" />
-              {saving ? "Saving..." : "Save"}
+              {saving ? "Saving..." : "Salvar"}
             </Button>
           </div>
         ) : null}
@@ -354,7 +363,7 @@ export default function MemoryEditorPage({ memoryId }: { memoryId?: string }) {
           {loading || !editor ? (
             <Card className="rounded-[28px]">
               <CardContent className="px-6 py-10 text-sm text-muted-foreground">
-                Loading memory editor...
+                A carregar o editor de memória...
               </CardContent>
             </Card>
           ) : (
@@ -364,9 +373,9 @@ export default function MemoryEditorPage({ memoryId }: { memoryId?: string }) {
               className="flex flex-col gap-4"
             >
               <TabsList className="w-full justify-start">
-                <TabsTrigger value="content">Content</TabsTrigger>
-                <TabsTrigger value="location">Visibility</TabsTrigger>
-                <TabsTrigger value="attributes">Attributes</TabsTrigger>
+                <TabsTrigger value="content">Conteúdo</TabsTrigger>
+                <TabsTrigger value="location">Visibilidade</TabsTrigger>
+                <TabsTrigger value="attributes">Atributos</TabsTrigger>
               </TabsList>
 
               <TabsContent value="content" className="mt-0">
@@ -381,7 +390,7 @@ export default function MemoryEditorPage({ memoryId }: { memoryId?: string }) {
                           contentBlocks: blocks,
                         }))
                       }
-                      label="Edit Memory Content"
+                      label="Editar o conteúdo da memória"
                       description={null}
                       showCount={false}
                     />
@@ -392,15 +401,14 @@ export default function MemoryEditorPage({ memoryId }: { memoryId?: string }) {
               <TabsContent value="location" className="mt-0">
                 <Card className="rounded-[28px]">
                   <CardHeader>
-                    <CardTitle>Path And Visibility</CardTitle>
+                    <CardTitle>Caminho e visibilidade</CardTitle>
                     <CardDescription>
-                      A memory inherits visibility from its path. Moving it to
-                      another path changes who can read it.
+                      Uma memória herda a visibilidade do seu caminho.
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="flex flex-col gap-6">
                     <Field>
-                      <FieldLabel>Visibility path</FieldLabel>
+                      <FieldLabel>Percurso de visibilidade</FieldLabel>
                       <Button
                         type="button"
                         variant="outline"
@@ -409,24 +417,24 @@ export default function MemoryEditorPage({ memoryId }: { memoryId?: string }) {
                       >
                         <div className="min-w-0 text-left">
                           <div className="truncate text-sm font-medium text-foreground">
-                            {selectedFolderLabel || "Select a path"}
+                            {selectedFolderLabel || "Selecionar um caminho"}
                           </div>
                           <div className="mt-1 truncate text-sm text-muted-foreground">
                             {selectedFolder
                               ? describeFolderVisibility(selectedFolder)
-                              : "Select a path to define visibility."}
+                              : "Selecionar um caminho para definir a visibilidade."}
                           </div>
                         </div>
                         <FolderOpen className="size-4 shrink-0 text-muted-foreground" />
                       </Button>
                       <FieldDescription>
-                        Choose the path first. The selected path is the visible
-                        range.
+                        Escolha o caminho primeiro. O caminho selecionado é o
+                        alcance visível.
                       </FieldDescription>
                     </Field>
 
                     <Field>
-                      <FieldLabel>Selected path</FieldLabel>
+                      <FieldLabel>Caminho selecionado</FieldLabel>
                       <Input
                         value={selectedFolderLabel || "Select a path"}
                         disabled
@@ -434,7 +442,7 @@ export default function MemoryEditorPage({ memoryId }: { memoryId?: string }) {
                     </Field>
 
                     <Field>
-                      <FieldLabel>Who can read it</FieldLabel>
+                      <FieldLabel>Quem sabe ler?</FieldLabel>
                       <Input
                         value={
                           selectedFolder
@@ -444,8 +452,8 @@ export default function MemoryEditorPage({ memoryId }: { memoryId?: string }) {
                         disabled
                       />
                       <FieldDescription>
-                        Managers of the destination path can edit, move, or
-                        delete memories stored there.
+                        Os gerentes do caminho de destino podem editar, mover ou
+                        excluir memórias armazenadas lá.
                       </FieldDescription>
                     </Field>
                   </CardContent>
@@ -456,9 +464,9 @@ export default function MemoryEditorPage({ memoryId }: { memoryId?: string }) {
                   onOpenChange={setPathPickerOpen}
                   folders={folders}
                   value={selectedFolderId}
-                  title="Choose visibility path"
-                  description="Browse the path tree. The path you choose becomes the memory's visibility range."
-                  confirmLabel="Use this path"
+                  title="Escolha o caminho de visibilidade"
+                  description="O caminho escolhido torna-se a faixa de visibilidade da memória."
+                  confirmLabel="Usar este caminho"
                   onConfirm={(folder) => {
                     selectFolder(folder)
                   }}
@@ -468,14 +476,15 @@ export default function MemoryEditorPage({ memoryId }: { memoryId?: string }) {
               <TabsContent value="attributes" className="mt-0">
                 <Card className="rounded-[28px]">
                   <CardHeader>
-                    <CardTitle>Attributes</CardTitle>
+                    <CardTitle>Atributos</CardTitle>
                     <CardDescription>
-                      These values affect recall and memory lifecycle.
+                      Estes valores afetam o recall e o ciclo de vida da
+                      memória.
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="flex flex-col gap-6">
                     <Field>
-                      <FieldLabel>Text digest</FieldLabel>
+                      <FieldLabel>Digestão de texto</FieldLabel>
                       <Input
                         value={editor.textDigest}
                         onChange={(event) =>
@@ -484,13 +493,13 @@ export default function MemoryEditorPage({ memoryId }: { memoryId?: string }) {
                             textDigest: event.target.value,
                           }))
                         }
-                        placeholder="Short summary for list views"
+                        placeholder="Resumo curto para visualizações de listas"
                       />
                     </Field>
 
                     <FieldGroup className="md:grid md:grid-cols-2">
                       <Field>
-                        <FieldLabel>Category</FieldLabel>
+                        <FieldLabel>Categoria</FieldLabel>
                         <Select
                           value={editor.category}
                           onValueChange={(value) =>
@@ -505,26 +514,28 @@ export default function MemoryEditorPage({ memoryId }: { memoryId?: string }) {
                           </SelectTrigger>
                           <SelectContent>
                             <SelectGroup>
-                              <SelectItem value="fact">Fact</SelectItem>
+                              <SelectItem value="fact">Facto</SelectItem>
                               <SelectItem value="preference">
-                                Preference
+                                Preferência
                               </SelectItem>
-                              <SelectItem value="decision">Decision</SelectItem>
+                              <SelectItem value="decision">Decisão</SelectItem>
                               <SelectItem value="relationship">
-                                Relationship
+                                Relação
                               </SelectItem>
                               <SelectItem value="procedure">
-                                Procedure
+                                Procedimento
                               </SelectItem>
-                              <SelectItem value="artifact">Artifact</SelectItem>
-                              <SelectItem value="summary">Summary</SelectItem>
+                              <SelectItem value="artifact">
+                                Artefacto
+                              </SelectItem>
+                              <SelectItem value="summary">Resumo</SelectItem>
                             </SelectGroup>
                           </SelectContent>
                         </Select>
                       </Field>
 
                       <Field>
-                        <FieldLabel>State</FieldLabel>
+                        <FieldLabel>Estado</FieldLabel>
                         <Select
                           value={editor.state}
                           onValueChange={(value) =>
@@ -539,11 +550,13 @@ export default function MemoryEditorPage({ memoryId }: { memoryId?: string }) {
                           </SelectTrigger>
                           <SelectContent>
                             <SelectGroup>
-                              <SelectItem value="active">Active</SelectItem>
+                              <SelectItem value="active">Ativo</SelectItem>
                               <SelectItem value="superseded">
-                                Superseded
+                                Superados
                               </SelectItem>
-                              <SelectItem value="archived">Archived</SelectItem>
+                              <SelectItem value="archived">
+                                Arquivado
+                              </SelectItem>
                             </SelectGroup>
                           </SelectContent>
                         </Select>
@@ -552,7 +565,7 @@ export default function MemoryEditorPage({ memoryId }: { memoryId?: string }) {
 
                     <FieldGroup className="md:grid md:grid-cols-2">
                       <Field>
-                        <FieldLabel>Importance</FieldLabel>
+                        <FieldLabel>Importância</FieldLabel>
                         <Input
                           type="number"
                           min={0}
@@ -569,7 +582,7 @@ export default function MemoryEditorPage({ memoryId }: { memoryId?: string }) {
                       </Field>
 
                       <Field>
-                        <FieldLabel>Confidence</FieldLabel>
+                        <FieldLabel>Confiança</FieldLabel>
                         <Input
                           type="number"
                           min={0}
@@ -596,7 +609,7 @@ export default function MemoryEditorPage({ memoryId }: { memoryId?: string }) {
                             tags: event.target.value,
                           }))
                         }
-                        placeholder="comma, separated, tags"
+                        placeholder="Camaradas, segregadas, etiquetas"
                       />
                     </Field>
                   </CardContent>

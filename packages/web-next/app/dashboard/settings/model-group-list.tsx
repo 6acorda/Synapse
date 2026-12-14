@@ -108,17 +108,17 @@ export default function ModelGroupList({
 
   const emptyLabel =
     scope === MODEL_GROUP_OWNER_TYPE.PLATFORM
-      ? "No platform model groups configured"
+      ? "Nenhum grupo de modelo da plataforma configurado"
       : scope === MODEL_GROUP_OWNER_TYPE.WORKSPACE_MEMBER
-        ? "No member model groups configured"
-        : "No workspace model groups configured"
+        ? "Nenhum grupo de modelo de membro configurado"
+        : "Nenhum grupo de modelo do espaço de trabalho configurado"
 
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">
-          Configure model groups, routing strategies, and failover chains for
-          this scope.
+          Configurar grupos de modelos, estratégias de roteamento e cadeias de
+          falhas para este escopo.
         </p>
         <div className="flex gap-2">
           <Button
@@ -127,7 +127,7 @@ export default function ModelGroupList({
             onClick={() => void loadGroups()}
             className="border-gray-200 hover:bg-gray-50 dark:border-white/10 dark:hover:bg-white/5"
           >
-            <RefreshCw className="mr-1 h-4 w-4" /> Refresh
+            <RefreshCw className="mr-1 h-4 w-4" /> Atualizar
           </Button>
           <Button
             size="sm"
@@ -137,7 +137,7 @@ export default function ModelGroupList({
             }}
             className="bg-primary hover:bg-primary/80"
           >
-            <Plus className="mr-1 h-4 w-4" /> New Group
+            <Plus className="mr-1 h-4 w-4" /> Novo grupo
           </Button>
         </div>
       </div>
@@ -152,7 +152,7 @@ export default function ModelGroupList({
             <Cpu className="mb-4 h-12 w-12 text-muted-foreground/50" />
             <p className="text-muted-foreground">{emptyLabel}</p>
             <p className="mt-1 text-xs text-muted-foreground/60">
-              Create a group to manage AI model routing.
+              Crie um grupo para gerenciar o roteamento de modelos de IA.
             </p>
           </CardContent>
         </Card>
@@ -269,7 +269,7 @@ function GroupCard({
             onClick={onEdit}
             className="text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-foreground"
           >
-            Edit
+            Edição
           </Button>
           <Button
             asChild

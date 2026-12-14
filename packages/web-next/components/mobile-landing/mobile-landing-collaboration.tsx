@@ -14,41 +14,47 @@ const ease: [number, number, number, number] = [0.22, 1, 0.36, 1]
 const features = [
   {
     icon: MessageSquareMore,
-    title: "同群协作",
-    text: "人与 Agent 在同一条线程推进",
+    title: "Colaboração em grupo",
+    text: "Humano e Agente avançam na mesma thread",
   },
   {
     icon: BrainCircuit,
-    title: "共享记忆",
-    text: "交付沉淀，下一个角色接着做",
+    title: "Memória compartilhada",
+    text: "Entregar resumo para o próximo agente continuar",
   },
   {
     icon: UsersRound,
-    title: "过程可见",
-    text: "拉人、更新都有系统消息",
+    title: "Processo visível",
+    text: "Convites e atualizações têm mensagens do sistema",
   },
 ] as const
 
 const stream = [
-  { kind: "system", text: "Celine 将 Brief Writer 拉入了群聊" },
+  {
+    kind: "system",
+    text: "Celine adicionou Brief Writer ao grupo de conversa",
+  },
   {
     kind: "user",
     name: "Celine",
-    text: "先起一版董事会摘要，把结论和 blocker 写进共享记忆。",
+    text: "Primeiro, crie um resumo da reunião do conselho; depois, escreva as conclusões e bloqueadores na memória compartilhada.",
   },
   {
     kind: "actor",
     name: "Brief Writer",
     tone: "sky",
-    text: "初稿已交付，关键结论已写回共享记忆。",
-    meta: "共享记忆已更新",
+    text: "Rascunho entregue; conclusões principais escritas de volta na memória compartilhada.",
+    meta: "Memória compartilhada atualizada",
   },
-  { kind: "system", text: "Celine 将 Risk Analyst 拉入了群聊" },
+  {
+    kind: "system",
+    text: "Celine adicionou Risk Analyst ao grupo de conversa",
+  },
   {
     kind: "actor",
     name: "Risk Analyst",
     tone: "amber",
-    text: "读取记忆后建议单列移动端 onboarding 风险。",
+    text: "Após ler a memória, sugere-se listar riscos de onboarding móvel em uma coluna única.",
   },
 ] as const
 
@@ -56,8 +62,8 @@ export function MobileLandingCollaboration() {
   return (
     <MobileSection id="collab">
       <MobileSectionHeader
-        title="同一条群聊，就是同一个协作现场"
-        subtitle="拉人、分工、交付、沉淀都发生在同一处"
+        title="O mesmo grupo de chat é o mesmo local de colaboração"
+        subtitle="Convidar pessoas, dividir tarefas, entregar resultados e consolidar tudo em um único lugar"
       />
 
       <div className="mx-auto mt-7 grid max-w-md grid-cols-3 gap-2.5">
@@ -88,10 +94,10 @@ export function MobileLandingCollaboration() {
       >
         <div className="border-b border-slate-200/70 px-4 py-3">
           <div className="text-[12px] font-semibold text-slate-950">
-            董事会发布摘要
+            Resumo da reunião do conselho
           </div>
           <div className="mt-0.5 text-[10px] text-slate-500">
-            系统消息可见，记忆承接上下文
+            Mensagens do sistema visíveis, memória que mantém o contexto
           </div>
         </div>
         <div className="space-y-2.5 px-3 py-4">

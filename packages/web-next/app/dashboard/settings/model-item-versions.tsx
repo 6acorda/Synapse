@@ -69,15 +69,15 @@ export default function ModelItemVersions({
           onClick={onBack}
           className="text-muted-foreground hover:text-foreground"
         >
-          <ArrowLeft className="mr-1 h-4 w-4" /> Back
+          <ArrowLeft className="mr-1 h-4 w-4" /> Voltar
         </Button>
         <div>
           <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground">
             <History className="h-5 w-5 text-blue-400" />
-            Configuration History
+            História da configuração
           </h2>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            Each edit creates an immutable version snapshot
+            Cada edição cria um instantâneo de versão imutável
           </p>
         </div>
       </div>
@@ -88,7 +88,7 @@ export default function ModelItemVersions({
         </div>
       ) : versions.length === 0 ? (
         <p className="py-8 text-center text-muted-foreground">
-          No versions found
+          Nenhuma versão encontrada
         </p>
       ) : (
         <div className="grid gap-3">
@@ -107,7 +107,7 @@ export default function ModelItemVersions({
                           : "border-blue-500/20 bg-blue-500/10 text-blue-400"
                       }`}
                     >
-                      v{v.version} {idx === 0 ? "(current)" : null}
+                      v{v.version} {idx === 0 ? "(atual)" : null}
                     </Badge>
                     <Badge className="border-violet-500/20 bg-violet-500/10 text-xs text-violet-400">
                       {v.vendor}
@@ -120,19 +120,21 @@ export default function ModelItemVersions({
                   </div>
                   <div className="flex items-center gap-1 text-xs text-muted-foreground">
                     <Clock className="h-3 w-3" />
-                    {v.createdAt ? new Date(v.createdAt).toLocaleString() : ""}
+                    {v.createdAt
+                      ? new Date(v.createdAt).toLocaleString("pt-BR")
+                      : ""}
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4 text-sm md:grid-cols-4">
                   <div>
                     <span className="block text-xs text-muted-foreground">
-                      Model
+                      Modelo
                     </span>
                     <span className="text-foreground">{v.modelName}</span>
                   </div>
                   <div>
                     <span className="block text-xs text-muted-foreground">
-                      Base URL
+                      URL de base
                     </span>
                     <span className="block truncate text-foreground">
                       {v.baseUrl}
@@ -140,18 +142,18 @@ export default function ModelItemVersions({
                   </div>
                   <div>
                     <span className="block text-xs text-muted-foreground">
-                      Max Output Tokens
+                      Tokens de saída máxima
                     </span>
                     <span className="text-foreground">{v.maxOutputTokens}</span>
                   </div>
                   <div>
                     <span className="block text-xs text-muted-foreground">
-                      Capabilities
+                      Capacidades
                     </span>
                     <span className="text-foreground">
                       {v.capabilityTags?.length
                         ? v.capabilityTags.join(", ")
-                        : "None"}
+                        : "Nenhum"}
                     </span>
                   </div>
                 </div>

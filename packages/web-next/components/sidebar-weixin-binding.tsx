@@ -71,7 +71,7 @@ export function SidebarWeixinBinding() {
   const { workspaceId, currentWorkspaceMemberId } = useWorkspace()
   const currentUser = useAuthStore((state) => state.user)
   const currentUserId = currentUser?.id || null
-  const currentUserName = currentUser?.name || "自己"
+  const currentUserName = currentUser?.name || "Próprio"
 
   const [loadingBinding, setLoadingBinding] = React.useState(true)
   const [binding, setBinding] =
@@ -216,7 +216,9 @@ export function SidebarWeixinBinding() {
             await api.getCurrentUserWeixinBinding(activeWorkspaceId)
           if (!cancelled) {
             setBinding(bindingResult?.binding || null)
-            toast.success("绑定成功", { position: "top-center" })
+            toast.success("Vínculo estabelecido com sucesso", {
+              position: "top-center",
+            })
           }
           return
         }
@@ -319,7 +321,7 @@ export function SidebarWeixinBinding() {
         selectedUsage === "self" ? currentWorkspaceMemberId || null : null
       )
       setBinding(result?.binding || null)
-      toast.success("已保存", { position: "top-center" })
+      toast.success("Salvo", { position: "top-center" })
       closeDialog()
     } catch (saveError) {
       clientLog.error("Failed to save WeChat binding target:", saveError)
@@ -381,7 +383,7 @@ export function SidebarWeixinBinding() {
             ) : (
               <>
                 <WechatIcon className="size-4" />
-                Connect Wechat
+                Conectar o Wechat
               </>
             )}
           </Button>
@@ -403,7 +405,7 @@ export function SidebarWeixinBinding() {
       >
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle>Connect Wechat</DialogTitle>
+            <DialogTitle>Conectar o Wechat</DialogTitle>
             {starting ||
             session?.status === WEIXIN_QR_LOGIN_STATUS.SCANNED ||
             session?.status === WEIXIN_QR_LOGIN_STATUS.CONFIRMED ||
@@ -411,14 +413,14 @@ export function SidebarWeixinBinding() {
             session?.status === WEIXIN_QR_LOGIN_STATUS.ERROR ? (
               <DialogDescription>
                 {starting
-                  ? "Preparing QR..."
+                  ? "Preparando o QR..."
                   : session?.status === WEIXIN_QR_LOGIN_STATUS.SCANNED
-                    ? "Confirm on your phone."
+                    ? "Confirme pelo telefone."
                     : session?.status === WEIXIN_QR_LOGIN_STATUS.CONFIRMED
-                      ? "Choose how to use it."
+                      ? "Escolha como usá-lo."
                       : session?.status === WEIXIN_QR_LOGIN_STATUS.EXPIRED
-                        ? "QR expired."
-                        : "Connect failed."}
+                        ? "O QR expirou."
+                        : "A ligação falhou."}
               </DialogDescription>
             ) : null}
           </DialogHeader>
@@ -435,7 +437,7 @@ export function SidebarWeixinBinding() {
                 <div className="relative mx-auto w-full max-w-72">
                   <Image
                     src={qrImageUrl}
-                    alt="WeChat QR"
+                    alt="QR WeChat"
                     width={288}
                     height={288}
                     unoptimized
@@ -457,13 +459,13 @@ export function SidebarWeixinBinding() {
                 <div className="space-y-2 rounded-2xl border bg-muted/20 px-3 py-3">
                   <p className="text-xs text-muted-foreground">
                     {session.message ||
-                      "Enter the number shown in WeChat on your phone."}
+                      "Digite o número mostrado no WeChat no seu telefone."}
                   </p>
                   <div className="flex gap-2">
                     <Input
                       value={verifyCode}
                       onChange={(event) => setVerifyCode(event.target.value)}
-                      placeholder="Verification code"
+                      placeholder="Código de verificação"
                       inputMode="numeric"
                       autoFocus
                       disabled={submittingVerifyCode}
@@ -480,14 +482,14 @@ export function SidebarWeixinBinding() {
                       {submittingVerifyCode ? (
                         <Loader2 className="size-4 animate-spin" />
                       ) : (
-                        "Submit"
+                        "Enviar"
                       )}
                     </Button>
                   </div>
                 </div>
               ) : session.status === WEIXIN_QR_LOGIN_STATUS.SCANNED ? (
                 <div className="rounded-2xl border bg-muted/20 px-3 py-2 text-xs text-muted-foreground">
-                  Confirm on your phone.
+                  Confirme pelo telefone.
                 </div>
               ) : null}
             </div>
@@ -504,9 +506,9 @@ export function SidebarWeixinBinding() {
               <FieldLabel htmlFor="weixin-usage-self">
                 <Field orientation="horizontal">
                   <FieldContent>
-                    <FieldTitle>自己使用</FieldTitle>
+                    <FieldTitle>Uso pessoal</FieldTitle>
                     <FieldDescription>
-                      {`首条消息自动绑定到 ${currentUserName}`}
+                      {`A primeira mensagem é vinculada automaticamente a ${currentUserName}`}
                     </FieldDescription>
                   </FieldContent>
                   <RadioGroupItem
@@ -519,8 +521,10 @@ export function SidebarWeixinBinding() {
               <FieldLabel htmlFor="weixin-usage-visitor">
                 <Field orientation="horizontal">
                   <FieldContent>
-                    <FieldTitle>访客使用</FieldTitle>
-                    <FieldDescription>首条消息保持访客身份</FieldDescription>
+                    <FieldTitle>Uso de visitante</FieldTitle>
+                    <FieldDescription>
+                      A primeira mensagem mantém o status de visitante
+                    </FieldDescription>
                   </FieldContent>
                   <RadioGroupItem
                     value="visitor"
@@ -547,7 +551,7 @@ export function SidebarWeixinBinding() {
                   onClick={closeDialog}
                   disabled={savingBindingTarget}
                 >
-                  Close
+                  Fechar
                 </Button>
                 <Button
                   type="button"
@@ -563,7 +567,7 @@ export function SidebarWeixinBinding() {
                       Saving...
                     </>
                   ) : (
-                    "Done"
+                    "Concluir"
                   )}
                 </Button>
               </>
@@ -576,7 +580,7 @@ export function SidebarWeixinBinding() {
                   onClick={closeDialog}
                   disabled={starting}
                 >
-                  Close
+                  Fechar
                 </Button>
                 <Button
                   type="button"
@@ -589,7 +593,7 @@ export function SidebarWeixinBinding() {
                       Preparing...
                     </>
                   ) : (
-                    "New QR"
+                    "Novo QR"
                   )}
                 </Button>
               </>
@@ -600,7 +604,7 @@ export function SidebarWeixinBinding() {
                 onClick={closeDialog}
                 disabled={starting}
               >
-                Close
+                Fechar
               </Button>
             )}
           </DialogFooter>

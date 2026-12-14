@@ -174,8 +174,7 @@ export default function ActorAssignment() {
   return (
     <div className="space-y-6">
       <p className="text-sm text-muted-foreground">
-        Assign model groups to actors as a failover chain. Higher position =
-        higher priority.
+        Assinar grupos de modelos aos atores como uma cadeia de falhas.
       </p>
 
       {loading ? (
@@ -186,7 +185,7 @@ export default function ActorAssignment() {
         <Card className="border-gray-200 bg-white ring-1 ring-gray-200 dark:border-white/10 dark:bg-gray-900 dark:ring-white/10">
           <CardContent className="flex flex-col items-center py-12">
             <Users className="mb-4 h-12 w-12 text-muted-foreground/50" />
-            <p className="text-muted-foreground">No actors found</p>
+            <p className="text-muted-foreground">Nenhum agente encontrado</p>
           </CardContent>
         </Card>
       ) : (
@@ -223,7 +222,7 @@ export default function ActorAssignment() {
                   size="sm"
                   className="border-gray-200 hover:bg-gray-50 dark:border-white/10 dark:hover:bg-white/5"
                 >
-                  <Cpu className="mr-1 h-4 w-4" /> Configure
+                  <Cpu className="mr-1 h-4 w-4" /> Configuração
                 </Button>
               </CardContent>
             </Card>
@@ -235,19 +234,19 @@ export default function ActorAssignment() {
         <DialogContent className="border-gray-200 bg-white ring-1 ring-gray-200 sm:max-w-lg dark:border-white/10 dark:bg-gray-900 dark:ring-white/10">
           <DialogHeader>
             <DialogTitle>
-              Model Groups for {selectedActor?.displayName}
+              Grupos modelo para {selectedActor?.displayName}
             </DialogTitle>
             <DialogDescription>
-              Arrange groups in failover order. The system tries each group
-              top-to-bottom.
+              Arranjar grupos em ordem de falhas. O sistema tenta cada grupo de
+              cima para baixo.
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4 py-2">
             {assignedGroups.length === 0 ? (
               <p className="py-4 text-center text-sm text-muted-foreground">
-                No groups assigned. This actor will use workspace/platform
-                defaults.
+                Nenhum grupo atribuído. Este ator usará espaços de trabalho /
+                plataforma por defeito.
               </p>
             ) : (
               <div className="space-y-2">
@@ -303,7 +302,7 @@ export default function ActorAssignment() {
             {availableGroups.length > 0 ? (
               <div className="space-y-2">
                 <span className="text-xs font-medium text-muted-foreground">
-                  Add group:
+                  Adicionar grupo:
                 </span>
                 <div className="flex flex-wrap gap-2">
                   {availableGroups.map((g) => (
@@ -328,14 +327,14 @@ export default function ActorAssignment() {
               onClick={() => setDialogOpen(false)}
               className="border-gray-200 dark:border-white/10"
             >
-              Cancel
+              Cancelar
             </Button>
             <Button
               onClick={handleSave}
               disabled={saving}
               className="bg-primary hover:bg-primary/80"
             >
-              {saving ? "Saving..." : "Save Assignment"}
+              {saving ? "Saving..." : "Salvar atribuições"}
             </Button>
           </DialogFooter>
         </DialogContent>

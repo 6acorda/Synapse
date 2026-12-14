@@ -9,13 +9,7 @@ import {
   useState,
 } from "react"
 
-const headlineSteps = [
-  { lead: "像", tail: "一样思考" },
-  { lead: "像", tail: "一样管理" },
-  { lead: "像", tail: "一样记忆" },
-  { lead: "与", tail: "一起协作" },
-  { lead: "与", tail: "一起交互" },
-] as const
+const headlineSteps = ["pensa", "organiza", "lembra", "colabora", "interage"]
 
 const IDLE_MS = 2100
 const TRANSITION_MS = 480
@@ -25,7 +19,7 @@ const CHAR_HEIGHT = "1.12em"
 function HumanMark() {
   return (
     <span className="mx-0.5 inline-flex items-center justify-center rounded-[0.38em] bg-primary/12 px-[0.24em] py-[0.08em] text-primary shadow-[inset_0_0_0_1px_rgba(59,130,246,0.08)] sm:mx-1 sm:px-[0.3em]">
-      人类
+      pessoas
     </span>
   )
 }
@@ -124,8 +118,7 @@ function HeadlineChar({
 }
 
 function getStepChars(stepIndex: number) {
-  const step = headlineSteps[stepIndex]
-  return [step.lead, ...Array.from(step.tail)]
+  return [headlineSteps[stepIndex]]
 }
 
 const positionCharSets: string[][] = (() => {
@@ -142,7 +135,7 @@ const positionCharSets: string[][] = (() => {
 })()
 
 /**
- * Measures the widest glyph at each position in the current font, so each
+ * Measures the widest text at each position in the current font, so each
  * rolling slot can be pinned to that width and won't shift as we cycle.
  */
 function usePositionWidths() {
@@ -234,15 +227,13 @@ export function LandingHeroHeadline() {
     <div className="font-display animate-fade-up relative mt-6 text-[clamp(2rem,7vw,5rem)] leading-[0.96] font-semibold tracking-tight text-slate-950">
       <ProbeStrip ref={probeRef} />
 
-      <div className="inline-flex max-w-full flex-nowrap items-center justify-center gap-x-1 leading-none whitespace-nowrap sm:gap-x-1.5">
-        <span>让 AI</span>
+      <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-x-1 leading-none whitespace-nowrap sm:gap-x-1.5">
+        <span>IA que</span>
         <span className="inline-flex items-center text-primary">
           {renderChar(0)}
         </span>
+        <span>como</span>
         <HumanMark />
-        <span className="inline-flex items-center text-primary">
-          {currentChars.slice(1).map((_, idx) => renderChar(idx + 1))}
-        </span>
       </div>
     </div>
   )

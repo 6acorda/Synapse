@@ -25,22 +25,22 @@ import { useAuthStore } from "@/stores/auth-store"
 const WORKSPACE_MODE_OPTIONS = [
   {
     value: "create",
-    title: "Create workspace",
-    description: "Start a fresh space for your team.",
+    title: "Criar espaço de trabalho",
+    description: "Comece um novo espaço para a sua equipe.",
     detailDescription: "Name your workspace.",
     fieldLabel: "Workspace name",
-    placeholder: "My Team",
-    submitLabel: "Create workspace",
+    placeholder: "Minha equipe",
+    submitLabel: "Criar espaço de trabalho",
     submittingLabel: "Creating workspace...",
   },
   {
     value: "join",
-    title: "Join workspace",
-    description: "Use an invite code from an existing team.",
+    title: "Junte-se ao espaço de trabalho",
+    description: "Use um código de convite de uma equipe existente.",
     detailDescription: "Enter your invite code.",
     fieldLabel: "Invite code",
-    placeholder: "e.g. Ab3xK9mZ",
-    submitLabel: "Join workspace",
+    placeholder: "Por exemplo, Ab3xK9mZ",
+    submitLabel: "Junte-se ao espaço de trabalho",
     submittingLabel: "Joining workspace...",
   },
 ] as const
@@ -77,7 +77,7 @@ export default function WelcomeClient() {
     const nextWorkspaceName = workspaceName.trim()
 
     if (!nextWorkspaceName) {
-      setError("Please enter a workspace name")
+      setError("Por favor, insira um nome do espaço de trabalho")
       return
     }
 
@@ -90,7 +90,9 @@ export default function WelcomeClient() {
         return
       }
 
-      setError("Workspace created, but no workspace ID was returned")
+      setError(
+        "Espaço de trabalho criado, mas nenhum ID de espaço de trabalho foi devolvido"
+      )
     } catch (error) {
       setError(getErrorMessage(error, "Failed to create workspace"))
     } finally {
@@ -102,7 +104,7 @@ export default function WelcomeClient() {
     const nextInviteCode = inviteCode.trim()
 
     if (!nextInviteCode) {
-      setError("Please enter an invite code")
+      setError("Por favor insira um código de convite")
       return
     }
 
@@ -115,7 +117,9 @@ export default function WelcomeClient() {
         return
       }
 
-      setError("Invite accepted, but no workspace ID was returned")
+      setError(
+        "Convite aceito, mas nenhum ID de espaço de trabalho foi devolvido"
+      )
     } catch (error) {
       setError(getErrorMessage(error, "Failed to join workspace"))
     } finally {
@@ -146,10 +150,12 @@ export default function WelcomeClient() {
           <form className="p-6 md:p-8" method="post" onSubmit={handleSubmit}>
             <FieldGroup>
               <div className="flex flex-col items-center text-center">
-                <h1 className="text-2xl font-bold">Set up your workspace</h1>
+                <h1 className="text-2xl font-bold">
+                  Configure o seu espaço de trabalho
+                </h1>
               </div>
               <FieldSet>
-                <FieldLegend>How would you like to start?</FieldLegend>
+                <FieldLegend>Gostaria de começar?</FieldLegend>
                 <RadioGroup
                   value={mode ?? undefined}
                   onValueChange={(value) => {

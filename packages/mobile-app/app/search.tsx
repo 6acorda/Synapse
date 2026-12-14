@@ -73,13 +73,13 @@ function buildSearchDetailParams(match: IdentitySearchMatchView) {
 function friendStateLabel(match: IdentitySearchMatchView) {
   switch (match.state) {
     case IDENTITY_SEARCH_MATCH_STATE.SAME_WORKSPACE_MEMBER:
-      return "同 workspace 用户"
+      return "Usuário do mesmo workspace"
     case IDENTITY_SEARCH_MATCH_STATE.FRIEND:
-      return "已是好友"
+      return "Já são amigos"
     case IDENTITY_SEARCH_MATCH_STATE.PENDING_REQUEST:
-      return "好友申请待处理"
+      return "Solicitação de amizade pendente"
     default:
-      return "可发起好友申请"
+      return "Pode solicitar amizade"
   }
 }
 
@@ -119,18 +119,18 @@ export default function GlobalSearchScreen() {
     if (identityQuery.error) {
       return identityQuery.error instanceof Error
         ? identityQuery.error.message
-        : "搜索好友 ID 失败。"
+        : "Falha na busca pelo ID de amizade."
     }
     const result = identityQuery.data
     if (!result) return null
     if (result.outcome === IDENTITY_SEARCH_OUTCOME.INVALID) {
-      return "好友 ID 需为 4-32 位，只能包含字母、数字、点、下划线或短横线。"
+      return "O ID do amigo deve ter 4 a 32 caracteres, contendo apenas letras, números, pontos, sublinhados ou traços curtos."
     }
     if (result.outcome === IDENTITY_SEARCH_OUTCOME.NOT_FOUND) {
-      return "没有匹配的好友 ID。"
+      return "Nenhum ID de amizade encontrado."
     }
     if (result.outcome === IDENTITY_SEARCH_OUTCOME.SELF) {
-      return "这是你自己的好友 ID。"
+      return "Este é o seu próprio ID de amigo."
     }
     return null
   }, [workspaceId, deferredQuery, identityQuery.data, identityQuery.error])
@@ -157,7 +157,7 @@ export default function GlobalSearchScreen() {
           <Feather name="chevron-left" size={20} color={theme.colors.text} />
         </Pressable>
         <Text numberOfLines={1} style={styles.headerTitle}>
-          搜索
+          Pesquisar
         </Text>
         <View style={styles.headerSpacer} />
       </View>
@@ -170,7 +170,7 @@ export default function GlobalSearchScreen() {
             onChangeText={setQuery}
             autoCapitalize="none"
             autoCorrect={false}
-            placeholder="搜索群聊记录、联系人或好友 ID"
+            placeholder="Pesquisar histórico de grupos, contatos ou IDs de amigos"
             placeholderTextColor={theme.colors.textSoft}
             style={styles.searchInput}
             autoFocus
@@ -180,24 +180,24 @@ export default function GlobalSearchScreen() {
 
       {loading ? (
         <SectionBlock>
-          <LoadingBlock label="正在准备搜索..." />
+          <LoadingBlock label="Preparando pesquisa..." />
         </SectionBlock>
       ) : !deferredQuery ? (
         <SectionBlock>
           <EmptyState
             icon="search"
-            title="输入关键词开始搜索"
-            description="这里会同时搜索会话记录、已有联系人和好友 ID。"
+            title="Digite uma palavra-chave para começar a pesquisar"
+            description="Isso pesquisará simultaneamente o histórico de conversas, contatos existentes e IDs de amigos."
           />
         </SectionBlock>
       ) : (
         <>
           <SectionBlock>
             <SectionTitleRow
-              title="会话记录"
+              title="Histórico de conversas"
               action={
                 <Text style={styles.countText}>
-                  {matchedConversations.length} 条
+                  {matchedConversations.length}
                 </Text>
               }
             />
@@ -223,14 +223,14 @@ export default function GlobalSearchScreen() {
                       <Text style={styles.rowTitle}>{conversation.title}</Text>
                       <Text numberOfLines={1} style={styles.rowSubtitle}>
                         {conversation.lastItem?.previewText?.trim() ||
-                          "打开会话"}
+                          "Abrir conversa"}
                       </Text>
                     </View>
                     <Pill
                       label={
                         conversation.kind === CONVERSATION_KIND.DIRECT
-                          ? "单聊"
-                          : "群聊"
+                          ? "Conversa direta"
+                          : "Grupo"
                       }
                     />
                   </Pressable>
@@ -239,19 +239,17 @@ export default function GlobalSearchScreen() {
             ) : (
               <EmptyState
                 icon="message-square"
-                title="没有匹配的会话"
-                description="试试别的关键词。"
+                title="Nenhuma conversa encontrada"
+                description="Tente outra palavra-chave."
               />
             )}
           </SectionBlock>
 
           <SectionBlock>
             <SectionTitleRow
-              title="已有联系人"
+              title="Contatos existentes"
               action={
-                <Text style={styles.countText}>
-                  {matchedContacts.length} 条
-                </Text>
+                <Text style={styles.countText}>{matchedContacts.length}</Text>
               }
             />
             {matchedContacts.length > 0 ? (
@@ -296,18 +294,18 @@ export default function GlobalSearchScreen() {
             ) : (
               <EmptyState
                 icon="users"
-                title="没有匹配的联系人"
-                description="试试姓名、邮箱、Workspace 名称或角色名。"
+                title="Nenhum contato encontrado"
+                description="Tente nome, e-mail, nome do Workspace ou nome de função."
               />
             )}
           </SectionBlock>
 
           <SectionBlock>
             <SectionTitleRow
-              title="好友 ID"
+              title="ID de amigo"
               action={
                 <Text style={styles.countText}>
-                  {identityResults?.matches?.length || 0} 条
+                  {identityResults?.matches?.length || 0}
                 </Text>
               }
             />
@@ -360,8 +358,10 @@ export default function GlobalSearchScreen() {
             ) : (
               <EmptyState
                 icon="at-sign"
-                title="没有匹配的好友 ID"
-                description={friendIdMessage || "试试完整输入好友 ID。"}
+                title="Nenhum ID de amigo encontrado"
+                description={
+                  friendIdMessage || "Digite o ID completo do amigo."
+                }
               />
             )}
           </SectionBlock>

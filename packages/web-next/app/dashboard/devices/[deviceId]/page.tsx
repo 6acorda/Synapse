@@ -34,7 +34,8 @@ export default function DeviceDetailPage() {
 
   async function deleteDevice() {
     if (!workspaceId || !deviceId) return
-    if (!confirm("Delete this device and all associated services?")) return
+    if (!confirm("Excluir este dispositivo e todos os serviços associados?"))
+      return
     try {
       await api.deleteDevice(workspaceId, deviceId)
       router.push("/dashboard/devices")
@@ -51,7 +52,7 @@ export default function DeviceDetailPage() {
           size="sm"
           onClick={() => router.push("/dashboard/devices")}
         >
-          <ArrowLeft className="size-4" /> Back
+          <ArrowLeft className="size-4" /> Voltar
         </Button>
         <div className="mt-4 rounded border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">
           {error}
@@ -62,7 +63,7 @@ export default function DeviceDetailPage() {
   if (!device) {
     return (
       <div className="flex items-center gap-2 p-6 text-sm">
-        <Loader2 className="size-4 animate-spin" /> Loading device…
+        <Loader2 className="size-4 animate-spin" /> Carregando dispositivo…
       </div>
     )
   }
@@ -81,17 +82,18 @@ export default function DeviceDetailPage() {
           <div>
             <h1 className="text-xl font-semibold">{device.title}</h1>
             <p className="text-sm text-muted-foreground">
-              {device.deviceType} · {device.platform ?? "unknown platform"}
+              {device.deviceType} ·{" "}
+              {device.platform ?? "plataforma desconhecida"}
             </p>
           </div>
         </div>
         <Button variant="destructive" onClick={deleteDevice}>
-          <Trash2 className="size-4" /> Delete
+          <Trash2 className="size-4" /> Excluir
         </Button>
       </header>
 
       <section>
-        <h2 className="text-sm font-semibold">Services</h2>
+        <h2 className="text-sm font-semibold">Serviços</h2>
         <ul className="mt-2 divide-y rounded border">
           {device.services.map((service) => (
             <li
@@ -103,25 +105,25 @@ export default function DeviceDetailPage() {
                 <div>
                   <div className="font-medium">{service.serviceKind}</div>
                   <div className="text-xs text-muted-foreground">
-                    {service.status} · {service.version ?? "no version"}
+                    {service.status} · {service.version ?? "sem versão"}
                   </div>
                 </div>
               </div>
               <span className="text-xs text-muted-foreground">
-                {service.lastSeenAt ?? "never"}
+                {service.lastSeenAt ?? "nunca"}
               </span>
             </li>
           ))}
           {device.services.length === 0 ? (
             <li className="p-3 text-xs text-muted-foreground">
-              No services attached yet.
+              Nenhum serviço anexado ainda.
             </li>
           ) : null}
         </ul>
       </section>
 
       <section>
-        <h2 className="text-sm font-semibold">Capabilities</h2>
+        <h2 className="text-sm font-semibold">Capacidades</h2>
         <ul className="mt-2 divide-y rounded border">
           {device.capabilities.map((cap) => {
             const meta = cap.metadata as
@@ -144,7 +146,7 @@ export default function DeviceDetailPage() {
                     {cap.displayName}
                     {isDisabled ? (
                       <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 uppercase dark:bg-amber-900/50 dark:text-amber-300">
-                        Coming soon
+                        Em breve
                       </span>
                     ) : null}
                   </div>
@@ -164,7 +166,7 @@ export default function DeviceDetailPage() {
           })}
           {device.capabilities.length === 0 ? (
             <li className="p-3 text-xs text-muted-foreground">
-              No active capabilities. The runtime has not pushed a catalog yet.
+              Nenhuma capacidade ativa. O runtime ainda não enviou um catálogo.
             </li>
           ) : null}
         </ul>

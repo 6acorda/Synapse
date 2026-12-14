@@ -48,7 +48,7 @@ type LaunchActor = {
 function getErrorMessage(error: unknown) {
   if (error instanceof ApiError) return error.message
   if (error instanceof Error) return error.message
-  return "Something went wrong."
+  return "Algo deu errado."
 }
 
 function emptyPreference(workspaceId: string): WorkspaceChiefActorPreference {
@@ -113,7 +113,9 @@ export default function DashboardHomePage() {
         if (!cancelled) {
           clientLog.error("Failed to load chief actor preference:", error)
           setPreference(emptyPreference(workspaceId))
-          setErrorMessage("Failed to load your chief actor preference.")
+          setErrorMessage(
+            "Falha ao carregar sua preferência de agente principal."
+          )
         }
       })
       .finally(() => {
@@ -223,12 +225,14 @@ export default function DashboardHomePage() {
       .join(", ")
 
     if (!launchPayload || launchPayload.contentBlocks.length === 0) {
-      setErrorMessage("Enter a first message to start a conversation.")
+      setErrorMessage("Digite uma primeira mensagem para iniciar uma conversa.")
       return false
     }
 
     if (actorIds.length === 0) {
-      setErrorMessage("Select or mention at least one actor to start.")
+      setErrorMessage(
+        "Selecione ou mencione pelo menos um agente para começar."
+      )
       return false
     }
 
@@ -259,7 +263,9 @@ export default function DashboardHomePage() {
       setPreference(preferenceResult.value)
       nextLaunchActor = toLaunchActor(preferenceResult.value.chiefActor)
     } else if (preferenceResult.status === "rejected") {
-      toast.error("Conversation started, but saving your chief actor failed.")
+      toast.error(
+        "Conversa iniciada, mas falha ao salvar seu agente principal."
+      )
     }
 
     const conversationId = groupResult.value
@@ -276,7 +282,7 @@ export default function DashboardHomePage() {
 
   async function handleComposerSubmit(payload: ChatComposerSubmitPayload) {
     if (payload.contentBlocks.length === 0) {
-      setErrorMessage("Enter a first message to start a conversation.")
+      setErrorMessage("Digite uma primeira mensagem para iniciar uma conversa.")
       return false
     }
 
@@ -316,7 +322,7 @@ export default function DashboardHomePage() {
       setPreference(nextPreference)
       setLaunchActor(toLaunchActor(nextPreference.chiefActor) || actor)
       setPickerOpen(false)
-      toast.success("Chief actor updated.")
+      toast.success("Agente principal atualizado.")
     } catch (error) {
       setErrorMessage(getErrorMessage(error))
     } finally {
@@ -328,7 +334,7 @@ export default function DashboardHomePage() {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
         <p className="text-sm text-muted-foreground">
-          Select a workspace to start a conversation.
+          Selecione um espaço de trabalho para iniciar uma conversa.
         </p>
       </div>
     )
@@ -343,7 +349,7 @@ export default function DashboardHomePage() {
           <div className="flex flex-col gap-8">
             <div className="flex flex-col items-center gap-2 text-center">
               <p className="text-xs font-medium tracking-[0.24em] text-muted-foreground uppercase">
-                {workspaceName || "Workspace"}
+                {workspaceName || "Espaço de trabalho"}
               </p>
               <h1 className="font-display text-5xl font-semibold tracking-tight text-foreground lg:text-6xl">
                 {APP_NAME}
@@ -352,13 +358,15 @@ export default function DashboardHomePage() {
 
             <FieldGroup className="gap-5">
               <Field>
-                <FieldLabel className="sr-only">Your first message</FieldLabel>
+                <FieldLabel className="sr-only">
+                  Sua primeira mensagem
+                </FieldLabel>
                 <FieldContent className="items-start">
                   <ChatComposer
                     workspaceId={workspaceId}
                     participants={composerParticipants}
                     disabled={submitting}
-                    placeholder="Ask anything..."
+                    placeholder="Faça qualquer pergunta..."
                     resetSignal={composerResetSignal}
                     className="w-full rounded-[28px] border-border bg-card text-left"
                     editorClassName="[&_.ProseMirror]:min-h-36 [&_.ProseMirror]:text-left [&_.ProseMirror]:text-base"
@@ -386,12 +394,12 @@ export default function DashboardHomePage() {
                           <Bot className="size-4 shrink-0" />
                         )}
                         <span className="text-xs tracking-[0.18em] text-muted-foreground uppercase">
-                          To
+                          Para
                         </span>
                         <span className="min-w-0 truncate font-medium text-foreground">
                           {launchActor
                             ? launchActor.displayName
-                            : "Select actor"}
+                            : "Selecionar agente"}
                         </span>
                         {targetLabel ? (
                           <span className="hidden max-w-36 truncate text-xs sm:inline">
@@ -408,7 +416,7 @@ export default function DashboardHomePage() {
                         disabled={disabled}
                         className="home-send-button min-w-[112px] rounded-full px-4 pr-11 shadow-sm"
                       >
-                        <span className="home-send-button__label">Send</span>
+                        <span className="home-send-button__label">Enviar</span>
                         <span
                           className="home-send-button__plane"
                           aria-hidden="true"

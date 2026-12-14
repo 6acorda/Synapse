@@ -72,7 +72,7 @@ export function WorkspaceLoadingScreen({
         />
 
         <Progress
-          aria-label="Loading workspace"
+          aria-label="Espaço de trabalho de carga"
           className="h-1.5 w-28 bg-slate-950/8 dark:bg-white/10 [&_[data-slot=progress-indicator]]:bg-[linear-gradient(90deg,color-mix(in_oklab,var(--color-primary)_72%,white)_0%,var(--color-primary)_100%)]"
           value={progress}
         />

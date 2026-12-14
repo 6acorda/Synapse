@@ -124,7 +124,7 @@ export default function PluginsPage() {
           <Input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search plugins"
+            placeholder="Plugins de pesquisa"
             className="pl-10"
           />
         </div>
@@ -132,15 +132,15 @@ export default function PluginsPage() {
 
       {loading ? (
         <div className="py-16 text-center text-sm text-muted-foreground">
-          Loading plugins...
+          Carregar plugins...
         </div>
       ) : filteredPlugins.length === 0 ? (
         <div className="rounded-[28px] border border-dashed border-border px-6 py-14 text-center">
           <div className="text-base font-medium text-foreground">
-            No plugins found
+            Nenhum plug-in encontrado
           </div>
           <div className="mt-2 text-sm text-muted-foreground">
-            Try a different search.
+            Tenta uma busca diferente.
           </div>
         </div>
       ) : (
@@ -196,7 +196,7 @@ export default function PluginsPage() {
                           </AppCardTitle>
                         </div>
                         <AppCardDescription className="mt-1 line-clamp-2 text-xs leading-5">
-                          {summary || "No description provided."}
+                          {summary || "Nenhuma descrição fornecida."}
                         </AppCardDescription>
                       </div>
                     </div>
@@ -210,7 +210,7 @@ export default function PluginsPage() {
                             className="shrink-0 gap-2 rounded-full"
                             onClick={(event) => event.stopPropagation()}
                           >
-                            Manage
+                            Gerenciar
                             <ChevronDown className="size-4" />
                           </Button>
                         </DropdownMenuTrigger>
@@ -219,8 +219,8 @@ export default function PluginsPage() {
                             onSelect={() => router.push(configHref)}
                           >
                             {pluginInstallations.length > 1
-                              ? "Open configurations"
-                              : "Open configuration"}
+                              ? "Configurações abertas"
+                              : "Configuração aberta"}
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             onSelect={() =>
@@ -229,7 +229,7 @@ export default function PluginsPage() {
                               )
                             }
                           >
-                            Install new configuration
+                            Instalar uma nova configuração
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -242,7 +242,7 @@ export default function PluginsPage() {
                           router.push(`/dashboard/plugins/${plugin.id}/install`)
                         }}
                       >
-                        Install
+                        Instalar
                       </Button>
                     )}
                   </div>
@@ -264,7 +264,7 @@ export default function PluginsPage() {
                     ))}
                     {pluginInstallations.length > 0 ? (
                       <Badge variant="outline">
-                        {pluginInstallations.length} installation
+                        {pluginInstallations.length} Instalação
                         {pluginInstallations.length > 1 ? "s" : ""}
                       </Badge>
                     ) : null}

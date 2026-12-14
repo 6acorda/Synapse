@@ -77,7 +77,10 @@ export function HomeQuickComposer({
 
     const permission = await requestRecordingPermissionsAsync()
     if (!permission.granted) {
-      Alert.alert("无法录音", "请先授权麦克风权限。")
+      Alert.alert(
+        "Gravação não está disponível",
+        "Por favor, autorize o acesso ao microfone primeiro."
+      )
       return
     }
 
@@ -147,8 +150,8 @@ export function HomeQuickComposer({
             onChangeText={setDraft}
             placeholder={
               actor
-                ? `给 ${actor.definition.displayName} 发消息`
-                : "先选择一个角色"
+                ? `Send message to ${actor.definition.displayName}`
+                : "First select a role"
             }
             placeholderTextColor={theme.colors.textSoft}
             multiline
@@ -202,7 +205,7 @@ export function HomeQuickComposer({
               ) : (
                 <>
                   <Feather name="send" size={16} color={theme.colors.white} />
-                  <Text style={styles.sendButtonText}>发送</Text>
+                  <Text style={styles.sendButtonText}>Send</Text>
                 </>
               )}
             </Pressable>
@@ -236,7 +239,9 @@ export function HomeQuickComposer({
                 recorderState.isRecording && styles.voiceButtonTextActive,
               ]}
             >
-              {recorderState.isRecording ? "松开结束语音输入" : "长按语音输入"}
+              {recorderState.isRecording
+                ? "Release to end voice input"
+                : "Long press for voice input"}
             </Text>
           </Pressable>
         )}

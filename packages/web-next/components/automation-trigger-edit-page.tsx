@@ -56,7 +56,9 @@ export function AutomationTriggerEditPage({
         if (!cancelled) {
           setRule(null)
           toast.error(
-            error instanceof Error ? error.message : "Failed to load trigger"
+            error instanceof Error
+              ? error.message
+              : "Não conseguiu carregar o gatilho"
           )
         }
       } finally {
@@ -87,14 +89,15 @@ export function AutomationTriggerEditPage({
       <div className="flex flex-col gap-6 px-4 pt-6 pb-6 lg:px-6">
         <AppCard variant="panel">
           <AppCardHeader>
-            <AppCardTitle>Trigger Not Available</AppCardTitle>
+            <AppCardTitle>Trigger não disponível</AppCardTitle>
             <AppCardDescription>
-              The requested trigger could not be loaded in this workspace.
+              O gatilho solicitado não pôde ser carregado neste espaço de
+              trabalho.
             </AppCardDescription>
           </AppCardHeader>
           <AppCardContent className="text-sm text-muted-foreground">
-            Refresh the triggers list and reopen the editor, or confirm that the
-            rule still exists.
+            Refresque a lista de gatilhos e reabra o editor, ou confirme que a
+            regra ainda existe.
           </AppCardContent>
         </AppCard>
       </div>
@@ -105,17 +108,17 @@ export function AutomationTriggerEditPage({
     <AutomationRuleEditor
       workspaceId={workspaceId}
       workspaceName={workspaceName}
-      title={rule ? `Edit Trigger: ${rule.name}` : "Edit Trigger"}
-      description="Adjust schedule, event bindings, recipients, and wake context on a dedicated page."
-      submitLabel="Save Trigger"
-      loadingLabel="Loading trigger configuration..."
+      title={rule ? `Trigger de edição: ${rule.name}` : "Edição Trigger"}
+      description="Ajuste o cronograma, as ligações de eventos, os destinatários e o contexto da vigília em uma página dedicada."
+      submitLabel="Salvar o Trigger"
+      loadingLabel="Configuração do gatilho de carga..."
       initialDraft={initialDraft}
       loadingInitial={loadingRule}
       includeInactiveEventSources
       onSubmit={async (payload) => {
         if (!workspaceId) return
         await api.updateAutomation(workspaceId, triggerId, payload)
-        toast.success("Trigger updated")
+        toast.success("Trigger atualizado")
         router.push("/dashboard/triggers")
       }}
     />

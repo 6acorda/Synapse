@@ -129,21 +129,21 @@ function getIdentityMatchStateLabel(
 ) {
   switch (state) {
     case IDENTITY_SEARCH_MATCH_STATE.SAME_WORKSPACE_MEMBER:
-      return "Same workspace member"
+      return "Membro do mesmo espaço de trabalho"
     case IDENTITY_SEARCH_MATCH_STATE.FRIEND:
-      return "Already a friend"
+      return "Já é um contato"
     case IDENTITY_SEARCH_MATCH_STATE.AVAILABLE:
-      return "Available for DM"
+      return "Disponível para mensagem direta"
     case IDENTITY_SEARCH_MATCH_STATE.APPROVAL_REQUIRED:
-      return "Approval required"
+      return "Aprovação necessária"
     case IDENTITY_SEARCH_MATCH_STATE.PENDING_APPROVAL:
-      return "Approval pending"
+      return "Aguardando aprovação"
     case IDENTITY_SEARCH_MATCH_STATE.EXISTING:
-      return "Already connected"
+      return "Já conectado"
     case IDENTITY_SEARCH_MATCH_STATE.PENDING_REQUEST:
-      return "Friend request pending"
+      return "Solicitação de contato pendente"
     default:
-      return "Can send relationship request"
+      return "Pode enviar uma solicitação de conexão"
   }
 }
 
@@ -170,11 +170,11 @@ function canOpenIdentityMatch(
 function statusBadge(entry: ContactHubEntryView) {
   switch (entry.directState.status) {
     case CONTACT_DIRECT_STATE.EXISTING:
-      return <Badge variant="secondary">Existing DM</Badge>
+      return <Badge variant="secondary">DM existente</Badge>
     case CONTACT_DIRECT_STATE.PENDING_APPROVAL:
-      return <Badge variant="outline">Pending approval</Badge>
+      return <Badge variant="outline">Aprovação pendente</Badge>
     case CONTACT_DIRECT_STATE.APPROVAL_REQUIRED:
-      return <Badge variant="outline">Approval required</Badge>
+      return <Badge variant="outline">Aprovação necessária</Badge>
     default:
       return <Badge variant="outline">{entry.relationLabel}</Badge>
   }
@@ -271,7 +271,7 @@ export function ContactHubClient() {
     } catch (error) {
       clientLog.error("Failed to load contact hub:", error)
       toast.error(
-        error instanceof Error ? error.message : "Failed to load contacts"
+        error instanceof Error ? error.message : "Falha ao carregar contatos"
       )
     } finally {
       setLoading(false)
@@ -291,10 +291,14 @@ export function ContactHubClient() {
       setFriendIdProfile(nextProfile)
       setMyProfile(nextProfile)
       setFriendIdDraft(nextProfile.identityId)
-      toast.success(`Identity ID updated to ${nextProfile.identityId}.`)
+      toast.success(
+        `ID de identidade atualizado para ${nextProfile.identityId}.`
+      )
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Failed to update identity ID"
+        error instanceof Error
+          ? error.message
+          : "Falha ao atualizar ID de identidade"
       )
     } finally {
       setSavingFriendId(false)
@@ -315,14 +319,14 @@ export function ContactHubClient() {
       setFriendIdDraft(nextProfile.identityId)
       toast.success(
         nextProfile.identitySearchEnabled
-          ? "Identity search is now enabled."
-          : "Identity search is now disabled."
+          ? "Pesquisa de identidade agora está habilitada."
+          : "Pesquisa de identidade agora está desabilitada."
       )
     } catch (error) {
       toast.error(
         error instanceof Error
           ? error.message
-          : "Failed to update search visibility"
+          : "Falha ao atualizar visibilidade de pesquisa"
       )
     } finally {
       setSavingFriendId(false)
@@ -336,21 +340,25 @@ export function ContactHubClient() {
       const result = await api.searchIdentity(workspaceId, friendIdQuery)
       setFriendIdResults(result)
       if (result.outcome === "self") {
-        toast.message("This is your current workspace identity.")
+        toast.message("Isso é sua identidade atual do espaço de trabalho.")
       } else if (result.outcome === "invalid") {
         toast.error(
-          "Identity IDs must be 4-32 chars using letters, numbers, dot, underscore, or hyphen."
+          "Os IDs de identidade devem ter entre 4 e 32 caracteres usando letras, números, ponto, sublinhado ou hífen."
         )
       } else if (result.outcome === "not_found") {
-        toast.message("No searchable identity matched that ID.")
+        toast.message(
+          "Nenhuma identidade pesquisável correspondente a esse ID foi encontrada."
+        )
       } else if (result.outcome === "found" && result.matches.length > 1) {
         toast.message(
-          "This account can be added from multiple workspace identities. Pick the right one."
+          "Esta conta pode ser adicionada como múltiplas identidades do espaço de trabalho. Escolha a correta."
         )
       }
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Identity search failed"
+        error instanceof Error
+          ? error.message
+          : "Falha na pesquisa de identidade"
       )
     } finally {
       setSearchingFriendId(false)
@@ -385,18 +393,18 @@ export function ContactHubClient() {
       )
       toast.message(
         result.outcome === "friend_request_created"
-          ? "Relationship request created."
+          ? "Solicitação de relacionamento criada."
           : result.outcome === "friend_request_pending"
-            ? "Relationship request is already pending."
+            ? "A solicitação de relacionamento já está pendente."
             : result.outcome === "friend_active"
-              ? "You are already connected."
+              ? "Você já está conectado."
               : result.outcome === "remote_agent_access_request_created"
-                ? "Remote agent access request created."
+                ? "Solicitação de acesso ao agente remoto criada."
                 : result.outcome === "remote_agent_access_pending"
-                  ? "Remote agent access request is already pending."
+                  ? "A solicitação de acesso ao agente remoto já está pendente."
                   : result.outcome === "remote_agent_access_granted"
-                    ? "Remote agent access granted."
-                    : "Request submitted."
+                    ? "Acesso ao agente remoto concedido."
+                    : "Solicitação enviada."
       )
       await loadHub(selectedEntry)
       if (friendIdQuery.trim()) {
@@ -405,7 +413,9 @@ export function ContactHubClient() {
       }
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Failed to create relationship"
+        error instanceof Error
+          ? error.message
+          : "Falha na criação do relacionamento"
       )
     } finally {
       setSubmittingSearchProfileId(null)
@@ -533,7 +543,7 @@ export function ContactHubClient() {
       setDetail(nextDetail)
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Failed to load contact"
+        error instanceof Error ? error.message : "Falha ao carregar o contato"
       )
     }
   }
@@ -558,7 +568,7 @@ export function ContactHubClient() {
     })
     if (result.status === DIRECT_CONVERSATION_OPEN_STATUS.PENDING_APPROVAL) {
       toast.message(
-        "Request submitted. Wait for approval before starting a DM."
+        "Solicitação enviada. Aguarde a aprovação antes de iniciar uma DM."
       )
       await loadHub(entry)
       return
@@ -632,7 +642,9 @@ export function ContactHubClient() {
     })
     setMyProfile(nextProfile)
     setFriendIdProfile(nextProfile)
-    toast.success(`My approval mode switched to ${nextMode}.`)
+    toast.success(
+      `O modo de aprovação da minha conta foi alterado para ${nextMode}.`
+    )
   }
 
   async function handleToggleActorApprovalMode() {
@@ -646,7 +658,9 @@ export function ContactHubClient() {
       }
     )
     setSelectedActorProfile(nextProfile)
-    toast.success(`Actor approval mode switched to ${nextMode}.`)
+    toast.success(
+      `O modo de aprovação do agente foi alterado para ${nextMode}.`
+    )
   }
 
   async function handleToggleActorPublicShare() {
@@ -663,8 +677,8 @@ export function ContactHubClient() {
     setSelectedActorProfile(nextProfile)
     toast.success(
       nextPublicShared
-        ? "Actor public sharing enabled."
-        : "Actor public sharing disabled."
+        ? "Compartilhamento público do agente ativado."
+        : "Compartilhamento público do agente desativado."
     )
   }
 
@@ -684,7 +698,9 @@ export function ContactHubClient() {
       }
     )
     setSelectedRemoteAgentProfile(nextProfile)
-    toast.success(`Remote agent approval mode switched to ${nextMode}.`)
+    toast.success(
+      `O modo de aprovação do agente remoto foi alterado para ${nextMode}.`
+    )
   }
 
   async function handleToggleRemoteAgentPublicShare() {
@@ -706,8 +722,8 @@ export function ContactHubClient() {
     setSelectedRemoteAgentProfile(nextProfile)
     toast.success(
       nextPublicShared
-        ? "Remote agent public sharing enabled."
-        : "Remote agent public sharing disabled."
+        ? "Compartilhamento público do agente remoto ativado."
+        : "Compartilhamento público do agente remoto desativado."
     )
   }
 
@@ -754,14 +770,14 @@ export function ContactHubClient() {
         <Card>
           <CardHeader className="pb-4">
             <CardTitle className="flex items-center justify-between gap-3">
-              <span>Contacts</span>
+              <span>Contatos</span>
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => void loadHub(selectedEntry)}
               >
                 <RefreshCcw className="mr-2 size-4" />
-                Refresh
+                Atualizar
               </Button>
             </CardTitle>
           </CardHeader>
@@ -770,7 +786,7 @@ export function ContactHubClient() {
               <Input
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search groups, actors, remote agents, members, friends"
+                placeholder="Pesquisar grupos, agentes, membros, amigos e agentes remotos"
                 className="rounded-2xl"
               />
             </div>
@@ -786,7 +802,7 @@ export function ContactHubClient() {
                 <section className="space-y-2">
                   <div className="flex items-center justify-between">
                     <h3 className="text-sm font-semibold text-foreground">
-                      Pending requests
+                      Solicitações pendentes
                     </h3>
                     <Badge variant="secondary">
                       {hub?.requestSummary.totalPendingCount || 0}
@@ -801,12 +817,12 @@ export function ContactHubClient() {
                           className="rounded-2xl border border-border bg-muted/20 px-4 py-3"
                         >
                           <div className="text-sm font-medium text-foreground">
-                            {request.requester?.name || "Unknown user"}
+                            {request.requester?.name || "Usuário desconhecido"}
                           </div>
                           <div className="mt-1 text-sm text-muted-foreground">
                             {request.targetType === CONTACT_TARGET_TYPE.ACTOR
-                              ? `Requested actor ${request.targetActor?.displayName || "Unknown actor"}`
-                              : `Requested friendship from ${request.requester?.workspace.name || "another workspace"}`}
+                              ? `Agente solicitado ${request.targetActor?.displayName || "Unknown actor"}`
+                              : `Amizade solicitada de ${request.requester?.workspace.name || "another workspace"}`}
                           </div>
                           <div className="mt-3 flex gap-2">
                             <Button
@@ -819,7 +835,7 @@ export function ContactHubClient() {
                             >
                               {submittingRequestId === request.id
                                 ? "Working..."
-                                : "Approve"}
+                                : "Aprovar"}
                             </Button>
                             <Button
                               variant="outline"
@@ -830,7 +846,7 @@ export function ContactHubClient() {
                                 void handleResolveFriend(request.id, "reject")
                               }
                             >
-                              Reject
+                              Recusar
                             </Button>
                           </div>
                         </div>
@@ -843,11 +859,12 @@ export function ContactHubClient() {
                           className="rounded-2xl border border-border bg-muted/20 px-4 py-3"
                         >
                           <div className="text-sm font-medium text-foreground">
-                            {request.actor?.displayName || "Unknown actor"}
+                            {request.actor?.displayName ||
+                              "Agente desconhecido"}
                           </div>
                           <div className="mt-1 text-sm text-muted-foreground">
-                            {request.requester?.name || "A user"} wants to start
-                            a DM.
+                            {request.requester?.name || "Um usuário"} deseja
+                            iniciar um DM.
                           </div>
                           <div className="mt-3 flex gap-2">
                             <Button
@@ -860,7 +877,7 @@ export function ContactHubClient() {
                             >
                               {submittingRequestId === request.id
                                 ? "Working..."
-                                : "Approve"}
+                                : "Aprovar"}
                             </Button>
                             <Button
                               variant="outline"
@@ -871,7 +888,7 @@ export function ContactHubClient() {
                                 void handleResolveActor(request.id, "reject")
                               }
                             >
-                              Reject
+                              Recusar
                             </Button>
                           </div>
                         </div>
@@ -885,11 +902,11 @@ export function ContactHubClient() {
                         >
                           <div className="text-sm font-medium text-foreground">
                             {request.remoteAgent?.displayName ||
-                              "Unknown remote agent"}
+                              "Agente remoto desconhecido"}
                           </div>
                           <div className="mt-1 text-sm text-muted-foreground">
-                            {request.requester?.name || "A user"} wants to start
-                            a DM.
+                            {request.requester?.name || "Um usuário"} deseja
+                            iniciar um DM.
                           </div>
                           <div className="mt-3 flex gap-2">
                             <Button
@@ -905,7 +922,7 @@ export function ContactHubClient() {
                             >
                               {submittingRequestId === request.id
                                 ? "Working..."
-                                : "Approve"}
+                                : "Aprovar"}
                             </Button>
                             <Button
                               variant="outline"
@@ -919,7 +936,7 @@ export function ContactHubClient() {
                                 )
                               }
                             >
-                              Reject
+                              Recusar
                             </Button>
                           </div>
                         </div>
@@ -928,7 +945,7 @@ export function ContactHubClient() {
                     (actorAccessRequests?.incoming || []).length === 0 &&
                     (remoteAgentAccessRequests?.incoming || []).length === 0 ? (
                       <div className="rounded-2xl border border-border bg-muted/20 px-4 py-3 text-sm text-muted-foreground">
-                        No pending requests right now.
+                        Nenhuma solicitação pendente no momento.
                       </div>
                     ) : null}
                   </div>
@@ -936,13 +953,13 @@ export function ContactHubClient() {
 
                 <section className="space-y-2">
                   <h3 className="text-sm font-semibold text-foreground">
-                    My Identity ID
+                    Meu ID de Identidade
                   </h3>
                   <div className="rounded-2xl border border-border bg-muted/20 px-4 py-4">
                     <div className="space-y-1">
                       <div className="text-sm text-muted-foreground">
-                        Unique to your current workspace identity. Searchability
-                        is off by default.
+                        Único para sua identidade atual no espaço de trabalho. A
+                        busca está desativada por padrão.
                       </div>
                     </div>
                     <div className="mt-3 space-y-3">
@@ -953,7 +970,7 @@ export function ContactHubClient() {
                         }
                         autoCapitalize="none"
                         autoCorrect="off"
-                        placeholder="Set your identity ID"
+                        placeholder="Definir seu ID de Identidade"
                         className="rounded-2xl"
                       />
                       <div className="grid grid-cols-2 gap-2">
@@ -963,7 +980,7 @@ export function ContactHubClient() {
                           onClick={() => void handleSaveFriendId()}
                           disabled={savingFriendId || !friendIdDraft.trim()}
                         >
-                          {savingFriendId ? "Saving..." : "Save ID"}
+                          {savingFriendId ? "Saving..." : "Salvar ID"}
                         </Button>
                         <Button
                           variant="outline"
@@ -972,8 +989,8 @@ export function ContactHubClient() {
                           disabled={savingFriendId || !friendIdProfile}
                         >
                           {friendIdProfile?.identitySearchEnabled
-                            ? "Disable search"
-                            : "Enable search"}
+                            ? "Desativar busca"
+                            : "Ativar busca"}
                         </Button>
                       </div>
                     </div>
@@ -982,12 +999,12 @@ export function ContactHubClient() {
 
                 <section className="space-y-2">
                   <h3 className="text-sm font-semibold text-foreground">
-                    Add by Identity ID
+                    Adicionar por ID de Identidade
                   </h3>
                   <div className="rounded-2xl border border-border bg-muted/20 px-4 py-4">
                     <div className="text-sm text-muted-foreground">
-                      Search a workspace identity and add the matching member,
-                      actor, or remote agent.
+                      Pesquisar uma identidade de espaço de trabalho e adicionar
+                      o membro, agente ou agente remoto correspondente.
                     </div>
                     <div className="mt-3 space-y-3">
                       <Input
@@ -997,7 +1014,7 @@ export function ContactHubClient() {
                         }
                         autoCapitalize="none"
                         autoCorrect="off"
-                        placeholder="Enter an identity ID"
+                        placeholder="Digite um ID de Identidade"
                         className="rounded-2xl"
                       />
                       <Button
@@ -1006,7 +1023,9 @@ export function ContactHubClient() {
                         onClick={() => void handleSearchFriendId()}
                         disabled={searchingFriendId}
                       >
-                        {searchingFriendId ? "Searching..." : "Search identity"}
+                        {searchingFriendId
+                          ? "Searching..."
+                          : "Pesquisar identidade"}
                       </Button>
                       {friendIdResults?.matches?.length ? (
                         <div className="space-y-3">
@@ -1036,13 +1055,13 @@ export function ContactHubClient() {
                                 }
                               >
                                 {canOpenIdentityMatch(match.state)
-                                  ? "Open DM"
+                                  ? "Abrir DM"
                                   : isPendingIdentityMatchState(match.state)
-                                    ? "Pending"
+                                    ? "Pendente"
                                     : submittingSearchProfileId ===
                                         match.profileId
                                       ? "Submitting..."
-                                      : "Request"}
+                                      : "Solicitação"}
                               </Button>
                             </div>
                           ))}
@@ -1054,7 +1073,7 @@ export function ContactHubClient() {
 
                 <section className="space-y-2">
                   <h3 className="text-sm font-semibold text-foreground">
-                    Groups
+                    Grupos
                   </h3>
                   <div className="space-y-2">
                     {visibleGroups.map((conversation) => (
@@ -1076,10 +1095,10 @@ export function ContactHubClient() {
                           </div>
                           <div className="truncate text-sm text-muted-foreground">
                             {conversation.lastMessage?.content ||
-                              "Open group chat"}
+                              "Abrir conversa de grupo"}
                           </div>
                         </div>
-                        <Badge variant="outline">Group</Badge>
+                        <Badge variant="outline">Grupo</Badge>
                       </button>
                     ))}
                   </div>
@@ -1087,7 +1106,7 @@ export function ContactHubClient() {
 
                 <section className="space-y-2">
                   <h3 className="text-sm font-semibold text-foreground">
-                    Actors
+                    Agentes
                   </h3>
                   <div className="space-y-2">
                     {visibleActors.map((entry) => (
@@ -1119,7 +1138,7 @@ export function ContactHubClient() {
 
                 <section className="space-y-2">
                   <h3 className="text-sm font-semibold text-foreground">
-                    Remote agents
+                    Agentes remotos
                   </h3>
                   <div className="space-y-2">
                     {visibleRemoteAgents.map((entry) => (
@@ -1151,7 +1170,7 @@ export function ContactHubClient() {
 
                 <section className="space-y-2">
                   <h3 className="text-sm font-semibold text-foreground">
-                    Workspace members
+                    Membros do espaço de trabalho
                   </h3>
                   <div className="space-y-2">
                     {visibleMembers.map((entry) => (
@@ -1183,7 +1202,7 @@ export function ContactHubClient() {
 
                 <section className="space-y-2">
                   <h3 className="text-sm font-semibold text-foreground">
-                    Friends
+                    Amigos
                   </h3>
                   <div className="space-y-2">
                     {visibleFriends.map((entry) => (
@@ -1241,11 +1260,11 @@ export function ContactHubClient() {
                       <MessageCircle className="mr-2 size-4" />
                       {selectedEntry.directState.status ===
                       CONTACT_DIRECT_STATE.EXISTING
-                        ? "Open existing DM"
+                        ? "Abrir DM existente"
                         : selectedEntry.directState.status ===
                             CONTACT_DIRECT_STATE.APPROVAL_REQUIRED
-                          ? "Request access and DM"
-                          : "Start DM"}
+                          ? "Solicitar acesso e iniciar DM"
+                          : "Iniciar DM"}
                     </Button>
                   </div>
                 </div>
@@ -1255,7 +1274,7 @@ export function ContactHubClient() {
             <div className="grid gap-4 xl:grid-cols-[1.2fr_0.8fr]">
               <Card>
                 <CardHeader>
-                  <CardTitle>Shared groups</CardTitle>
+                  <CardTitle>Grupos compartilhados</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {(detail.groups as ConversationSummaryLike[]).length > 0 ? (
@@ -1279,16 +1298,16 @@ export function ContactHubClient() {
                             </div>
                             <div className="truncate text-sm text-muted-foreground">
                               {conversation.lastMessage?.content ||
-                                "Open group chat"}
+                                "Abrir conversa de grupo"}
                             </div>
                           </div>
-                          <Badge variant="outline">Group</Badge>
+                          <Badge variant="outline">Grupo</Badge>
                         </button>
                       )
                     )
                   ) : (
                     <div className="rounded-2xl border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">
-                      No shared groups yet.
+                      Ainda não há grupos compartilhados.
                     </div>
                   )}
                 </CardContent>
@@ -1297,20 +1316,20 @@ export function ContactHubClient() {
               <div className="grid gap-4">
                 <Card>
                   <CardHeader>
-                    <CardTitle>My QR</CardTitle>
+                    <CardTitle>Meu QR</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-3">
                     {myQrImage ? (
                       <img
                         src={myQrImage}
-                        alt="My relationship QR"
+                        alt="Meu QR de relacionamento"
                         className="w-full rounded-2xl border border-border bg-white p-4"
                       />
                     ) : (
                       <Skeleton className="aspect-square rounded-2xl" />
                     )}
                     <p className="text-sm text-muted-foreground">
-                      Approval mode:{" "}
+                      Modo de aprovação:{" "}
                       {myProfile?.approvalMode ||
                         RELATIONSHIP_APPROVAL_MODE.MANUAL}
                     </p>
@@ -1320,7 +1339,7 @@ export function ContactHubClient() {
                       className="w-full rounded-full"
                       onClick={() => void handleToggleMyApprovalMode()}
                     >
-                      Switch to{" "}
+                      Alternar para{" "}
                       {toggleApprovalMode(
                         myProfile?.approvalMode ||
                           RELATIONSHIP_APPROVAL_MODE.MANUAL
@@ -1333,26 +1352,28 @@ export function ContactHubClient() {
                 selectedActorProfile ? (
                   <Card>
                     <CardHeader>
-                      <CardTitle>Actor QR</CardTitle>
+                      <CardTitle>QR do Agente</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-3">
                       {actorQrImage ? (
                         <img
                           src={actorQrImage}
-                          alt="Actor relationship QR"
+                          alt="QR de relacionamento do Agente"
                           className="w-full rounded-2xl border border-border bg-white p-4"
                         />
                       ) : (
                         <Skeleton className="aspect-square rounded-2xl" />
                       )}
                       <p className="text-sm text-muted-foreground">
-                        Approval mode: {selectedActorProfile.approvalMode} ·
-                        contact approval{" "}
+                        Modo de aprovação: {selectedActorProfile.approvalMode} ·
+                        Aprovação de contato{" "}
                         {selectedActorProfile.requiresContactApproval
-                          ? "required"
-                          : "open"}{" "}
-                        · public share{" "}
-                        {selectedActorProfile.isPublicShared ? "on" : "off"}
+                          ? "obrigatório"
+                          : "aberto"}{" "}
+                        · compartilhamento público{" "}
+                        {selectedActorProfile.isPublicShared
+                          ? "ligado"
+                          : "desligado"}
                       </p>
                       <div className="grid gap-2">
                         <Button
@@ -1361,7 +1382,7 @@ export function ContactHubClient() {
                           className="w-full rounded-full"
                           onClick={() => void handleToggleActorApprovalMode()}
                         >
-                          Switch approval to{" "}
+                          Alternar aprovação para{" "}
                           {toggleApprovalMode(
                             selectedActorProfile.approvalMode
                           )}
@@ -1372,8 +1393,10 @@ export function ContactHubClient() {
                           className="w-full rounded-full"
                           onClick={() => void handleToggleActorPublicShare()}
                         >
-                          Turn public share{" "}
-                          {selectedActorProfile.isPublicShared ? "off" : "on"}
+                          Ativar compartilhamento público{" "}
+                          {selectedActorProfile.isPublicShared
+                            ? "desligado"
+                            : "ligado"}
                         </Button>
                       </div>
                     </CardContent>
@@ -1385,28 +1408,29 @@ export function ContactHubClient() {
                 selectedRemoteAgentProfile ? (
                   <Card>
                     <CardHeader>
-                      <CardTitle>Remote Agent QR</CardTitle>
+                      <CardTitle>QR do Agente Remoto</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-3">
                       {remoteAgentQrImage ? (
                         <img
                           src={remoteAgentQrImage}
-                          alt="Remote agent relationship QR"
+                          alt="QR de relacionamento do Agente Remoto"
                           className="w-full rounded-2xl border border-border bg-white p-4"
                         />
                       ) : (
                         <Skeleton className="aspect-square rounded-2xl" />
                       )}
                       <p className="text-sm text-muted-foreground">
-                        Approval mode: {selectedRemoteAgentProfile.approvalMode}{" "}
-                        · contact approval{" "}
+                        Modo de aprovação:{" "}
+                        {selectedRemoteAgentProfile.approvalMode} · Aprovação de
+                        contato{" "}
                         {selectedRemoteAgentProfile.requiresContactApproval
-                          ? "required"
-                          : "open"}{" "}
-                        · public share{" "}
+                          ? "obrigatório"
+                          : "aberto"}{" "}
+                        · compartilhamento público{" "}
                         {selectedRemoteAgentProfile.isPublicShared
-                          ? "on"
-                          : "off"}
+                          ? "ligado"
+                          : "desligado"}
                       </p>
                       <div className="grid gap-2">
                         <Button
@@ -1417,7 +1441,7 @@ export function ContactHubClient() {
                             void handleToggleRemoteAgentApprovalMode()
                           }
                         >
-                          Switch approval to{" "}
+                          Alternar aprovação para{" "}
                           {toggleApprovalMode(
                             selectedRemoteAgentProfile.approvalMode
                           )}
@@ -1430,10 +1454,10 @@ export function ContactHubClient() {
                             void handleToggleRemoteAgentPublicShare()
                           }
                         >
-                          Turn public share{" "}
+                          Ativar compartilhamento público{" "}
                           {selectedRemoteAgentProfile.isPublicShared
-                            ? "off"
-                            : "on"}
+                            ? "desligado"
+                            : "ligado"}
                         </Button>
                       </div>
                     </CardContent>
@@ -1445,8 +1469,8 @@ export function ContactHubClient() {
         ) : (
           <Card className="h-full">
             <CardContent className="flex h-full min-h-[28rem] items-center justify-center text-center text-sm text-muted-foreground">
-              Select a contact to see details, shared groups, and the
-              direct-conversation action.
+              Selecione um contato para ver detalhes, grupos compartilhados e a
+              ação de conversa direta.
             </CardContent>
           </Card>
         )}

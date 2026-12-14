@@ -93,33 +93,33 @@ function buildGrantScopeOptions(resourceLabel: string): Array<{
   return [
     {
       value: "workspace",
-      label: "Workspace",
-      description: `Anyone in this workspace can use this ${resourceLabel}.`,
+      label: "Espaço de trabalho",
+      description: `Qualquer pessoa neste espaço de trabalho pode usar: ${resourceLabel}.`,
     },
     {
       value: "conversation",
-      label: "Conversation",
-      description: `Only one conversation can use this ${resourceLabel}, across every workspace participating in it.`,
+      label: "Conversa",
+      description: `Em todos os espaços de trabalho participantes, apenas uma conversa pode usar: ${resourceLabel}.`,
     },
     {
       value: "actor",
-      label: "Actor",
-      description: `Only one actor can use this ${resourceLabel} anywhere it appears.`,
+      label: "Agente",
+      description: `Onde estiver disponível, apenas um agente pode usar: ${resourceLabel}.`,
     },
     {
       value: "remote_agent",
-      label: "Remote Agent",
-      description: `Only one remote agent can use this ${resourceLabel} anywhere it appears.`,
+      label: "Agente remoto",
+      description: `Onde estiver disponível, apenas um agente remoto pode usar: ${resourceLabel}.`,
     },
     {
       value: "actor_conversation",
-      label: "Actor in Conversation",
-      description: `Only one actor can use this ${resourceLabel} inside one conversation.`,
+      label: "Ator em Conversa",
+      description: `Em uma única conversa, apenas um agente pode usar: ${resourceLabel}.`,
     },
     {
       value: "remote_agent_conversation",
-      label: "Remote Agent in Conversation",
-      description: `Only one remote agent can use this ${resourceLabel} inside one conversation.`,
+      label: "Agente remoto em conversação",
+      description: `Em uma única conversa, apenas um agente remoto pode usar: ${resourceLabel}.`,
     },
   ]
 }
@@ -298,38 +298,42 @@ const conversationTypeOptions: Array<{
 }> = [
   {
     key: "direct",
-    label: "Direct",
-    description: "1:1 conversations in the app (non-IM).",
+    label: "Direta",
+    description: "Conversas 1:1 no aplicativo (não IM).",
   },
   {
     key: "group",
-    label: "Group",
-    description: "Group conversations in the app (non-IM).",
+    label: "Grupo",
+    description: "Conversas em grupo no aplicativo (não IM).",
   },
   {
     key: "im_direct",
-    label: "IM direct",
-    description: "1:1 conversations bridged from a third-party IM.",
+    label: "Direito IM",
+    description: "Conversas de 1 a 1 feitas a partir de um IM de terceiros.",
   },
   {
     key: "im_group",
-    label: "IM group",
-    description: "Group conversations bridged from a third-party IM.",
+    label: "Grupo de IM",
+    description:
+      "As conversas em grupo são transmitidas a partir de um intermediário de terceiros.",
   },
 ]
 
 const conversationTypePresets = [
-  { label: "All", value: CONVERSATION_TYPE_MASK_PRESETS.ALL },
+  { label: "Todos", value: CONVERSATION_TYPE_MASK_PRESETS.ALL },
   {
-    label: "Native only",
+    label: "Apenas nativos",
     value: CONVERSATION_TYPE_MASK_PRESETS.NATIVE_ONLY,
   },
   {
-    label: "IM only",
+    label: "Somente IM",
     value: CONVERSATION_TYPE_MASK_PRESETS.IM_ONLY,
   },
-  { label: "Group only", value: CONVERSATION_TYPE_MASK_PRESETS.GROUP_ONLY },
-  { label: "Direct only", value: CONVERSATION_TYPE_MASK_PRESETS.DIRECT_ONLY },
+  { label: "Somente grupos", value: CONVERSATION_TYPE_MASK_PRESETS.GROUP_ONLY },
+  {
+    label: "Somente conversas diretas",
+    value: CONVERSATION_TYPE_MASK_PRESETS.DIRECT_ONLY,
+  },
 ] as const
 
 function formatConversationTypeKeys(keys: ConversationTypeKey[]) {
@@ -405,17 +409,17 @@ function TargetSelect({
 function getScopeLabel(scope: PluginGrantScope) {
   switch (scope) {
     case "workspace":
-      return "Workspace"
+      return "Espaço de trabalho"
     case "conversation":
-      return "Conversation"
+      return "Conversa"
     case "actor":
-      return "Actor"
+      return "Agente"
     case "actor_conversation":
-      return "Actor in Conversation"
+      return "Ator em Conversa"
     case "remote_agent":
-      return "Remote Agent"
+      return "Agente remoto"
     case "remote_agent_conversation":
-      return "Remote Agent in Conversation"
+      return "Agente remoto em conversação"
     default:
       return scope
   }
@@ -496,14 +500,14 @@ function formatGrantTarget(
   conversationsById: Map<string, string>
 ) {
   const target = grant.target
-  if (!target) return "Entire workspace"
+  if (!target) return "Espaço de trabalho completo"
   const label = targetScopeOf(target)
   const actorId = targetActorId(target)
   const remoteAgentId = targetRemoteAgentId(target)
   const conversationId = targetConversationId(target)
   switch (label) {
     case "workspace":
-      return "Entire workspace"
+      return "Espaço de trabalho completo"
     case "conversation":
       return (
         (conversationId ? conversationsById.get(conversationId) : null) ||
@@ -548,13 +552,13 @@ function formatGrantTarget(
       return `${remoteAgentName} in ${conversationName}`
     }
     default:
-      return "Selected target"
+      return "Destino selecionado"
   }
 }
 
 function formatPolicyLabel(label?: string | null) {
   const normalized = (label || "workspace").trim()
-  if (!normalized) return "Workspace"
+  if (!normalized) return "Espaço de trabalho"
   return normalized.charAt(0).toUpperCase() + normalized.slice(1)
 }
 
@@ -575,14 +579,14 @@ function narrowPresetConversationTypeKeys(
 }
 
 function formatTimestamp(value?: string | null) {
-  if (!value) return "Just now"
+  if (!value) return "Agora"
   const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return "Just now"
-  return date.toLocaleString()
+  if (Number.isNaN(date.getTime())) return "Agora"
+  return date.toLocaleString("pt-BR")
 }
 
 function formatConversationTypeLabel(key: ConversationTypeKey | null) {
-  if (!key) return "Unknown type"
+  if (!key) return "Tipo desconhecido"
   return (
     conversationTypeOptions.find((option) => option.key === key)?.label || key
   )
@@ -620,7 +624,7 @@ function IdentityPill({
             : "rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground"
         }
       >
-        {active ? "Can use" : "Blocked"}
+        {active ? "Pode usar" : "Bloqueado"}
       </span>
     </div>
   )
@@ -644,7 +648,7 @@ function AccessPreviewCard({
             {scenario.subtitle}
           </div>
           <div className="text-xs text-muted-foreground">
-            Selected target: {selectedTarget}
+            Alvo selecionado: {selectedTarget}
           </div>
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -712,14 +716,14 @@ export default function WorkspaceResourceAccessStep({
   installation,
   resourceId,
   grantAdapter = pluginInstallationGrantAdapter,
-  resourceLabel = "installation",
+  resourceLabel = "Instalação",
   title = "Resource Access",
   description,
-  addAccessLabel = "Add Resource Access",
+  addAccessLabel = "Adicionar Acesso a Recursos",
   emptyMessage,
-  dialogTitle = "Add resource access",
+  dialogTitle = "Adicionar acesso a recursos",
   dialogDescription,
-  noAccessMessage = "No resource access has been granted yet.",
+  noAccessMessage = "Nenhum acesso a recursos foi concedido ainda.",
 }: {
   installation: WorkspaceResourceAccessOwner | null
   resourceId?: string | null
@@ -786,13 +790,13 @@ export default function WorkspaceResourceAccessStep({
   const resourceLabelLower = resourceLabel.toLowerCase()
   const resolvedDescription =
     description ||
-    `Choose who can use this ${resourceLabelLower}. Ownership and lifecycle stay in Advanced.`
+    `Escolha quem pode usar este ${resourceLabelLower}. A propriedade e ciclo de vida permanecem em Avançado.`
   const resolvedEmptyMessage =
     emptyMessage ||
-    `Finish setup first. Once the ${resourceLabelLower} exists, you can grant use access here.`
+    `Concluir o setup primeiro. Uma vez que o ${resourceLabelLower} existir, você pode conceder acesso ao uso aqui.`
   const resolvedDialogDescription =
     dialogDescription ||
-    `Choose who can use this ${resourceLabelLower}. Ownership stays where it is.`
+    `Escolha quem pode usar este ${resourceLabelLower}. A propriedade permanece onde está.`
 
   const grantScopeOptions = useMemo(
     () => buildGrantScopeOptions(resourceLabelLower),
@@ -1032,7 +1036,7 @@ export default function WorkspaceResourceAccessStep({
           id: conversation.id,
           label: allowed
             ? `${conversationLabel} · ${typeLabel}`
-            : `${conversationLabel} · ${typeLabel} · blocked by instance policy`,
+            : `${conversationLabel} · ${typeLabel} · acesso bloqueado pela política da instância`,
           disabled: !allowed,
         }
       }),
@@ -1126,7 +1130,7 @@ export default function WorkspaceResourceAccessStep({
 
   const previewTarget = useMemo(() => {
     if (grantScope === MODEL_GROUP_GRANT_SCOPE.WORKSPACE) {
-      return "The entire workspace"
+      return "Todo o espaço de trabalho"
     }
     if (grantScope === "conversation") {
       return conversationId
@@ -1160,8 +1164,8 @@ export default function WorkspaceResourceAccessStep({
     switch (grantScope) {
       case "workspace":
         return {
-          title: "Workspace planning room",
-          subtitle: "Shared with the whole workspace",
+          title: "Sala de planejamento de espaços de trabalho",
+          subtitle: "Compartilhado com todo o espaço de trabalho",
           identities: [
             { label: PREVIEW_PRIMARY_USER, kind: "user", active: true },
             { label: PREVIEW_SECONDARY_USER, kind: "user", active: true },
@@ -1179,7 +1183,7 @@ export default function WorkspaceResourceAccessStep({
       case "conversation":
         return {
           title: PREVIEW_CONVERSATION,
-          subtitle: "Only this conversation can use it",
+          subtitle: "Só esta conversa pode usá-lo.",
           identities: [
             { label: PREVIEW_PRIMARY_USER, kind: "user", active: true },
             { label: PREVIEW_SECONDARY_USER, kind: "user", active: true },
@@ -1196,8 +1200,8 @@ export default function WorkspaceResourceAccessStep({
         }
       case "actor":
         return {
-          title: `Any thread with ${PREVIEW_PRIMARY_ACTOR}`,
-          subtitle: "Only this actor can use it",
+          title: `Qualquer fio com ${PREVIEW_PRIMARY_ACTOR}`,
+          subtitle: "Só este ator pode usá-lo.",
           identities: [
             { label: PREVIEW_PRIMARY_USER, kind: "user", active: true },
             { label: PREVIEW_SECONDARY_USER, kind: "user", active: true },
@@ -1214,12 +1218,12 @@ export default function WorkspaceResourceAccessStep({
         }
       case "remote_agent":
         return {
-          title: "Any thread with Remote Agent",
-          subtitle: "Only this remote agent can use it",
+          title: "Qualquer fio com Agente Remoto",
+          subtitle: "Só este agente remoto pode usá-lo.",
           identities: [
             { label: PREVIEW_PRIMARY_USER, kind: "user", active: true },
             { label: PREVIEW_SECONDARY_USER, kind: "user", active: true },
-            { label: "Remote Agent", kind: "actor", active: true },
+            { label: "Agente remoto", kind: "actor", active: true },
             { label: PREVIEW_PRIMARY_ACTOR, kind: "actor", active: false },
           ],
           userMessage: `${PREVIEW_PRIMARY_USER}: Let the remote agent use this ${resourceLabelLower} wherever it participates.`,
@@ -1232,8 +1236,8 @@ export default function WorkspaceResourceAccessStep({
         }
       case "actor_conversation":
         return {
-          title: `${PREVIEW_PRIMARY_ACTOR} in ${PREVIEW_CONVERSATION}`,
-          subtitle: "Only this actor in this conversation can use it",
+          title: `${PREVIEW_PRIMARY_ACTOR} em ${PREVIEW_CONVERSATION}`,
+          subtitle: "Só este ator nesta conversa pode usá-lo.",
           identities: [
             { label: PREVIEW_PRIMARY_USER, kind: "user", active: true },
             { label: PREVIEW_SECONDARY_USER, kind: "user", active: true },
@@ -1251,13 +1255,13 @@ export default function WorkspaceResourceAccessStep({
         }
       case "remote_agent_conversation":
         return {
-          title: `Remote agent in ${PREVIEW_CONVERSATION}`,
-          subtitle: "Only this remote agent in this conversation can use it",
+          title: `Agente remoto em ${PREVIEW_CONVERSATION}`,
+          subtitle: "Só este agente remoto nesta conversa pode usá-lo.",
           identities: [
             { label: PREVIEW_PRIMARY_USER, kind: "user", active: true },
             { label: PREVIEW_SECONDARY_USER, kind: "user", active: true },
             { label: PREVIEW_PRIMARY_ACTOR, kind: "actor", active: false },
-            { label: "Remote Agent", kind: "actor", active: true },
+            { label: "Agente remoto", kind: "actor", active: true },
           ],
           userMessage: `${PREVIEW_PRIMARY_USER}: Let the remote agent use this ${resourceLabelLower} for this room.`,
           actorName: "Remote Agent",
@@ -1643,19 +1647,19 @@ export default function WorkspaceResourceAccessStep({
     const preview = invalidTargets.slice(0, 3).join(", ")
     const suffix =
       invalidTargets.length > 3 ? ` +${invalidTargets.length - 3} more` : ""
-    return `This policy would invalidate existing conversation-scoped resource access: ${preview}${suffix}.`
+    return `Esta política invalidaria acessos existentes no escopo de conversas: ${preview}${suffix}.`
   }
 
   const buildCreateGrantError = () => {
     if (grantScope === MODEL_GROUP_GRANT_SCOPE.ACTOR && !actorId) {
-      return "Select an actor before creating resource access."
+      return "Selecione um agente antes de conceder acesso ao recurso."
     }
     if (grantScope === "remote_agent" && !remoteAgentId) {
-      return "Select a remote agent before creating resource access."
+      return "Selecione um agente remoto antes de conceder acesso ao recurso."
     }
     if (grantScope === "conversation") {
       if (!conversationId) {
-        return "Select a conversation before creating resource access."
+        return "Selecione uma conversa antes de conceder acesso ao recurso."
       }
       if (!selectedConversationAllowed) {
         return (
@@ -1666,7 +1670,7 @@ export default function WorkspaceResourceAccessStep({
     }
     if (grantScope === "actor_conversation") {
       if (!conversationId) {
-        return "Select a conversation before choosing an actor."
+        return "Selecione uma conversa antes de escolher um agente."
       }
       if (!selectedConversationAllowed) {
         return (
@@ -1680,12 +1684,12 @@ export default function WorkspaceResourceAccessStep({
           : "Select an actor from the chosen conversation."
       }
       if (!actorInConversationOptions.some((option) => option.id === actorId)) {
-        return "Select an active actor from the chosen conversation."
+        return "Selecione um agente ativo da conversa escolhida."
       }
     }
     if (grantScope === "remote_agent_conversation") {
       if (!conversationId) {
-        return "Select a conversation before choosing a remote agent."
+        return "Selecione uma conversa antes de escolher um agente remoto."
       }
       if (!selectedConversationAllowed) {
         return (
@@ -1703,7 +1707,7 @@ export default function WorkspaceResourceAccessStep({
           (option) => option.id === remoteAgentId
         )
       ) {
-        return "Select an active remote agent from the chosen conversation."
+        return "Selecione um agente remoto ativo da conversa escolhida."
       }
     }
     return null
@@ -1987,16 +1991,16 @@ export default function WorkspaceResourceAccessStep({
     if (grantScope === "conversation") {
       return (
         <Field>
-          <FieldLabel>Conversation</FieldLabel>
+          <FieldLabel>Conversa</FieldLabel>
           <TargetSelect
             value={conversationId}
             onChange={setConversationId}
-            placeholder="Select a conversation"
+            placeholder="Selecionar uma conversa"
             options={conversationOptions}
             disabled={loadingConversations}
           />
           {loadingConversations ? (
-            <FieldDescription>Loading conversations...</FieldDescription>
+            <FieldDescription>Carregar conversas...</FieldDescription>
           ) : null}
           {conversationsError ? (
             <FieldDescription className="text-destructive">
@@ -2007,7 +2011,7 @@ export default function WorkspaceResourceAccessStep({
           !conversationsError &&
           conversationOptions.length === 0 ? (
             <FieldDescription>
-              No conversations are available yet.
+              Ainda não há conversas disponíveis.
             </FieldDescription>
           ) : null}
           {selectedConversationBlockedReason ? (
@@ -2022,11 +2026,11 @@ export default function WorkspaceResourceAccessStep({
     if (grantScope === MODEL_GROUP_GRANT_SCOPE.ACTOR) {
       return (
         <Field>
-          <FieldLabel>Actor</FieldLabel>
+          <FieldLabel>Agente</FieldLabel>
           <TargetSelect
             value={actorId}
             onChange={setActorId}
-            placeholder="Select an actor"
+            placeholder="Selecionar um agente"
             options={actorOptions.map((actor) => ({
               id: actor.id,
               label: actor.displayName,
@@ -2034,7 +2038,7 @@ export default function WorkspaceResourceAccessStep({
             disabled={loadingActors}
           />
           {loadingActors ? (
-            <FieldDescription>Loading actors...</FieldDescription>
+            <FieldDescription>Carregando agentes...</FieldDescription>
           ) : null}
           {actorsError ? (
             <FieldDescription className="text-destructive">
@@ -2043,7 +2047,7 @@ export default function WorkspaceResourceAccessStep({
           ) : null}
           {!loadingActors && !actorsError && actorOptions.length === 0 ? (
             <FieldDescription>
-              No active actors are available yet.
+              Ainda não há actores ativos disponíveis.
             </FieldDescription>
           ) : null}
         </Field>
@@ -2053,11 +2057,11 @@ export default function WorkspaceResourceAccessStep({
     if (grantScope === "remote_agent") {
       return (
         <Field>
-          <FieldLabel>Remote Agent</FieldLabel>
+          <FieldLabel>Agente remoto</FieldLabel>
           <TargetSelect
             value={remoteAgentId}
             onChange={setRemoteAgentId}
-            placeholder="Select a remote agent"
+            placeholder="Selecionar um agente remoto"
             options={allRemoteAgentOptions.map((remoteAgent) => ({
               id: remoteAgent.id,
               label: remoteAgent.displayName,
@@ -2065,7 +2069,7 @@ export default function WorkspaceResourceAccessStep({
             disabled={loadingRemoteAgents}
           />
           {loadingRemoteAgents ? (
-            <FieldDescription>Loading remote agents...</FieldDescription>
+            <FieldDescription>Carregando agentes remotos...</FieldDescription>
           ) : null}
           {remoteAgentsError ? (
             <FieldDescription className="text-destructive">
@@ -2076,7 +2080,7 @@ export default function WorkspaceResourceAccessStep({
           !remoteAgentsError &&
           allRemoteAgentOptions.length === 0 ? (
             <FieldDescription>
-              No active remote agents are available yet.
+              Ainda não há agentes remotos ativos disponíveis.
             </FieldDescription>
           ) : null}
         </Field>
@@ -2087,16 +2091,16 @@ export default function WorkspaceResourceAccessStep({
       return (
         <FieldGroup>
           <Field>
-            <FieldLabel>Conversation</FieldLabel>
+            <FieldLabel>Conversa</FieldLabel>
             <TargetSelect
               value={conversationId}
               onChange={setConversationId}
-              placeholder="Select a conversation"
+              placeholder="Selecionar uma conversa"
               options={conversationOptions}
               disabled={loadingConversations}
             />
             {loadingConversations ? (
-              <FieldDescription>Loading conversations...</FieldDescription>
+              <FieldDescription>Carregar conversas...</FieldDescription>
             ) : null}
             {conversationsError ? (
               <FieldDescription className="text-destructive">
@@ -2111,11 +2115,11 @@ export default function WorkspaceResourceAccessStep({
           </Field>
 
           <Field>
-            <FieldLabel>Actor</FieldLabel>
+            <FieldLabel>Agente</FieldLabel>
             <TargetSelect
               value={actorId}
               onChange={setActorId}
-              placeholder="Select an actor"
+              placeholder="Selecionar um agente"
               options={actorOptions.map((actor) => ({
                 id: actor.id,
                 label: actor.displayName,
@@ -2123,13 +2127,15 @@ export default function WorkspaceResourceAccessStep({
               disabled={!selectedConversationAllowed || loadingConversations}
             />
             {!conversationId ? (
-              <FieldDescription>Select a conversation first.</FieldDescription>
+              <FieldDescription>
+                Escolha uma conversa primeiro.
+              </FieldDescription>
             ) : null}
             {conversationId &&
             selectedConversationAllowed &&
             actorOptions.length === 0 ? (
               <FieldDescription>
-                This conversation has no active actor participants.
+                Esta conversa não tem actores ativos participantes.
               </FieldDescription>
             ) : null}
           </Field>
@@ -2141,16 +2147,16 @@ export default function WorkspaceResourceAccessStep({
       return (
         <FieldGroup>
           <Field>
-            <FieldLabel>Conversation</FieldLabel>
+            <FieldLabel>Conversa</FieldLabel>
             <TargetSelect
               value={conversationId}
               onChange={setConversationId}
-              placeholder="Select a conversation"
+              placeholder="Selecionar uma conversa"
               options={conversationOptions}
               disabled={loadingConversations}
             />
             {loadingConversations ? (
-              <FieldDescription>Loading conversations...</FieldDescription>
+              <FieldDescription>Carregar conversas...</FieldDescription>
             ) : null}
             {conversationsError ? (
               <FieldDescription className="text-destructive">
@@ -2165,11 +2171,11 @@ export default function WorkspaceResourceAccessStep({
           </Field>
 
           <Field>
-            <FieldLabel>Remote Agent</FieldLabel>
+            <FieldLabel>Agente remoto</FieldLabel>
             <TargetSelect
               value={remoteAgentId}
               onChange={setRemoteAgentId}
-              placeholder="Select a remote agent"
+              placeholder="Selecionar um agente remoto"
               options={remoteAgentInConversationOptions.map((remoteAgent) => ({
                 id: remoteAgent.id,
                 label: remoteAgent.displayName,
@@ -2177,13 +2183,15 @@ export default function WorkspaceResourceAccessStep({
               disabled={!selectedConversationAllowed || loadingConversations}
             />
             {!conversationId ? (
-              <FieldDescription>Select a conversation first.</FieldDescription>
+              <FieldDescription>
+                Escolha uma conversa primeiro.
+              </FieldDescription>
             ) : null}
             {conversationId &&
             selectedConversationAllowed &&
             remoteAgentInConversationOptions.length === 0 ? (
               <FieldDescription>
-                This conversation has no active remote agent participants.
+                Esta conversa não tem participantes ativos de agentes remotos.
               </FieldDescription>
             ) : null}
           </Field>
@@ -2208,7 +2216,7 @@ export default function WorkspaceResourceAccessStep({
     return (
       <Card className="rounded-[28px]">
         <CardContent className="p-6 text-sm text-muted-foreground">
-          Loading access settings...
+          Carregar configurações de acesso...
         </CardContent>
       </Card>
     )
@@ -2221,12 +2229,13 @@ export default function WorkspaceResourceAccessStep({
           <CardHeader>
             <div className="flex items-center justify-between gap-3">
               <div className="space-y-1">
-                <CardTitle>Conversation Types</CardTitle>
+                <CardTitle>Tipos de conversação</CardTitle>
                 <CardDescription>
-                  Limit which conversation topologies can surface this{" "}
-                  {resourceLabelLower}. Runtime visibility follows workspace
-                  default, then the {parentPolicyLabel} policy, then this
-                  instance override, then each matching grant.
+                  Limite quais topologias de conversa podem surgir{" "}
+                  {resourceLabelLower}. A visibilidade no tempo de execução
+                  segue o padrão do espaço de trabalho, {parentPolicyLabel} A
+                  política, então esta instância anular, então cada concessão
+                  correspondente.
                 </CardDescription>
               </div>
               <Badge
@@ -2237,8 +2246,8 @@ export default function WorkspaceResourceAccessStep({
                 }
               >
                 {summary?.conversationTypeMaskOverride
-                  ? "Override active"
-                  : `Follow ${parentPolicyLabel}`}
+                  ? "Atividade de sobreposição"
+                  : `Segue o ${parentPolicyLabel}`}
               </Badge>
             </div>
           </CardHeader>
@@ -2290,13 +2299,13 @@ export default function WorkspaceResourceAccessStep({
             <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
               <div className="rounded-2xl border border-border bg-muted/20 p-4">
                 <div className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                  Source Default
+                  Fonte Default
                 </div>
                 <div className="mt-2 text-sm font-medium text-foreground">
                   {typeof summary?.sourceDefaultConversationTypeMask ===
                   "number"
                     ? sourceDefaultConversationTypeMask
-                    : "None"}
+                    : "Nenhum"}
                 </div>
                 <div className="mt-1 text-sm text-muted-foreground">
                   {typeof summary?.sourceDefaultConversationTypeMask ===
@@ -2306,12 +2315,12 @@ export default function WorkspaceResourceAccessStep({
                           sourceDefaultConversationTypeMask
                         )
                       )
-                    : "Used only to initialize new installs."}
+                    : "Usado apenas para iniciar novas instalações."}
                 </div>
               </div>
               <div className="rounded-2xl border border-border bg-muted/20 p-4">
                 <div className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                  Workspace
+                  Espaço de trabalho
                 </div>
                 <div className="mt-2 text-sm font-medium text-foreground">
                   {workspaceConversationTypeMask}
@@ -2324,7 +2333,7 @@ export default function WorkspaceResourceAccessStep({
               </div>
               <div className="rounded-2xl border border-border bg-muted/20 p-4">
                 <div className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                  Parent {formatPolicyLabel(parentPolicyLabel)}
+                  Padrinho {formatPolicyLabel(parentPolicyLabel)}
                 </div>
                 <div className="mt-2 text-sm font-medium text-foreground">
                   {parentConversationTypeMask}
@@ -2337,7 +2346,7 @@ export default function WorkspaceResourceAccessStep({
               </div>
               <div className="rounded-2xl border border-border bg-muted/20 p-4">
                 <div className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                  Effective Instance
+                  Instancia efetiva
                 </div>
                 <div className="mt-2 text-sm font-medium text-foreground">
                   {effectiveConversationTypeMask}
@@ -2350,7 +2359,7 @@ export default function WorkspaceResourceAccessStep({
               </div>
               <div className="rounded-2xl border border-border bg-muted/20 p-4">
                 <div className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                  Draft
+                  Projecto
                 </div>
                 <div className="mt-2 text-sm font-medium text-foreground">
                   {currentConversationTypeMask}
@@ -2369,7 +2378,7 @@ export default function WorkspaceResourceAccessStep({
                 disabled={savingPolicy}
               >
                 <RotateCcw data-icon="inline-start" />
-                Follow {parentPolicyLabel}
+                Seguir {parentPolicyLabel}
               </Button>
               <Button
                 type="button"
@@ -2381,12 +2390,12 @@ export default function WorkspaceResourceAccessStep({
                 ) : (
                   <Save data-icon="inline-start" />
                 )}
-                Save conversation types
+                Salvar tipos de conversação
               </Button>
               <div className="text-sm text-muted-foreground">
-                Override payload:{" "}
+                Carga útil de sobreposição:{" "}
                 {nextConversationTypeMaskOverride ??
-                  `follow ${parentPolicyLabel}`}
+                  `Seguir o ${parentPolicyLabel}`}
               </div>
             </div>
             {policyError ? (
@@ -2416,12 +2425,12 @@ export default function WorkspaceResourceAccessStep({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="px-6">Type</TableHead>
-                <TableHead>Who Can Use It</TableHead>
-                <TableHead>Conversation Types</TableHead>
-                <TableHead>Added</TableHead>
+                <TableHead className="px-6">Tipo</TableHead>
+                <TableHead>Quem pode usá-lo</TableHead>
+                <TableHead>Tipos de conversação</TableHead>
+                <TableHead>Adicionado</TableHead>
                 <TableHead className="w-[180px] px-6 text-right">
-                  Action
+                  Ação
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -2474,8 +2483,8 @@ export default function WorkspaceResourceAccessStep({
                             </div>
                             <div className="text-xs text-muted-foreground">
                               {grant.conversationTypeMaskOverride
-                                ? `Override ${grant.conversationTypeMaskOverride}`
-                                : "Follow instance"}
+                                ? `Oficinação ${grant.conversationTypeMaskOverride}`
+                                : "Seguir o exemplo"}
                             </div>
                           </div>
                         ) : grantConversationId ? (
@@ -2486,10 +2495,10 @@ export default function WorkspaceResourceAccessStep({
                                     conversationsById.get(grantConversationId)
                                       ?.conversationTypeKey || null
                                   )
-                                : "Selected conversation"}
+                                : "Conversa selecionada"}
                             </div>
                             <div className="text-xs text-muted-foreground">
-                              Fixed by the selected conversation
+                              Corrigido pela conversa selecionada
                             </div>
                           </div>
                         ) : (
@@ -2499,8 +2508,8 @@ export default function WorkspaceResourceAccessStep({
                             </div>
                             <div className="text-xs text-muted-foreground">
                               {grant.conversationTypeMaskOverride
-                                ? `Override ${grant.conversationTypeMaskOverride}`
-                                : "Follow instance"}
+                                ? `Oficinação ${grant.conversationTypeMaskOverride}`
+                                : "Seguir o exemplo"}
                             </div>
                           </div>
                         )}
@@ -2519,7 +2528,7 @@ export default function WorkspaceResourceAccessStep({
                                 openGrantConversationTypeDialog(grant)
                               }
                             >
-                              Types
+                              Tipos
                             </Button>
                           ) : null}
                           <Button
@@ -2529,7 +2538,7 @@ export default function WorkspaceResourceAccessStep({
                             onClick={() => revokeGrant(grant.id)}
                           >
                             <Trash2 />
-                            <span className="sr-only">Remove access</span>
+                            <span className="sr-only">Remover o acesso</span>
                           </Button>
                         </div>
                       </TableCell>
@@ -2596,12 +2605,12 @@ export default function WorkspaceResourceAccessStep({
                 <div className="rounded-3xl border border-border bg-muted/20 p-4">
                   <div className="flex flex-col gap-1">
                     <div className="text-sm font-medium text-foreground">
-                      Grant conversation types
+                      Tipos de conversação
                     </div>
                     <div className="text-sm text-muted-foreground">
-                      Leave this aligned with the instance to follow the
-                      instance policy. A grant override can only narrow the
-                      instance scope.
+                      Mantenha esta opção alinhada à instância para seguir a
+                      política dela. Uma exceção na concessão só pode restringir
+                      o escopo da instância.
                     </div>
                   </div>
 
@@ -2661,7 +2670,7 @@ export default function WorkspaceResourceAccessStep({
                   <div className="mt-4 grid gap-3 md:grid-cols-2">
                     <div className="rounded-2xl border border-border bg-background p-4">
                       <div className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                        Instance Effective
+                        Eficaz em instância
                       </div>
                       <div className="mt-2 text-sm font-medium text-foreground">
                         {currentGrantBaseMask}
@@ -2674,7 +2683,7 @@ export default function WorkspaceResourceAccessStep({
                     </div>
                     <div className="rounded-2xl border border-border bg-background p-4">
                       <div className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                        Grant Draft
+                        Projecto de subsídio
                       </div>
                       <div className="mt-2 text-sm font-medium text-foreground">
                         {currentNewGrantConversationTypeMask}
@@ -2692,12 +2701,12 @@ export default function WorkspaceResourceAccessStep({
                       onClick={resetNewGrantConversationTypePolicy}
                     >
                       <RotateCcw data-icon="inline-start" />
-                      Follow instance
+                      Seguir o exemplo
                     </Button>
                     <div className="text-sm text-muted-foreground">
-                      Override payload:{" "}
+                      Carga útil de sobreposição:{" "}
                       {nextNewGrantConversationTypeMaskOverride ??
-                        "follow instance"}
+                        "seguir exemplo"}
                     </div>
                   </div>
                 </div>
@@ -2707,12 +2716,11 @@ export default function WorkspaceResourceAccessStep({
                   grantScope === "actor_conversation" ||
                   grantScope === "remote_agent_conversation" ? (
                     <>
-                      Grant conversation types are fixed by the selected
-                      conversation. This grant follows the instance policy and
-                      cannot narrow it further.
+                      A conversa selecionada determina os tipos de conversa
+                      permitidos. Esta concessão segue a política da instância.
                       {selectedConversation ? (
                         <div className="mt-2 text-foreground">
-                          Selected conversation type:{" "}
+                          Tipo de conversa selecionado:{" "}
                           {formatConversationTypeLabel(
                             selectedConversation.conversationTypeKey
                           )}
@@ -2720,7 +2728,7 @@ export default function WorkspaceResourceAccessStep({
                       ) : null}
                     </>
                   ) : (
-                    "This grant follows the instance policy."
+                    "Esta subvenção segue a política de instância."
                   )}
                 </div>
               )}
@@ -2730,7 +2738,7 @@ export default function WorkspaceResourceAccessStep({
               <div className="flex flex-col gap-5">
                 <div className="flex flex-col gap-1">
                   <h3 className="text-base font-medium">
-                    {selectedScopeOption.label} preview
+                    {selectedScopeOption.label} Previsão
                   </h3>
                   <p className="text-sm text-muted-foreground">
                     {selectedScopeOption.description}
@@ -2756,10 +2764,10 @@ export default function WorkspaceResourceAccessStep({
               </div>
             ) : null}
             <Button variant="outline" onClick={() => setDialogOpen(false)}>
-              Cancel
+              Cancelar
             </Button>
             <Button onClick={createGrant} disabled={saving || !canCreateGrant}>
-              {saving ? "Adding access..." : "Add Access"}
+              {saving ? "Adicionar acesso..." : "Adicionar acesso"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -2776,10 +2784,11 @@ export default function WorkspaceResourceAccessStep({
       >
         <DialogContent className="sm:max-w-3xl">
           <DialogHeader>
-            <DialogTitle>Grant Conversation Types</DialogTitle>
+            <DialogTitle>Tipos de conversação</DialogTitle>
             <DialogDescription>
-              This grant can only narrow the instance-level conversation types.
-              Clearing the override makes it follow the instance again.
+              Esta concessão só pode restringir os tipos de conversa da
+              instância. Remova a exceção para voltar a seguir a política da
+              instância.
             </DialogDescription>
           </DialogHeader>
 
@@ -2793,7 +2802,7 @@ export default function WorkspaceResourceAccessStep({
                       remoteAgentNamesById,
                       conversationNamesById
                     )
-                  : "Selected grant"}
+                  : "Subsídio selecionado"}
               </div>
               <div className="mt-1 text-sm text-muted-foreground">
                 {editingGrant
@@ -2849,7 +2858,7 @@ export default function WorkspaceResourceAccessStep({
             <div className="grid gap-3 md:grid-cols-3">
               <div className="rounded-2xl border border-border bg-muted/20 p-4">
                 <div className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                  Instance Effective
+                  Eficaz em instância
                 </div>
                 <div className="mt-2 text-sm font-medium text-foreground">
                   {currentGrantBaseMask}
@@ -2862,7 +2871,7 @@ export default function WorkspaceResourceAccessStep({
               </div>
               <div className="rounded-2xl border border-border bg-muted/20 p-4">
                 <div className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                  Saved Effective
+                  Salvado e eficaz
                 </div>
                 <div className="mt-2 text-sm font-medium text-foreground">
                   {normalizeConversationTypeMask(
@@ -2883,7 +2892,7 @@ export default function WorkspaceResourceAccessStep({
               </div>
               <div className="rounded-2xl border border-border bg-muted/20 p-4">
                 <div className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                  Draft
+                  Projecto
                 </div>
                 <div className="mt-2 text-sm font-medium text-foreground">
                   {currentGrantConversationTypeMask}
@@ -2900,18 +2909,18 @@ export default function WorkspaceResourceAccessStep({
                 variant="outline"
                 onClick={followInstanceGrantConversationTypePolicy}
               >
-                Follow instance
+                Seguir o exemplo
               </Button>
               <Button
                 type="button"
                 variant="outline"
                 onClick={resetGrantConversationTypePolicy}
               >
-                Reset to saved
+                Reset para salvar
               </Button>
               <div className="text-sm text-muted-foreground">
-                Override payload:{" "}
-                {nextGrantConversationTypeMaskOverride ?? "follow instance"}
+                Carga útil de sobreposição:{" "}
+                {nextGrantConversationTypeMaskOverride ?? "seguir exemplo"}
               </div>
             </div>
             {grantPolicyError ? (
@@ -2927,7 +2936,7 @@ export default function WorkspaceResourceAccessStep({
                 setEditingGrant(null)
               }}
             >
-              Cancel
+              Cancelar
             </Button>
             <Button
               onClick={() => void saveGrantConversationTypePolicy()}
@@ -2938,7 +2947,7 @@ export default function WorkspaceResourceAccessStep({
               ) : (
                 <Save data-icon="inline-start" />
               )}
-              Save grant conversation types
+              Salvar tipos de conversação de subsídios
             </Button>
           </DialogFooter>
         </DialogContent>

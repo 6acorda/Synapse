@@ -97,14 +97,14 @@ function ParticipantDetailBody({
                 CONVERSATION_PARTICIPANT_TYPE.EXTERNAL &&
               member.linkedWorkspaceMemberName ? (
                 <Badge variant="secondary" className="rounded-full">
-                  Linked to {member.linkedWorkspaceMemberName}
+                  Ligado a {member.linkedWorkspaceMemberName}
                 </Badge>
               ) : null}
               {member.participantType ===
                 CONVERSATION_PARTICIPANT_TYPE.EXTERNAL &&
               !member.linkedWorkspaceMemberName ? (
                 <Badge variant="outline" className="rounded-full">
-                  No workspace link
+                  Sem link de espaço de trabalho
                 </Badge>
               ) : null}
             </div>
@@ -116,21 +116,21 @@ function ParticipantDetailBody({
         <div className="space-y-4">
           <section className="rounded-3xl border border-border/70 bg-muted/20 p-4">
             <div className="mb-4 text-xs font-medium tracking-[0.18em] text-muted-foreground/80 uppercase">
-              Details
+              Detalhes
             </div>
             <div className="grid gap-4">
-              <DetailItem label="Participant type" value={typeLabel} />
+              <DetailItem label="Tipo de participante" value={typeLabel} />
               {member.participantType ===
               CONVERSATION_PARTICIPANT_TYPE.ACTOR ? (
-                <DetailItem label="Role" value={actorRole} />
+                <DetailItem label="Função" value={actorRole} />
               ) : member.participantType ===
                 CONVERSATION_PARTICIPANT_TYPE.REMOTE_AGENT ? (
-                <DetailItem label="Role" value={remoteAgentRole} />
+                <DetailItem label="Função" value={remoteAgentRole} />
               ) : null}
               {member.participantType ===
               CONVERSATION_PARTICIPANT_TYPE.WORKSPACE_MEMBER ? (
                 <DetailItem
-                  label="Workspace identity"
+                  label="Identidade do espaço de trabalho"
                   value={
                     member.transportKind
                       ? `Workspace member reachable via ${transportLabel || "transport"}`
@@ -141,7 +141,7 @@ function ParticipantDetailBody({
               {member.participantType !== CONVERSATION_PARTICIPANT_TYPE.ACTOR &&
               transportLabel ? (
                 <DetailItem
-                  label="Transport"
+                  label="Transporte"
                   value={transportLabel || "Unknown transport"}
                 />
               ) : null}
@@ -149,7 +149,7 @@ function ParticipantDetailBody({
                 CONVERSATION_PARTICIPANT_TYPE.EXTERNAL &&
               member.externalUserKey ? (
                 <DetailItem
-                  label="External user key"
+                  label="Chave de usuário externo"
                   value={
                     <span className="rounded-2xl bg-background px-2.5 py-1 font-mono text-xs break-all ring-1 ring-border">
                       {member.externalUserKey}
@@ -163,7 +163,7 @@ function ParticipantDetailBody({
           {member.participantType === CONVERSATION_PARTICIPANT_TYPE.EXTERNAL ? (
             <section className="rounded-3xl border border-border/70 bg-background p-4 shadow-sm">
               <div className="mb-4 text-xs font-medium tracking-[0.18em] text-muted-foreground/80 uppercase">
-                Workspace link
+                Link de espaço de trabalho
               </div>
               {member.linkedWorkspaceMemberId &&
               member.linkedWorkspaceMemberName ? (
@@ -184,15 +184,15 @@ function ParticipantDetailBody({
                       {member.linkedWorkspaceMemberName}
                     </div>
                     <div className="truncate text-xs text-muted-foreground">
-                      Open linked workspace member
+                      Abrir membro do espaço de trabalho ligado
                     </div>
                   </div>
                   <ArrowUpRight className="size-4 shrink-0 text-muted-foreground" />
                 </button>
               ) : (
                 <p className="text-sm text-muted-foreground">
-                  This external participant has not been linked to a workspace
-                  user yet.
+                  Este participante externo ainda não foi ligado a um usuário do
+                  espaço de trabalho.
                 </p>
               )}
             </section>
@@ -206,7 +206,7 @@ function ParticipantDetailBody({
                 className="rounded-full"
                 onClick={onOpenContact}
               >
-                Open in contacts
+                Abrir nos contatos
                 <ArrowUpRight className="size-4" />
               </Button>
             </div>

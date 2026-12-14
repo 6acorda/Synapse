@@ -151,20 +151,20 @@ export default function RuntimeAuthorizationsSettingsPage() {
     setErrorDetails(null)
     setSubmittedMsg(null)
     if (!capabilityId) {
-      setError("Pick a device capability")
+      setError("Escolher uma capacidade de dispositivo")
       return
     }
     if (!scopeValue.trim()) {
-      setError("Enter the target origin / host / domain")
+      setError("Digite o destino de origem / host / domínio")
       return
     }
     if (selectedOps.size === 0) {
-      setError("Pick at least one operation")
+      setError("Escolha pelo menos uma operação")
       return
     }
     if (selectedCap?.builtinKind !== "browser") {
       setError(
-        "Manual grants for non-browser capabilities are not yet supported in this page."
+        "As subvenções manuais para recursos não-browser ainda não são suportadas nesta página."
       )
       return
     }
@@ -225,19 +225,19 @@ export default function RuntimeAuthorizationsSettingsPage() {
       <header className="flex items-center gap-3">
         <Link href="/dashboard">
           <Button variant="ghost" size="sm">
-            <ArrowLeft className="size-4" /> Back
+            <ArrowLeft className="size-4" /> Voltar
           </Button>
         </Link>
         <div>
           <h1 className="flex items-center gap-2 text-xl font-semibold">
-            <Shield className="size-5" /> Runtime Authorizations
+            <Shield className="size-5" /> Autorizações de execução
           </h1>
           <p className="text-sm text-muted-foreground">
-            Manually grant a workspace-scope authorization for a device
-            capability. Use this when the chat card shows{" "}
-            <strong>Manual grant required</strong> — the chat-side approval flow
-            can&apos;t fill in a target origin for tools that act on the
-            browser&apos;s currently selected page.
+            Autorize manualmente uma autorização de espaço de trabalho para uma
+            capacidade de dispositivo.{" "}
+            <strong>Necessário um consentimento manual</strong> — o fluxo de
+            aprovação da conversa não consegue informar a origem para
+            ferramentas que atuam na página selecionada no navegador.
           </p>
         </div>
       </header>
@@ -249,17 +249,17 @@ export default function RuntimeAuthorizationsSettingsPage() {
             <div className="text-xs text-destructive/80">
               {errorDetailView.code ? (
                 <div>
-                  code: <code>{errorDetailView.code}</code>
+                  Código: <code>{errorDetailView.code}</code>
                 </div>
               ) : null}
               {errorDetailView.field ? (
                 <div>
-                  field: <code>{errorDetailView.field}</code>
+                  campo: <code>{errorDetailView.field}</code>
                 </div>
               ) : null}
               {errorDetailView.allowed ? (
                 <div>
-                  allowed: <code>{errorDetailView.allowed.join(", ")}</code>
+                  Permitido: <code>{errorDetailView.allowed.join(", ")}</code>
                 </div>
               ) : null}
             </div>
@@ -274,24 +274,26 @@ export default function RuntimeAuthorizationsSettingsPage() {
 
       {devices === null || capabilities === null ? (
         <div className="flex items-center gap-2 text-sm">
-          <Loader2 className="size-4 animate-spin" /> Loading device
-          capabilities…
+          <Loader2 className="size-4 animate-spin" /> Capacidades de
+          carregamento...
         </div>
       ) : browserCaps.length === 0 ? (
         <div className="rounded border border-dashed p-8 text-center text-sm text-muted-foreground">
-          No browser capabilities found in this workspace. Pair a device with
-          the chrome-devtools-mcp provider enabled first.
+          Nenhuma funcionalidade de navegador encontrada neste espaço de
+          trabalho.
         </div>
       ) : (
         <div className="space-y-4">
           <div>
-            <label className="text-sm font-medium">Device capability</label>
+            <label className="text-sm font-medium">
+              Capacidade do dispositivo
+            </label>
             <select
               value={capabilityId}
               onChange={(e) => setCapabilityId(e.target.value)}
               className="mt-1 w-full rounded border bg-background p-2 text-sm"
             >
-              <option value="">— pick a capability —</option>
+              <option value="">— selecione um recurso —</option>
               {browserCaps.map((c) => {
                 const disabled =
                   c.exposureMetadata &&
@@ -305,7 +307,7 @@ export default function RuntimeAuthorizationsSettingsPage() {
                     disabled={Boolean(disabled)}
                   >
                     {c.deviceTitle} — {c.displayName}
-                    {disabled ? " (disabled)" : ""}
+                    {disabled ? " (desempenhado)" : ""}
                   </option>
                 )
               })}
@@ -314,19 +316,21 @@ export default function RuntimeAuthorizationsSettingsPage() {
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="text-sm font-medium">Scope type</label>
+              <label className="text-sm font-medium">Tipo de âmbito</label>
               <select
                 value={scopeType}
                 onChange={(e) => setScopeType(e.target.value as ScopeType)}
                 className="mt-1 w-full rounded border bg-background p-2 text-sm"
               >
-                <option value="origin">origin (https://host[:port])</option>
-                <option value="host">host (lowercased)</option>
-                <option value="domain">domain (registrable, via PSL)</option>
+                <option value="origin">origem (https://host[:port])</option>
+                <option value="host">Anfitrião (em menor escala)</option>
+                <option value="domain">
+                  Domínio (registável, através de PSL)
+                </option>
               </select>
             </div>
             <div>
-              <label className="text-sm font-medium">Value</label>
+              <label className="text-sm font-medium">Valor</label>
               <Input
                 value={scopeValue}
                 onChange={(e) => setScopeValue(e.target.value)}
@@ -343,7 +347,7 @@ export default function RuntimeAuthorizationsSettingsPage() {
           </div>
 
           <div>
-            <label className="text-sm font-medium">Operations</label>
+            <label className="text-sm font-medium">Operações</label>
             <div className="mt-1 flex flex-wrap gap-2">
               {availableOps.map((op) => {
                 const checked = selectedOps.has(op)
@@ -358,7 +362,9 @@ export default function RuntimeAuthorizationsSettingsPage() {
                         ? "border-primary bg-primary text-primary-foreground"
                         : "border-border"
                     }`}
-                    title={isWriteOp ? "write-only operation" : undefined}
+                    title={
+                      isWriteOp ? "Operação somente para escrita" : undefined
+                    }
                   >
                     {op}
                     {isWriteOp ? " ✎" : ""}
@@ -367,11 +373,12 @@ export default function RuntimeAuthorizationsSettingsPage() {
               })}
             </div>
             <p className="mt-2 text-xs text-muted-foreground">
-              Only operations the selected exposure can request are shown. Pick
-              exactly what the chat-card denial text said it needed. Action
-              level is derived from your selection: <code>{derivedAction}</code>
+              A lista mostra as operações que o recurso selecionado pode
+              solicitar. Marque a operação indicada na mensagem de recusa da
+              conversa. O nível de ação depende da sua escolha:{" "}
+              <code>{derivedAction}</code>
               {selectedOps.size > 0 && derivedAction === "write" ? (
-                <> (because one of the selected operations is write-only).</>
+                <> (porque uma das operações selecionadas é apenas escrita).</>
               ) : null}
             </p>
           </div>
@@ -382,7 +389,7 @@ export default function RuntimeAuthorizationsSettingsPage() {
             ) : (
               <Shield className="size-4" />
             )}
-            <span>Create workspace-scope grant</span>
+            <span>Criar uma subvenção para o âmbito de trabalho</span>
           </Button>
         </div>
       )}

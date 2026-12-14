@@ -15,16 +15,16 @@ import { ApiError } from "@/lib/api"
  */
 export function getAuthErrorMessage(
   error: unknown,
-  fallback = "网络或服务异常，请稍后再试。"
+  fallback = "Erro de rede ou serviço, tente novamente mais tarde."
 ): string {
   const status = error instanceof ApiError ? error.status : undefined
   const code = error instanceof ApiError ? error.code : undefined
 
   if (status === 429) {
-    return "尝试过多，请稍后再试。"
+    return "Muitas tentativas, tente novamente mais tarde."
   }
   if (status === 401 || code === "INVALID_EMAIL_OR_PASSWORD") {
-    return "邮箱或密码错误。"
+    return "E-mail ou senha incorretos."
   }
   return fallback
 }

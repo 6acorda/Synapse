@@ -24,12 +24,14 @@ export default function LoginScreen() {
 
   async function handleLogin() {
     if (!email.trim() || !password) {
-      setError("请输入账号和密码。")
+      setError("Informe seu e-mail e sua senha.")
       return
     }
 
     if (!acceptedPolicy) {
-      setError("请先勾选隐私政策与用户协议。")
+      setError(
+        "Aceite os termos de uso e a política de privacidade para continuar."
+      )
       return
     }
 
@@ -48,7 +50,9 @@ export default function LoginScreen() {
 
   async function handleFeishuLogin() {
     if (!acceptedPolicy) {
-      setError("请先勾选隐私政策与用户协议。")
+      setError(
+        "Aceite os termos de uso e a política de privacidade para continuar."
+      )
       return
     }
     setSubmitting(true)
@@ -71,7 +75,12 @@ export default function LoginScreen() {
         errorCallbackURL: "/",
       })
       if (oauthError) {
-        setError(getAuthErrorMessage(oauthError, "飞书登录失败，请稍后再试。"))
+        setError(
+          getAuthErrorMessage(
+            oauthError,
+            "Não foi possível entrar com Feishu. Tente novamente mais tarde."
+          )
+        )
         return
       }
       // A deep-link return that carries no session cookie (cancel / early
@@ -79,12 +88,19 @@ export default function LoginScreen() {
       // session exists before navigating.
       const ok = await verifyOAuthSession()
       if (!ok) {
-        setError("飞书登录失败，请稍后再试。")
+        setError(
+          "Não foi possível entrar com Feishu. Tente novamente mais tarde."
+        )
         return
       }
       router.replace("/")
     } catch (nextError) {
-      setError(getAuthErrorMessage(nextError, "飞书登录失败，请稍后再试。"))
+      setError(
+        getAuthErrorMessage(
+          nextError,
+          "Não foi possível entrar com Feishu. Tente novamente mais tarde."
+        )
+      )
     } finally {
       setSubmitting(false)
     }
@@ -108,8 +124,8 @@ export default function LoginScreen() {
 
         <View style={styles.formSection}>
           <EmailField
-            label="账号"
-            placeholder="请输入邮箱"
+            label="Conta"
+            placeholder="Informe seu e-mail"
             autoCapitalize="none"
             keyboardType="email-address"
             autoCorrect={false}
@@ -119,8 +135,8 @@ export default function LoginScreen() {
             onChangeText={setEmail}
           />
           <Field
-            label="密码"
-            placeholder="请输入密码"
+            label="Senha"
+            placeholder="Informe sua senha"
             secureTextEntry
             autoComplete="password"
             textContentType="password"
@@ -148,32 +164,33 @@ export default function LoginScreen() {
               ) : null}
             </View>
             <Text style={styles.policyText}>
-              我已阅读并同意
-              <Text style={styles.policyLink}>《用户协议》</Text>和
-              <Text style={styles.policyLink}>《隐私政策》</Text>
+              Li e aceito os{" "}
+              <Text style={styles.policyLink}>Termos de uso</Text>
+              {" e a "}
+              <Text style={styles.policyLink}>Política de privacidade</Text>
             </Text>
           </Pressable>
 
           {error ? <Text style={styles.errorText}>{error}</Text> : null}
 
           <Button
-            label={submitting ? "登录中..." : "登录"}
+            label={submitting ? "Entrando…" : "Entrar"}
             onPress={() => void handleLogin()}
             disabled={submitting}
           />
 
           <Button
-            label="使用飞书登录"
+            label="Entrar com Feishu"
             variant="secondary"
             onPress={() => void handleFeishuLogin()}
             disabled={submitting}
           />
 
           <View style={styles.footerRow}>
-            <Text style={styles.footerLabel}>还没有账号？</Text>
+            <Text style={styles.footerLabel}>Ainda não tem uma conta?</Text>
             <Link href="/register" asChild>
               <Pressable>
-                <Text style={styles.footerLink}>立即注册</Text>
+                <Text style={styles.footerLink}>Criar conta</Text>
               </Pressable>
             </Link>
           </View>

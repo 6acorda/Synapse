@@ -105,10 +105,10 @@ export function ActorEditorSheet({
         avatarFileId: uploaded.id,
         avatarUrl: resolveFileUrl(uploaded.url || uploaded.fullUrl),
       }))
-      toast.success("Avatar uploaded")
+      toast.success("Avatar carregado")
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Avatar upload failed"
+        error instanceof Error ? error.message : "Avatar upload falhou"
       )
     } finally {
       setAvatarUploading(false)
@@ -118,7 +118,7 @@ export function ActorEditorSheet({
   async function saveActor() {
     if (!workspaceId) return
     if (!form.displayName.trim()) {
-      toast.error("Display name is required")
+      toast.error("É necessário o nome da tela")
       return
     }
 
@@ -143,12 +143,12 @@ export function ActorEditorSheet({
         ? ((await api.updateActor(workspaceId, actor.id, payload)) as Actor)
         : ((await api.createActor(workspaceId, payload)) as Actor)
 
-      toast.success(actor ? "Actor updated" : "Actor created")
+      toast.success(actor ? "Actor atualizado" : "Ator criado")
       await onSaved(saved)
       onOpenChange(false)
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Failed to save actor"
+        error instanceof Error ? error.message : "Não conseguiu salvar o ator"
       )
     } finally {
       setIsSaving(false)
@@ -160,11 +160,11 @@ export function ActorEditorSheet({
       <SheetContent className="w-full p-0 sm:max-w-4xl">
         <SheetHeader className="border-b border-border">
           <SheetTitle>
-            {actor ? `Edit ${actor.displayName}` : "Create actor"}
+            {actor ? `Edição ${actor.displayName}` : "Criar ator"}
           </SheetTitle>
           <SheetDescription>
-            Define the actor as a person with structured authority fields and
-            editable narrative docs.
+            Define o ator como uma pessoa com campos de autoridade estruturados
+            e documentos narrativos editáveis.
           </SheetDescription>
         </SheetHeader>
 
@@ -172,16 +172,18 @@ export function ActorEditorSheet({
           <div className="flex flex-col gap-6 p-6">
             <Card>
               <CardHeader>
-                <CardTitle>Core identity</CardTitle>
+                <CardTitle>Identidade central</CardTitle>
                 <CardDescription>
-                  These structured fields drive routing, hierarchy, and
-                  permission-aware behavior.
+                  Estes campos estruturados impulsionam roteamento, hierarquia e
+                  comportamento consciente de permissão.
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex flex-col gap-6">
                 <FieldGroup>
                   <Field>
-                    <FieldLabel htmlFor="actor-name">Display name</FieldLabel>
+                    <FieldLabel htmlFor="actor-name">
+                      Nome de exibição
+                    </FieldLabel>
                     <Input
                       id="actor-name"
                       value={form.displayName}
@@ -197,7 +199,7 @@ export function ActorEditorSheet({
 
                   <FieldGroup className="md:grid md:grid-cols-2 md:gap-4">
                     <Field>
-                      <FieldLabel>Role</FieldLabel>
+                      <FieldLabel>Função</FieldLabel>
                       <Select
                         value={form.role}
                         onValueChange={(value) =>
@@ -208,7 +210,7 @@ export function ActorEditorSheet({
                         }
                       >
                         <SelectTrigger className="w-full">
-                          <SelectValue placeholder="Select a role" />
+                          <SelectValue placeholder="Selecionar um papel" />
                         </SelectTrigger>
                         <SelectContent>
                           <SelectGroup>
@@ -223,7 +225,7 @@ export function ActorEditorSheet({
                     </Field>
 
                     <Field>
-                      <FieldLabel htmlFor="actor-title">Title</FieldLabel>
+                      <FieldLabel htmlFor="actor-title">Título</FieldLabel>
                       <Input
                         id="actor-title"
                         value={form.title}
@@ -233,14 +235,14 @@ export function ActorEditorSheet({
                             title: event.target.value,
                           }))
                         }
-                        placeholder="Principal Researcher"
+                        placeholder="Investigador principal"
                       />
                     </Field>
                   </FieldGroup>
 
                   <FieldGroup className="md:grid md:grid-cols-2 md:gap-4">
                     <Field>
-                      <FieldLabel>Reports to</FieldLabel>
+                      <FieldLabel>Relatórios a</FieldLabel>
                       <Select
                         value={form.parentId || "none"}
                         onValueChange={(value) =>
@@ -251,11 +253,13 @@ export function ActorEditorSheet({
                         }
                       >
                         <SelectTrigger className="w-full">
-                          <SelectValue placeholder="No manager" />
+                          <SelectValue placeholder="Sem responsável" />
                         </SelectTrigger>
                         <SelectContent>
                           <SelectGroup>
-                            <SelectItem value="none">No manager</SelectItem>
+                            <SelectItem value="none">
+                              Sem responsável
+                            </SelectItem>
                             {parentOptions
                               .filter((option) => option.id !== actor?.id)
                               .map((option) => (
@@ -276,11 +280,11 @@ export function ActorEditorSheet({
                     >
                       <FieldContent>
                         <FieldLabel htmlFor="represent-user">
-                          Can represent user
+                          Pode representar usuário
                         </FieldLabel>
                         <FieldDescription>
-                          Hard switch. The permission system still decides what
-                          is actually allowed at runtime.
+                          O sistema de permissão ainda decide o que é realmente
+                          permitido no tempo de execução.
                         </FieldDescription>
                       </FieldContent>
                       <Switch
@@ -297,17 +301,19 @@ export function ActorEditorSheet({
                   </FieldGroup>
 
                   <Field>
-                    <FieldLabel htmlFor="actor-avatar">Avatar file</FieldLabel>
+                    <FieldLabel htmlFor="actor-avatar">
+                      Arquivo Avatar
+                    </FieldLabel>
                     <div className="flex flex-col gap-3 rounded-2xl border border-dashed border-border p-4">
                       {form.avatarUrl ? (
                         <img
                           src={resolveFileUrl(form.avatarUrl)}
-                          alt={form.displayName || "Actor avatar"}
+                          alt={form.displayName || "Avatar de ator"}
                           className="size-20 rounded-2xl object-cover"
                         />
                       ) : (
                         <div className="flex size-20 items-center justify-center rounded-2xl bg-muted text-xs text-muted-foreground">
-                          No avatar
+                          Não há avatar.
                         </div>
                       )}
                       <div className="flex flex-wrap items-center gap-3">
@@ -326,7 +332,7 @@ export function ActorEditorSheet({
                         {avatarUploading ? (
                           <div className="flex items-center gap-2 text-sm text-muted-foreground">
                             <Loader2 className="size-4 animate-spin" />
-                            Uploading avatar...
+                            Carregar avatar...
                           </div>
                         ) : null}
                       </div>
@@ -338,16 +344,16 @@ export function ActorEditorSheet({
 
             <Card>
               <CardHeader>
-                <CardTitle>Specialties</CardTitle>
+                <CardTitle>Especialidades</CardTitle>
                 <CardDescription>
-                  Structured specialties stay machine-readable. Installable
-                  skills are managed separately.
+                  As especialidades estruturadas permanecem legíveis por
+                  máquina.
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <Field>
                   <FieldLabel htmlFor="actor-specialties">
-                    Specialties
+                    Especialidades
                   </FieldLabel>
                   <Textarea
                     id="actor-specialties"
@@ -358,11 +364,11 @@ export function ActorEditorSheet({
                         specialties: event.target.value,
                       }))
                     }
-                    placeholder="code.review, research, incident.response"
+                    placeholder="código.revisão, investigação, incidente.resposta"
                     rows={3}
                   />
                   <FieldDescription>
-                    Comma or newline separated.
+                    Comma ou linha nova separada.
                   </FieldDescription>
                 </Field>
               </CardContent>
@@ -371,10 +377,11 @@ export function ActorEditorSheet({
             <Card>
               <CardHeader className="flex flex-row items-start justify-between gap-4">
                 <div>
-                  <CardTitle>Profile documents</CardTitle>
+                  <CardTitle>Documentos de perfil</CardTitle>
                   <CardDescription>
-                    Only existing docs are listed here. Add standard or custom
-                    sections explicitly when needed.
+                    Somente os documentos existentes são listados aqui. Adicione
+                    seções padrão ou personalizadas explicitamente quando
+                    necessário.
                   </CardDescription>
                 </div>
                 <Button
@@ -383,7 +390,7 @@ export function ActorEditorSheet({
                   onClick={() => setCreateDocDialogOpen(true)}
                 >
                   <Plus data-icon="inline-start" />
-                  Add doc
+                  Adicionar doc
                 </Button>
               </CardHeader>
               <CardContent>
@@ -398,7 +405,7 @@ export function ActorEditorSheet({
                         <CardContent className="flex flex-col gap-4">
                           <FieldGroup className="md:grid md:grid-cols-[minmax(0,1fr)_140px_120px] md:gap-4">
                             <Field>
-                              <FieldLabel>Section title</FieldLabel>
+                              <FieldLabel>Título da secção</FieldLabel>
                               <Input
                                 value={doc.title}
                                 onChange={(event) =>
@@ -411,7 +418,7 @@ export function ActorEditorSheet({
                             </Field>
 
                             <Field>
-                              <FieldLabel>Visibility</FieldLabel>
+                              <FieldLabel>Visibilidade</FieldLabel>
                               <Select
                                 value={doc.visibility}
                                 onValueChange={(value) =>
@@ -440,7 +447,7 @@ export function ActorEditorSheet({
                             </Field>
 
                             <Field>
-                              <FieldLabel>Priority</FieldLabel>
+                              <FieldLabel>Prioridade</FieldLabel>
                               <Input
                                 type="number"
                                 value={String(doc.priority)}
@@ -463,7 +470,7 @@ export function ActorEditorSheet({
                                 content: blocks,
                               }))
                             }
-                            placeholder="Write this actor the way you would describe a real person."
+                            placeholder="Escreva este ator da maneira que descreveria uma pessoa real."
                           />
 
                           {isCustomDocKey(doc.key) ? (
@@ -481,7 +488,7 @@ export function ActorEditorSheet({
                                 }
                               >
                                 <Trash2 data-icon="inline-start" />
-                                Remove custom section
+                                Remover a seção personalizada
                               </Button>
                             </div>
                           ) : null}
@@ -491,8 +498,8 @@ export function ActorEditorSheet({
                   </div>
                 ) : (
                   <div className="rounded-3xl border border-dashed border-border p-6 text-sm text-muted-foreground">
-                    No docs yet. Add a standard doc or a custom section to start
-                    defining this actor.
+                    Ainda não há documentos, adicione um documento padrão ou uma
+                    seção personalizada para começar a definir este ator.
                   </div>
                 )}
               </CardContent>
@@ -506,7 +513,7 @@ export function ActorEditorSheet({
             variant="outline"
             onClick={() => onOpenChange(false)}
           >
-            Cancel
+            Cancelar
           </Button>
           <Button
             type="button"
@@ -516,7 +523,7 @@ export function ActorEditorSheet({
             {isSaving ? (
               <Loader2 className="animate-spin" data-icon="inline-start" />
             ) : null}
-            {actor ? "Save actor" : "Create actor"}
+            {actor ? "Salva o ator" : "Criar ator"}
           </Button>
         </SheetFooter>
       </SheetContent>

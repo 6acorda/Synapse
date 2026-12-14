@@ -123,7 +123,7 @@ export default function ChatAvatar({
         side="top"
         className="flex max-w-60 flex-col items-start gap-0.5"
       >
-        <span className="font-medium">{name || "Actor"}</span>
+        <span className="font-medium">{name || "Agente"}</span>
         {statusLabel ? <span>{statusLabel}</span> : null}
         {statusDetail ? (
           <span className="text-background/80">{statusDetail}</span>

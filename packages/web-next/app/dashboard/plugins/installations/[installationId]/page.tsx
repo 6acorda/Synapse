@@ -65,7 +65,7 @@ export default function PluginInstallationPage() {
   if (loading) {
     return (
       <div className="py-16 text-center text-sm text-muted-foreground">
-        Loading installation...
+        Instalação de carregamento...
       </div>
     )
   }
@@ -73,7 +73,7 @@ export default function PluginInstallationPage() {
   if (!installation || !plugin) {
     return (
       <div className="py-16 text-center text-sm text-muted-foreground">
-        Installation not found.
+        Instalação não encontrada.
       </div>
     )
   }
@@ -92,11 +92,11 @@ export default function PluginInstallationPage() {
           }
         >
           <ArrowLeft data-icon="inline-start" />
-          Back
+          Voltar
         </Button>
       </div>
 
-      <PluginHeroCard plugin={plugin} eyebrow="Configuration" />
+      <PluginHeroCard plugin={plugin} eyebrow="Configuração" />
 
       <div>
         <PluginInstallationWorkbench

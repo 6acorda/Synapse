@@ -598,7 +598,7 @@ const ComposerSuggestionList = forwardRef<
   if (items.length === 0) {
     return (
       <div className="w-80 rounded-3xl border border-border bg-popover p-3 text-sm text-muted-foreground shadow-2xl">
-        No matches.
+        Não há fósforos.
       </div>
     )
   }
@@ -821,7 +821,7 @@ export default function ChatComposer({
   className,
   editorClassName,
   header,
-  submitLabel = "Send",
+  submitLabel = "Enviar",
   onCancelReply,
   renderSubmitButton,
   onSubmit,
@@ -1049,7 +1049,9 @@ export default function ChatComposer({
 
   function beginAttachmentUpload(file: File) {
     if (!workspaceId) {
-      toast.error("Workspace context is required before files can be uploaded.")
+      toast.error(
+        "O contexto do espaço de trabalho é necessário antes que os arquivos possam ser carregados."
+      )
       return
     }
 
@@ -1102,7 +1104,7 @@ export default function ChatComposer({
           progress: 1,
           status: "failed",
           errorMessage:
-            error instanceof Error ? error.message : "Upload failed",
+            error instanceof Error ? error.message : "Carregamento falhado",
         }))
       })
   }
@@ -1200,7 +1202,9 @@ export default function ChatComposer({
     }
 
     if (rejectedNames.length > 0) {
-      toast.error(`${rejectedNames.join(", ")} exceeds the 25MB upload limit.`)
+      toast.error(
+        `${rejectedNames.join(", ")} excede o limite de envio de 25 MB.`
+      )
     }
   }
 
@@ -1208,7 +1212,9 @@ export default function ChatComposer({
     if (!editor) return
 
     if (hasPendingAttachmentWork) {
-      toast.error("Wait for attachments to finish uploading before sending.")
+      toast.error(
+        "Aguarde que os anexos terminem de ser carregados antes de serem enviados."
+      )
       return
     }
 
@@ -1324,7 +1330,7 @@ export default function ChatComposer({
             </div>
             <div className="min-w-0 flex-1">
               <div className="truncate text-xs font-medium text-foreground">
-                Replying to {getEntityDisplayName(replyTo.author)}
+                Resposta a {getEntityDisplayName(replyTo.author)}
               </div>
               <div className="mt-0.5 line-clamp-2 text-xs leading-5 text-muted-foreground">
                 {buildReplyPreviewText(replyTo)}
@@ -1336,7 +1342,7 @@ export default function ChatComposer({
               size="icon-sm"
               className="shrink-0 rounded-full text-muted-foreground"
               onClick={onCancelReply}
-              aria-label="Cancel reply"
+              aria-label="Anulação da resposta"
             >
               <X className="size-4" />
             </Button>
@@ -1354,9 +1360,9 @@ export default function ChatComposer({
               attachment.uploadedFile?.sizeBytes || attachment.file.size
             const statusLabel =
               attachment.status === "uploading"
-                ? `Uploading ${Math.round(getAttachmentProgress(attachment) * 100)}%`
+                ? `Carregando ${Math.round(getAttachmentProgress(attachment) * 100)}%`
                 : attachment.status === "failed"
-                  ? attachment.errorMessage || "Upload failed"
+                  ? attachment.errorMessage || "Carregamento falhado"
                   : formatFileSize(uploadedSize)
 
             const attachmentButton = (
@@ -1396,7 +1402,7 @@ export default function ChatComposer({
                 </span>
                 {cited ? (
                   <span className="hidden rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-800 sm:inline">
-                    Cited
+                    Citações
                   </span>
                 ) : null}
                 <span
@@ -1406,7 +1412,7 @@ export default function ChatComposer({
                   }}
                   className="inline-flex cursor-pointer items-center text-muted-foreground/70 transition-colors hover:text-foreground"
                   role="button"
-                  aria-label={`Remove ${attachment.file.name}`}
+                  aria-label={`Remover ${attachment.file.name}`}
                 >
                   <X className="size-3.5" />
                 </span>
@@ -1421,7 +1427,7 @@ export default function ChatComposer({
               <Tooltip key={attachment.id}>
                 <TooltipTrigger asChild>{attachmentButton}</TooltipTrigger>
                 <TooltipContent side="top" sideOffset={8}>
-                  Click to cite
+                  Clique para citar
                 </TooltipContent>
               </Tooltip>
             )
@@ -1442,7 +1448,7 @@ export default function ChatComposer({
 
         {isDragActive ? (
           <div className="pointer-events-none absolute inset-3 flex items-center justify-center rounded-[1.5rem] border border-dashed border-primary/45 bg-primary/6 text-sm font-medium text-primary">
-            Drop files to attach them
+            Deixar os arquivos para anexá-los
           </div>
         ) : null}
       </div>
@@ -1456,7 +1462,7 @@ export default function ChatComposer({
             className="rounded-full text-muted-foreground"
             onClick={() => insertTrigger("@")}
             disabled={disabled || submitting || participants.length === 0}
-            aria-label="Mention a participant"
+            aria-label="Mencionar um participante"
           >
             <AtSign className="size-4.5" />
           </Button>
@@ -1476,7 +1482,7 @@ export default function ChatComposer({
             disabled={
               disabled || submitting || uploadedAttachments.length === 0
             }
-            aria-label="Cite an attachment"
+            aria-label="Cita um anexo"
           >
             <Hash className="size-4.5" />
           </Button>
@@ -1487,7 +1493,7 @@ export default function ChatComposer({
             className="rounded-full text-muted-foreground"
             onClick={() => insertTrigger(":")}
             disabled={disabled || submitting}
-            aria-label="Insert an emoji"
+            aria-label="Insira um emoji"
           >
             <SmilePlus className="size-4.5" />
           </Button>
@@ -1498,7 +1504,7 @@ export default function ChatComposer({
             className="rounded-full text-muted-foreground"
             onClick={() => fileInputRef.current?.click()}
             disabled={disabled || submitting}
-            aria-label="Attach files"
+            aria-label="Anexar arquivos"
           >
             <Paperclip className="size-4.5" />
           </Button>
@@ -1507,15 +1513,15 @@ export default function ChatComposer({
         <div className="flex shrink-0 items-center gap-2">
           {totalMentionCount > 0 ? (
             <span className="hidden text-xs text-muted-foreground sm:inline">
-              {totalMentionCount} mention
+              {totalMentionCount} menção
               {totalMentionCount > 1 ? "s" : ""}
             </span>
           ) : null}
           {hasPendingAttachmentWork ? (
             <span className="hidden text-xs text-muted-foreground sm:inline">
               {hasFailedAttachments
-                ? "Remove failed attachments to send"
-                : "Uploading attachments..."}
+                ? "Remover anexos falhados para enviar"
+                : "Carregar os anexos..."}
             </span>
           ) : null}
 
@@ -1535,7 +1541,7 @@ export default function ChatComposer({
               {submitting ? (
                 <>
                   <Loader2 className="size-4 animate-spin" />
-                  <span>Sending</span>
+                  <span>Envio</span>
                 </>
               ) : (
                 <>

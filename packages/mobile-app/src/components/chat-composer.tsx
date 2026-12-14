@@ -267,7 +267,9 @@ function AttachmentListSheet({
           ]}
         >
           <View style={styles.attachmentSheetHandle} />
-          <Text style={styles.attachmentSheetTitle}>待发送文件</Text>
+          <Text style={styles.attachmentSheetTitle}>
+            Arquivo pendente para envio
+          </Text>
           <ScrollView
             style={styles.attachmentSheetScroll}
             contentContainerStyle={styles.attachmentSheetContent}
@@ -280,7 +282,7 @@ function AttachmentListSheet({
                 accessory={
                   <Pressable
                     accessibilityRole="button"
-                    accessibilityLabel={`移除 ${attachment.name}`}
+                    accessibilityLabel={`Remover ${attachment.name}`}
                     onPress={(event) => {
                       event.stopPropagation()
                       onRemove(attachment.id)
@@ -509,7 +511,9 @@ export function ChatComposer({
           progress: 1,
           status: "failed",
           errorMessage:
-            error instanceof Error ? error.message : "上传失败，请移除后重试",
+            error instanceof Error
+              ? error.message
+              : "Falha no upload, remova e tente novamente",
         }))
       })
   }
@@ -538,7 +542,10 @@ export function ChatComposer({
   async function pickLibrary() {
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync()
     if (!permission.granted) {
-      Alert.alert("无法访问相册", "请先授权照片和视频访问权限。")
+      Alert.alert(
+        "Não é possível acessar a galeria",
+        "Por favor, autorize o acesso a fotos e vídeos primeiro."
+      )
       return
     }
 
@@ -572,7 +579,10 @@ export function ChatComposer({
   async function launchCamera() {
     const permission = await ImagePicker.requestCameraPermissionsAsync()
     if (!permission.granted) {
-      Alert.alert("无法使用相机", "请先授权相机权限。")
+      Alert.alert(
+        "A câmera não está disponível",
+        "Por favor, autorize o acesso à câmera primeiro."
+      )
       return
     }
 
@@ -652,7 +662,10 @@ export function ChatComposer({
 
     const permission = await requestRecordingPermissionsAsync()
     if (!permission.granted) {
-      Alert.alert("无法录音", "请先授权麦克风权限。")
+      Alert.alert(
+        "Gravação não está disponível",
+        "Por favor, autorize o acesso ao microfone primeiro."
+      )
       return
     }
 
@@ -805,7 +818,10 @@ export function ChatComposer({
     }
 
     if (attachment.kind === "file" && Platform.OS !== "web") {
-      Alert.alert("文件上传完成后可预览", "文档类附件会在上传成功后打开预览。")
+      Alert.alert(
+        "Pré-visualização disponível após o upload do arquivo",
+        "Anexos de documentos serão abertos em pré-visualização após o upload bem-sucedido."
+      )
       return
     }
 
@@ -842,7 +858,7 @@ export function ChatComposer({
           </Text>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="取消引用"
+            accessibilityLabel="Remover referência"
             onPress={onCancelReply}
             style={styles.replyBarClose}
           >
@@ -877,7 +893,7 @@ export function ChatComposer({
             ) : (
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={`移除 ${primaryAttachment.name}`}
+                accessibilityLabel={`Remover ${primaryAttachment.name}`}
                 onPress={(event) => {
                   event.stopPropagation()
                   removeAttachment(primaryAttachment.id)
@@ -892,7 +908,9 @@ export function ChatComposer({
       ) : null}
 
       {recorderState.isRecording ? (
-        <Text style={styles.recordingHint}>录音中，再点一次麦克风结束</Text>
+        <Text style={styles.recordingHint}>
+          Gravando, toque novamente no microfone para encerrar
+        </Text>
       ) : null}
 
       <View style={styles.composerShell}>
@@ -945,7 +963,7 @@ export function ChatComposer({
                 )
               )
             }}
-            placeholder="发消息"
+            placeholder="Enviar mensagem"
             placeholderTextColor={theme.colors.textSoft}
             multiline
             scrollEnabled={inputHeight >= maxInputHeight}
@@ -983,17 +1001,17 @@ export function ChatComposer({
         <View style={styles.quickMenu}>
           <MenuAction
             icon="image"
-            label="相册"
+            label="Galeria"
             onPress={() => void pickLibrary()}
           />
           <MenuAction
             icon="camera"
-            label="拍照"
+            label="Fotografar"
             onPress={() => void launchCamera()}
           />
           <MenuAction
             icon="paperclip"
-            label="文件"
+            label="Arquivos"
             onPress={() => void pickDocument()}
           />
         </View>

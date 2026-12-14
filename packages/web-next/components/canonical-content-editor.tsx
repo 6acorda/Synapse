@@ -58,11 +58,11 @@ function InsertBar({
     <div className="flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-dashed border-border bg-background/70 px-3 py-2">
       <Button type="button" variant="ghost" size="sm" onClick={onInsertText}>
         <Type data-icon="inline-start" />
-        Insert text
+        Insira texto
       </Button>
       <Button type="button" variant="ghost" size="sm" onClick={onInsertFile}>
         <Paperclip data-icon="inline-start" />
-        Insert file
+        Insira arquivo
       </Button>
     </div>
   )
@@ -105,14 +105,14 @@ function SortableBlockCard({
             {...listeners}
           >
             <GripVertical />
-            <span className="sr-only">Reorder block</span>
+            <span className="sr-only">Bloco de reordem</span>
           </Button>
           <Badge variant="outline">
             {block.type === "text"
-              ? "Text"
+              ? "Texto"
               : block.type === "mention"
-                ? "Mention"
-                : "File"}
+                ? "Menção"
+                : "Arquivo"}
           </Badge>
         </div>
 
@@ -124,7 +124,7 @@ function SortableBlockCard({
             onClick={() => onRemove(block.id)}
           >
             <Trash2 />
-            <span className="sr-only">Delete block</span>
+            <span className="sr-only">Eliminar o bloco</span>
           </Button>
         </div>
       </div>
@@ -135,7 +135,7 @@ function SortableBlockCard({
             rows={1}
             value={block.text}
             onChange={(event) => onTextChange(block.id, event.target.value)}
-            placeholder="Write one text block at a time."
+            placeholder="Escreva um bloco de texto de cada vez."
             className="min-h-24 rounded-2xl border-0 bg-muted/30 px-0 py-0 shadow-none focus-visible:ring-0"
           />
         ) : (
@@ -220,10 +220,10 @@ export function CanonicalContentEditor({
       next.splice(insertIndex, 0, ...uploadedBlocks)
       commit(next)
       toast.success(
-        `${uploadedBlocks.length} file reference${uploadedBlocks.length > 1 ? "s" : ""} attached`
+        `Referência do arquivo ${uploadedBlocks.length} ${uploadedBlocks.length > 1 ? "s" : ""} anexado`
       )
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Attachment failed")
+      toast.error(error instanceof Error ? error.message : "Falha ao anexar")
     } finally {
       setUploading(false)
     }
@@ -283,7 +283,7 @@ export function CanonicalContentEditor({
                 ) : null}
               </div>
               {showCount ? (
-                <Badge variant="outline">{value.length} blocks</Badge>
+                <Badge variant="outline">{value.length} Blocos</Badge>
               ) : null}
             </div>
           ) : null}
@@ -348,10 +348,11 @@ export function CanonicalContentEditor({
               <div className="flex min-h-40 flex-col items-center justify-center gap-4 rounded-[24px] border border-border bg-background/70 p-6 text-center">
                 <div className="space-y-1">
                   <div className="text-sm font-medium text-foreground">
-                    No blocks yet
+                    Ainda não há blocos
                   </div>
                   <div className="text-sm text-muted-foreground">
-                    Add a text block, attach a file block, or drop files here.
+                    Adicionar um bloco de texto, anexar um bloco de arquivo ou
+                    soltar arquivos aqui.
                   </div>
                 </div>
                 <div className="flex flex-wrap justify-center gap-2">
@@ -361,7 +362,7 @@ export function CanonicalContentEditor({
                     onClick={() => insertTextBlock(0)}
                   >
                     <Plus data-icon="inline-start" />
-                    Add text block
+                    Adicionar bloco de texto
                   </Button>
                   <Button
                     type="button"
@@ -369,7 +370,7 @@ export function CanonicalContentEditor({
                     onClick={() => openFilePicker(0)}
                   >
                     <Paperclip data-icon="inline-start" />
-                    Add file block
+                    Adicionar bloco de arquivo
                   </Button>
                 </div>
               </div>
@@ -378,7 +379,7 @@ export function CanonicalContentEditor({
             {uploading ? (
               <div className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
                 <Loader2 className="size-4 animate-spin" />
-                Uploading files into the selected position...
+                Carregar arquivos na posição selecionada...
               </div>
             ) : null}
           </div>

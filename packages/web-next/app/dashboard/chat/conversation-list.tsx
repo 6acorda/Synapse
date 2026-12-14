@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -14,22 +14,6 @@ import type {
 } from "@/stores/chat-store"
 import { summarizeRuntimePreview } from "./runtime-ui"
 import { formatChatTimestamp } from "@synapse/shared/datetime"
-
-/**
- * Read the browser locale only on the client, AFTER mount. Reading it at module
- * scope would diverge between SSR (undefined) and hydration (e.g. "en-US"),
- * causing a hydration mismatch on the >7d date fallback. Returning `undefined`
- * lets the shared formatter use its stable default (zh-CN) for the first paint.
- */
-function useBrowserLocale(): string | undefined {
-  const [locale, setLocale] = useState<string | undefined>(undefined)
-  useEffect(() => {
-    if (typeof navigator !== "undefined" && navigator.language) {
-      setLocale(navigator.language)
-    }
-  }, [])
-  return locale
-}
 
 interface ConversationListProps {
   conversations: ConversationSummary[]
@@ -86,10 +70,13 @@ export default function ConversationList({
   loading = false,
 }: ConversationListProps) {
   const [search, setSearch] = useState("")
-  const browserLocale = useBrowserLocale()
-  const formatRelativeTime = (dateStr: string) =>
-    formatChatTimestamp(dateStr, "relative", { locale: browserLocale })
-  const headerTitle = title || "Messages"
+  const formatRelativeTime = (dateStr: string) => {
+    const timestamp = formatChatTimestamp(dateStr, "relative", {
+      locale: "pt-BR",
+    })
+    return timestamp === "now" ? "agora" : timestamp
+  }
+  const headerTitle = title || "Mensagens"
 
   const filtered = search
     ? conversations.filter((conversation) => {
@@ -121,7 +108,7 @@ export default function ConversationList({
             size="icon"
             className="size-8 shrink-0 rounded-full text-muted-foreground hover:bg-accent hover:text-accent-foreground"
             onClick={onNewConversation}
-            title="New Conversation"
+            title="Nova Conversa"
           >
             <Plus className="size-5" />
           </Button>
@@ -132,7 +119,7 @@ export default function ConversationList({
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search conversations..."
+            placeholder="Pesquisar conversas..."
             className="pl-9"
           />
         </div>
@@ -212,7 +199,9 @@ export default function ConversationList({
                       </span>
                     </div>
                     <p className="mt-0.5 truncate text-sm text-muted-foreground">
-                      {runtimePreview || previewTrunc || "No messages yet"}
+                      {runtimePreview ||
+                        previewTrunc ||
+                        "Ainda não há mensagens"}
                     </p>
                   </div>
                 </div>
@@ -225,8 +214,8 @@ export default function ConversationList({
           <div className="py-8 text-center">
             <p className="text-xs text-muted-foreground">
               {search
-                ? "No conversations match your search"
-                : "No conversations yet"}
+                ? "Nenhuma conversa corresponde à sua pesquisa"
+                : "Ainda não há conversas"}
             </p>
           </div>
         ) : null}

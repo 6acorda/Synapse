@@ -24,19 +24,21 @@ import {
 const accessHighlights = [
   {
     icon: LaptopMinimal,
-    title: "云上协作，本地执行",
+    title: "Colaboração na nuvem, execução local",
     description:
-      "任务在云端被分工和讨论，真正执行可以继续落到你的设备和浏览器。",
+      "As tarefas são divididas e discutidas na nuvem; a execução real pode continuar no seu dispositivo ou navegador",
   },
   {
     icon: Server,
-    title: "设备和内网都能接入",
-    description: "文件系统、数据库、共享服务和内部 API 都能进入同一套工作链。",
+    title: "Dispositivos e redes internas podem ser acessados",
+    description:
+      "Sistemas de arquivos, bancos de dados, serviços compartilhados e APIs internas podem entrar na mesma cadeia de trabalho",
   },
   {
     icon: ShieldCheck,
-    title: "连接之后仍然受控",
-    description: "访问范围、调用动作和执行轨迹都可以继续被治理和审计。",
+    title: "Acesso controlado mesmo após a conexão",
+    description:
+      "O escopo de acesso, as ações de chamada e o rastro de execução continuam sob governança e auditoria",
   },
 ] as const
 
@@ -64,18 +66,48 @@ const orbitTracks = [
 ] as const
 
 const orbitNodes = [
-  { icon: Mail, label: "邮箱", orbitSize: "size-[92%]", angle: 18 },
+  { icon: Mail, label: "E-mail", orbitSize: "size-[92%]", angle: 18 },
   { icon: Gitlab, label: "GitLab", orbitSize: "size-[92%]", angle: 138 },
   { icon: Github, label: "GitHub", orbitSize: "size-[92%]", angle: 258 },
-  { icon: Smartphone, label: "手机", orbitSize: "size-[74%]", angle: 62 },
-  { icon: Server, label: "服务器", orbitSize: "size-[74%]", angle: 182 },
-  { icon: HardDrive, label: "共享盘", orbitSize: "size-[74%]", angle: 302 },
-  { icon: LaptopMinimal, label: "电脑", orbitSize: "size-[56%]", angle: 106 },
-  { icon: Database, label: "数据库", orbitSize: "size-[56%]", angle: 226 },
-  { icon: BookText, label: "内网 Wiki", orbitSize: "size-[56%]", angle: 346 },
-  { icon: AppWindow, label: "浏览器", orbitSize: "size-[40%]", angle: 26 },
-  { icon: CalendarDays, label: "日历", orbitSize: "size-[40%]", angle: 146 },
-  { icon: Network, label: "内部 API", orbitSize: "size-[40%]", angle: 266 },
+  { icon: Smartphone, label: "Celular", orbitSize: "size-[74%]", angle: 62 },
+  { icon: Server, label: "Servidor", orbitSize: "size-[74%]", angle: 182 },
+  {
+    icon: HardDrive,
+    label: "Pasta compartilhada",
+    orbitSize: "size-[74%]",
+    angle: 302,
+  },
+  {
+    icon: LaptopMinimal,
+    label: "Computador",
+    orbitSize: "size-[56%]",
+    angle: 106,
+  },
+  {
+    icon: Database,
+    label: "Banco de dados",
+    orbitSize: "size-[56%]",
+    angle: 226,
+  },
+  {
+    icon: BookText,
+    label: "Wiki da rede interna",
+    orbitSize: "size-[56%]",
+    angle: 346,
+  },
+  { icon: AppWindow, label: "Navegador", orbitSize: "size-[40%]", angle: 26 },
+  {
+    icon: CalendarDays,
+    label: "Calendário",
+    orbitSize: "size-[40%]",
+    angle: 146,
+  },
+  {
+    icon: Network,
+    label: "APIs internas",
+    orbitSize: "size-[40%]",
+    angle: 266,
+  },
 ] as const
 
 const orbitBaseDelay = {
@@ -102,11 +134,14 @@ export function LandingLocalAccessSection() {
         <div className="grid gap-12 lg:grid-cols-[0.84fr_1.16fr] lg:items-center lg:gap-14">
           <LandingReveal className="max-w-xl" x={-24}>
             <h2 className="font-display text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-              云端协作，执行继续落到设备和内网
+              Colaboração na nuvem, execução continuada em dispositivos e redes
+              internas
             </h2>
             <p className="mt-4 text-base leading-7 text-slate-600 sm:text-lg">
-              团队在 Web
-              里协作，但真正执行不必只停留在云端。浏览器、文件系统、数据库和内网服务都可以在边界清楚的前提下继续接进来
+              A equipe colabora na Web, mas a execução real não precisa ficar
+              apenas na nuvem. Navegadores, sistemas de arquivos, bancos de
+              dados e serviços da rede interna podem continuar sendo integrados
+              desde que haja limites claros
             </p>
 
             <LandingStagger className="mt-8 space-y-4" delay={0.08}>

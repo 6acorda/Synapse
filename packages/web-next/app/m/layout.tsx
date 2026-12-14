@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next"
 
 export const metadata: Metadata = {
-  title: "把 AI 组织成团队",
+  title: "Organize a IA em equipes",
   description:
-    "Synapse 移动版 · 把可共享的同事、记忆、授权、插件、本地执行与远端 Agent 装进一个 AI 组织运行时。",
+    "Versão mobile do Synapse · Coloque colegas compartilháveis, memória, autorização, plugins, execução local e agentes remotos em um ambiente de execução de organização de funcionários digitais.",
 }
 
 export const viewport: Viewport = {

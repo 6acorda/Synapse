@@ -66,9 +66,10 @@ export function ActorDocCreateDialog({
     >
       <DialogContent className="sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Add actor document</DialogTitle>
+          <DialogTitle>Adicionar o documento do ator</DialogTitle>
           <DialogDescription>
-            Create one standard doc section or add a custom narrative slot.
+            Crie uma seção de documento padrão ou adicione um espaço narrativo
+            personalizado.
           </DialogDescription>
         </DialogHeader>
 
@@ -106,8 +107,8 @@ export function ActorDocCreateDialog({
                 Custom
               </FieldLabel>
               <FieldDescription>
-                Add a freeform section that does not map to the standard actor
-                doc catalog.
+                Adicione uma seção de forma livre que não seja mapeada para o
+                catálogo de documentos de atores padrão.
               </FieldDescription>
             </FieldContent>
           </Field>
@@ -115,11 +116,11 @@ export function ActorDocCreateDialog({
 
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            Cancelar
           </Button>
           <Button onClick={handleCreate} disabled={!selectedValue}>
             <Plus data-icon="inline-start" />
-            Add doc
+            Adicionar doc
           </Button>
         </DialogFooter>
       </DialogContent>

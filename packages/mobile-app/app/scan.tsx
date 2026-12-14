@@ -23,18 +23,18 @@ import type { RelationshipScanResponse } from "@/types/api"
 function getRelationshipHint(result: RelationshipScanResponse) {
   switch (result.outcome) {
     case RELATIONSHIP_SCAN_OUTCOME.FRIEND_REQUEST_CREATED:
-      return "好友申请已发出，等待对方处理。"
+      return "Solicitação de amizade enviada, aguardando resposta do outro usuário."
     case RELATIONSHIP_SCAN_OUTCOME.FRIEND_REQUEST_PENDING:
-      return "你已经发过好友申请了，等待对方处理。"
+      return "Você já enviou uma solicitação de amizade, aguardando resposta do outro usuário."
     case RELATIONSHIP_SCAN_OUTCOME.ACTOR_ACCESS_REQUEST_CREATED:
-      return "已提交 Actor 访问申请，等待批准。"
+      return "Solicitação de acesso ao Agente enviada, aguardando aprovação."
     case RELATIONSHIP_SCAN_OUTCOME.ACTOR_ACCESS_PENDING:
     case RELATIONSHIP_SCAN_OUTCOME.REMOTE_AGENT_ACCESS_PENDING:
-      return "你已经提交过 Actor 访问申请了。"
+      return "Você já enviou uma solicitação de acesso ao Agente."
     case RELATIONSHIP_SCAN_OUTCOME.REMOTE_AGENT_ACCESS_REQUEST_CREATED:
-      return "已提交 Remote agent 访问申请，等待批准。"
+      return "Solicitação de acesso ao Remote agent enviada, aguardando aprovação."
     default:
-      return "二维码已识别，但当前没有可直接打开的会话。"
+      return "QR code identificado, mas não há nenhuma conversa disponível para abrir."
   }
 }
 
@@ -72,7 +72,7 @@ export default function UnifiedScanScreen() {
     }
 
     if (result.outcome === RELATIONSHIP_SCAN_OUTCOME.SELF_SCAN) {
-      setError("不能扫描自己的二维码。")
+      setError("Não é possível escanear o próprio QR code.")
       return
     }
 
@@ -81,7 +81,9 @@ export default function UnifiedScanScreen() {
 
   async function handleRelationshipToken(token: string) {
     if (!workspaceId) {
-      throw new Error("当前没有可用 workspace，无法处理联系人二维码。")
+      throw new Error(
+        "Não há workspace disponível para processar o QR code do contato."
+      )
     }
     const result = await api.scanRelationshipQr(workspaceId, token)
     await handleRelationshipResult(result)
@@ -110,7 +112,7 @@ export default function UnifiedScanScreen() {
       setError(
         nextError instanceof Error
           ? nextError.message
-          : "扫码失败，请稍后重试。"
+          : "Falha ao escanear, tente novamente mais tarde."
       )
     } finally {
       setLocked(false)
@@ -141,7 +143,7 @@ export default function UnifiedScanScreen() {
 
     const parsed = parseSynapseQrPayload(payload.data)
     if (!parsed) {
-      setError("这个二维码不是 Synapse 的登录或联系人二维码。")
+      setError("Este QR code não é de login ou contato do Synapse.")
       return
     }
 
@@ -168,26 +170,26 @@ export default function UnifiedScanScreen() {
   return (
     <ScreenScroll bottomPadding={32}>
       <SectionHeader
-        eyebrow="Unified Scan"
-        title="扫码"
+        eyebrow="Varredura Unificada"
+        title="Escanear"
         subtitle={
           intent === "login"
-            ? "同一个入口同时支持 Web 登录二维码和联系人二维码。扫描到登录请求会直接进入确认。"
+            ? "O mesmo portal suporta simultaneamente QR codes de login Web e de contato. Ao escanear um pedido de login, será redirecionado diretamente para a confirmação."
             : intent === "relationship"
-              ? "同一个入口同时支持联系人二维码和 Web 登录二维码。扫描到联系人二维码会按当前 workspace 自动处理。"
-              : `同一个扫码入口支持 Web 登录和联系人添加。当前 workspace：${workspaceName || "未选择"}.`
+              ? "O mesmo portal suporta simultaneamente QR codes de contato e login Web. Ao escanear um QR code de contato, será processado automaticamente no workspace atual."
+              : `Escaneie um código QR para entrar na web ou adicionar um contato. Espaço de trabalho: ${workspaceName || "Nenhum selecionado"}.`
         }
       />
 
       {!hasPermission ? (
         <EmptyState
           icon="camera"
-          title="需要相机权限"
-          description="允许访问相机后，才能扫描 Synapse 的登录或联系人二维码。"
+          title="Permissão da câmera necessária"
+          description="Para escanear QR codes de login ou contato do Synapse, é necessário permitir o acesso à câmera."
           action={
             <View style={styles.permissionAction}>
               <Button
-                label="授权相机"
+                label="Autorizar câmera"
                 icon="camera"
                 onPress={() => void requestPermission()}
               />
@@ -210,8 +212,9 @@ export default function UnifiedScanScreen() {
             </View>
           </View>
           <Text style={styles.cameraHint}>
-            扫到 Web
-            登录请求会进入确认页；扫到联系人二维码会自动打开私聊或发起申请。
+            Ao escanear um pedido de login Web, será redirecionado para a página
+            de confirmação; ao escanear um QR code de contato, abrirá
+            automaticamente a conversa privada ou iniciará um pedido.
           </Text>
           {error ? <Text style={styles.error}>{error}</Text> : null}
           {hint ? <Text style={styles.hint}>{hint}</Text> : null}
@@ -223,10 +226,10 @@ export default function UnifiedScanScreen() {
               }}
               style={styles.retryLink}
             >
-              <Text style={styles.retryLinkText}>继续扫描</Text>
+              <Text style={styles.retryLinkText}>Continuar escaneando</Text>
             </Pressable>
             <Button
-              label="查看申请"
+              label="Verificar solicitação"
               icon="inbox"
               variant="secondary"
               onPress={() => router.push("/contacts/requests")}

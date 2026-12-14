@@ -153,7 +153,7 @@ export default function PluginInstallationWorkbench({
 
   const handleUninstallInstallation = async () => {
     if (!workspaceId || !selectedInstallation || removingInstallation) return
-    if (!confirm("Are you sure you want to uninstall this configuration?"))
+    if (!confirm("Tens a certeza de que queres desinstalar esta configuração?"))
       return
 
     try {
@@ -182,10 +182,11 @@ export default function PluginInstallationWorkbench({
     >
       <AppCardHeader className="flex flex-row items-center justify-between gap-3 space-y-0 px-6 py-6">
         <div className="space-y-1">
-          <AppCardTitle>Configurations</AppCardTitle>
+          <AppCardTitle>Configurações</AppCardTitle>
           <div className="text-sm text-muted-foreground">
-            Each installation is one configuration. Select one on the left, then
-            manage setup, access, and advanced settings on the right.
+            Cada instalação tem sua própria configuração. Selecione uma à
+            esquerda para gerenciar a configuração, o acesso e as opções
+            avançadas à direita.
           </div>
         </div>
         <div className="flex items-center gap-3">
@@ -193,7 +194,7 @@ export default function PluginInstallationWorkbench({
             <>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <span>
-                  {selectedInstallation.isEnabled ? "Enabled" : "Disabled"}
+                  {selectedInstallation.isEnabled ? "Ativado" : "Desativado"}
                 </span>
                 <Switch
                   checked={Boolean(selectedInstallation.isEnabled)}
@@ -211,13 +212,13 @@ export default function PluginInstallationWorkbench({
                 disabled={savingSettings || removingInstallation}
               >
                 <Trash2 data-icon="inline-start" />
-                Remove
+                Remover
               </Button>
             </>
           ) : null}
           <Button size="sm" onClick={onCreateInstallation}>
             <Plus data-icon="inline-start" />
-            New Configuration
+            Nova configuração
           </Button>
         </div>
       </AppCardHeader>
@@ -262,7 +263,7 @@ export default function PluginInstallationWorkbench({
                                   : "bg-muted-foreground/35"
                               )}
                             />
-                            {installation.isEnabled ? "Enabled" : "Disabled"}
+                            {installation.isEnabled ? "Ativado" : "Desativado"}
                           </div>
                         </div>
                         <p className="text-sm text-muted-foreground">
@@ -271,7 +272,7 @@ export default function PluginInstallationWorkbench({
                         <p className="text-xs text-muted-foreground/80">
                           {installation.orgDisplayName
                             ? `${installation.orgDisplayName} · v${installation.pluginVersion}`
-                            : `Version ${installation.pluginVersion}`}
+                            : `Versão ${installation.pluginVersion}`}
                         </p>
                       </div>
                     </button>
@@ -283,7 +284,7 @@ export default function PluginInstallationWorkbench({
                   onClick={onCreateInstallation}
                   className="rounded-[22px] border border-dashed border-border bg-muted/15 px-4 py-4 text-left text-sm font-medium text-foreground transition-colors hover:bg-muted/40"
                 >
-                  Create configuration
+                  Criar configuração
                 </button>
               </div>
             </ScrollArea>
@@ -293,14 +294,14 @@ export default function PluginInstallationWorkbench({
             {!activeInstallationId ? (
               <Card className="rounded-[28px]">
                 <CardContent className="flex min-h-[18rem] items-center justify-center text-sm text-muted-foreground">
-                  Select a configuration from the left.
+                  Selecione uma configuração da esquerda.
                 </CardContent>
               </Card>
             ) : loadingInstallation || !selectedInstallation ? (
               <Card className="rounded-[28px]">
                 <CardContent className="flex min-h-[18rem] items-center justify-center text-sm text-muted-foreground">
                   <Loader2 className="mr-2 animate-spin" />
-                  Loading configuration...
+                  Configuração de carregamento...
                 </CardContent>
               </Card>
             ) : (
@@ -309,18 +310,19 @@ export default function PluginInstallationWorkbench({
                 className="flex h-full min-h-0 flex-col gap-4"
               >
                 <TabsList>
-                  <TabsTrigger value="setup">Setup</TabsTrigger>
-                  <TabsTrigger value="access">Access</TabsTrigger>
-                  <TabsTrigger value="advanced">Advanced</TabsTrigger>
+                  <TabsTrigger value="setup">Configuração</TabsTrigger>
+                  <TabsTrigger value="access">Acesso</TabsTrigger>
+                  <TabsTrigger value="advanced">Avançado</TabsTrigger>
                 </TabsList>
 
                 <TabsContent value="setup" className="mt-0 min-h-0 flex-1">
                   <Card className="flex h-full min-h-0 flex-1 flex-col rounded-[28px]">
                     <CardHeader>
-                      <CardTitle>Setup</CardTitle>
+                      <CardTitle>Configuração</CardTitle>
                       <CardDescription>
-                        Configure this plugin installation. Owner, runtime
-                        lifecycle, and sharing are handled in their own tabs.
+                        Configure esta instalação do plugin. Proprietário, ciclo
+                        de vida de execução e compartilhamento são manuseados em
+                        suas próprias guias.
                       </CardDescription>
                     </CardHeader>
                     <CardContent className="min-h-0 flex-1 pb-6">

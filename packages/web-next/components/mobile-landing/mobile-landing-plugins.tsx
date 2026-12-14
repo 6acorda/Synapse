@@ -19,48 +19,48 @@ import {
 const highlights = [
   {
     icon: ShieldCheck,
-    title: "官方维护",
-    text: "内置能力可直接使用",
+    title: "Mantido oficialmente",
+    text: "Capacidades nativas podem ser usadas diretamente",
   },
   {
     icon: PlugZap,
-    title: "装到工作区",
-    text: "按角色或会话发放",
+    title: "Instalar no espaço de trabalho",
+    text: "Distribuir por função ou conversa",
   },
   {
     icon: LockKeyhole,
-    title: "统一授权",
-    text: "谁能装谁能用一处管理",
+    title: "Permissão unificada",
+    text: "Quem instala, quem usa: gerenciar em um único lugar",
   },
 ] as const
 
 const plugins = [
   {
     name: "Zhipu Toolkit",
-    summary: "网页搜索、文档读取、OCR",
+    summary: "Busca na web, leitura de documentos e OCR",
     accent: "bg-sky-100 text-sky-900",
-    meta: "官方维护",
+    meta: "Mantido oficialmente",
     icon: Search,
   },
   {
     name: "Browser Operator",
-    summary: "让数字员工操作真实浏览器",
+    summary: "Permitir que os agentes operem um navegador real",
     accent: "bg-emerald-100 text-emerald-900",
-    meta: "官方维护",
+    meta: "Mantido oficialmente",
     icon: AppWindow,
   },
   {
     name: "Docs Connector",
-    summary: "文档、知识库、附件接入",
+    summary: "Acesso a documentos, bases de conhecimento e anexos",
     accent: "bg-amber-100 text-amber-900",
-    meta: "工作区常用",
+    meta: "Frequentes no espaço de trabalho",
     icon: FileText,
   },
   {
     name: "SQL Access",
-    summary: "受控读取结构化数据",
+    summary: "Leitura controlada de dados estruturados",
     accent: "bg-violet-100 text-violet-900",
-    meta: "受控访问",
+    meta: "Acesso controlado",
     icon: Database,
   },
 ] as const
@@ -72,8 +72,8 @@ export function MobileLandingPlugins() {
       className="bg-[linear-gradient(180deg,rgba(247,250,255,0.45),rgba(255,255,255,0.96))]"
     >
       <MobileSectionHeader
-        title="插件先进入工作区，再交给角色"
-        subtitle="搜索、安装、分配、授权同一个后台搞定"
+        title="Os plugins entram no espaço de trabalho primeiro, depois são entregues aos agentes"
+        subtitle="Pesquisa, instalação, atribuição e autorização resolvidas por um único backend"
       />
 
       <div className="mx-auto mt-7 grid max-w-md grid-cols-3 gap-2">
@@ -101,10 +101,10 @@ export function MobileLandingPlugins() {
         <div className="rounded-[26px] border border-white/72 bg-white/92 p-3.5 shadow-[0_24px_50px_-32px_rgba(15,23,42,0.42)] backdrop-blur">
           <div className="flex items-center justify-between">
             <div className="text-[12.5px] font-semibold text-slate-950">
-              官方插件市场
+              Mercado oficial de plugins
             </div>
             <span className="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] text-slate-500">
-              4 类 · 持续上新
+              4 tipos · Lançamentos contínuos
             </span>
           </div>
 

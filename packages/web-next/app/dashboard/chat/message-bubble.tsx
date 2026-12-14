@@ -156,9 +156,9 @@ function formatToolsUsed(tools: string[]): string {
   )
   const total = tools.length
   if (names.length <= 3) {
-    return `Used ${names.join(", ")} (${total} tool call${total > 1 ? "s" : ""})`
+    return `Usou ${names.join(", ")} (${total} chamada${total > 1 ? "s" : ""} de ferramenta)`
   }
-  return `Used ${names.slice(0, 2).join(", ")} + ${names.length - 2} more (${total} tool call${total > 1 ? "s" : ""})`
+  return `Usou ${names.slice(0, 2).join(", ")} e mais ${names.length - 2} (${total} chamada${total > 1 ? "s" : ""} de ferramenta)`
 }
 
 function getCompactMessagePreview(
@@ -167,8 +167,8 @@ function getCompactMessagePreview(
 ) {
   const normalized = text.replace(/\s+/g, " ").trim()
   if (normalized) return normalized
-  if (blocks.some((block) => block.type === "file_ref")) return "Attachment"
-  return "Message"
+  if (blocks.some((block) => block.type === "file_ref")) return "Anexo"
+  return "Mensagem"
 }
 
 function buildRenderedMessageBlocks(
@@ -282,7 +282,7 @@ function CitationFooter({
   return (
     <div className="mt-3 border-t border-gray-200 pt-2 dark:border-white/5">
       <div className="mb-1.5 text-[10px] font-medium text-muted-foreground/50">
-        Sources
+        Fontes
       </div>
       <div className="space-y-0.5">
         {sources.map((s) => (
@@ -492,19 +492,19 @@ function getTaskDisplayState(task: TaskSummary): TaskDisplayState {
 function getTaskStateLabel(state: TaskDisplayState) {
   switch (state) {
     case "pending":
-      return "Pending"
+      return "Pendente"
     case "answered":
-      return "Answered"
+      return "Respondido"
     case "approved":
-      return "Approved"
+      return "Aprovado"
     case "rejected":
-      return "Rejected"
+      return "Rejeitado"
     case "expired":
-      return "Expired"
+      return "Expirado"
     case "cancelled":
-      return "Cancelled"
+      return "Cancelado"
     case "failed":
-      return "Failed"
+      return "Falhou"
     default:
       return state
   }
@@ -530,14 +530,14 @@ function formatRuntimeAuthorizationPresetLabel(
 ) {
   switch (preset) {
     case "workspace":
-      return "Always Allow"
+      return "Sempre permitir"
     case "conversation":
-      return "Allow This Conversation"
+      return "Permitir nesta conversa"
     case "actor":
-      return "Allow This Actor"
+      return "Permitir para este agente"
     case "once":
     default:
-      return "Allow Once"
+      return "Permitir uma vez"
   }
 }
 
@@ -565,8 +565,8 @@ function describeRuntimeAuthorizationSpec(
       icon: FolderOpen,
       summary:
         scope.filesystem.access === "write"
-          ? "filesystem write access"
-          : "filesystem read access",
+          ? "permissão de escrita no sistema de arquivos"
+          : "permissão de leitura no sistema de arquivos",
       detail:
         scope.filesystem.pathPrefixes.length > 0
           ? scope.filesystem.pathPrefixes.join("\n")
@@ -587,8 +587,8 @@ function describeRuntimeAuthorizationSpec(
       icon: Globe,
       summary:
         scope.browser.action === "write"
-          ? "browser write actions"
-          : "browser read actions",
+          ? "ações de escrita no navegador"
+          : "ações de leitura no navegador",
       detail: detail || "browser-wide",
     }
   }
@@ -609,10 +609,10 @@ function describeRuntimeAuthorizationSpec(
       const argvSummary = argv.length === 0 ? "" : ` ${argv.join(" ")}`
       const summaryLabel =
         cmd.commandMatchType === "argv_exact"
-          ? "exec_file exact"
+          ? "exec_file exato"
           : cmd.commandMatchType === "argv_prefix"
-            ? "exec_file prefix"
-            : "exec_file (preapproved)"
+            ? "exec_file prefixo"
+            : "exec_file (aprovado)"
       return {
         icon: Wrench,
         summary: `${summaryLabel}: ${cmd.program}${argvSummary}`,
@@ -634,7 +634,7 @@ function describeRuntimeAuthorizationSpec(
     if (cmd.executor === "sandbox") {
       return {
         icon: Wrench,
-        summary: "sandbox (confined shell)",
+        summary: "sandbox (concha restrita)",
         detail: [
           "Any command inside the bwrap sandbox (no network)",
           cmd.workingDirectory
@@ -652,10 +652,10 @@ function describeRuntimeAuthorizationSpec(
       icon: Wrench,
       summary:
         cmd.commandMatchType === "exact"
-          ? `${cmd.executor} exact`
+          ? `${cmd.executor} exato`
           : cmd.commandMatchType === "prefix"
-            ? `${cmd.executor} prefix`
-            : `${cmd.executor} tool`,
+            ? `${cmd.executor} prefixo`
+            : `${cmd.executor} ferramenta`,
       detail: [
         cmd.commandText || cmd.executor,
         cmd.workingDirectory
@@ -671,9 +671,9 @@ function describeRuntimeAuthorizationSpec(
     icon: MousePointerClick,
     summary:
       scope.cua?.access === "write"
-        ? "desktop input access"
-        : "desktop observation access",
-    detail: "Computer Use / CUA",
+        ? "acesso à entrada do desktop"
+        : "acesso à observação do desktop",
+    detail: "Uso do Computador / CUA",
   }
 }
 
@@ -743,8 +743,8 @@ function TaskStatusNote({
       return (
         <p className="text-xs text-muted-foreground">
           {viewerCanResolve
-            ? "Only you can answer this input request."
-            : `Waiting for ${targetName} to answer.`}
+            ? "Apenas você pode responder a este pedido de entrada."
+            : `Aguardando ${targetName} para responder.`}
         </p>
       )
     }
@@ -763,7 +763,7 @@ function TaskStatusNote({
           .join(" | ") || "a response"
       return (
         <p className="text-xs text-muted-foreground">
-          {`${task.resolvedBy?.name || targetName} answered: ${answerSummary}.`}
+          {`${task.resolvedBy?.name || targetName} respondeu: ${answerSummary}.`}
         </p>
       )
     }
@@ -775,22 +775,22 @@ function TaskStatusNote({
       return (
         <p className="text-xs text-muted-foreground">
           {viewerCanResolve
-            ? "Approve the plan or request revisions."
-            : `Waiting for ${targetName} to review the plan.`}
+            ? "Aprovar o plano ou solicitar revisões."
+            : `Aguardando ${targetName} revisar o plano.`}
         </p>
       )
     }
     if (taskState === "approved") {
       return (
         <p className="text-xs text-muted-foreground">
-          {`${task.resolvedBy?.name || targetName} approved the plan.`}
+          {`${task.resolvedBy?.name || targetName} aprovou o plano.`}
         </p>
       )
     }
     if (taskState === "rejected") {
       return (
         <p className="text-xs text-muted-foreground">
-          {`${task.resolvedBy?.name || targetName} requested revisions.`}
+          {`${task.resolvedBy?.name || targetName} solicitou revisões.`}
         </p>
       )
     }
@@ -801,29 +801,30 @@ function TaskStatusNote({
     return (
       <p className="text-xs text-muted-foreground">
         {viewerCanResolve
-          ? "You can choose how broadly to allow this device action if you have runtime authorization permission."
-          : "Waiting for an authorized user to approve or reject."}
+          ? "Você pode escolher quão amplamente permitir essa ação do dispositivo se tiver permissão de autorização em tempo de execução."
+          : "Aguardando um usuário autorizado para aprovar ou rejeitar."}
       </p>
     )
   }
   if (taskState === "approved") {
     return (
       <p className="text-xs text-muted-foreground">
-        The runtime authorization is active and the blocked action can continue.
+        A autorização em tempo de execução está ativa e a ação bloqueada pode
+        continuar.
       </p>
     )
   }
   if (taskState === "rejected") {
     return (
       <p className="text-xs text-muted-foreground">
-        The authorization request was rejected.
+        O pedido de autorização foi rejeitado.
       </p>
     )
   }
   if (taskState === "expired") {
     return (
       <p className="text-xs text-muted-foreground">
-        This authorization request expired before it was resolved.
+        Este pedido de autorização expirou antes de ser resolvido.
       </p>
     )
   }
@@ -965,7 +966,7 @@ function TaskCard({
             className="rounded-full border-primary/20 bg-primary/5 text-primary"
           >
             <MousePointerClick className="mr-1 h-3 w-3" />
-            Input Request
+            Solicitação de entrada
           </Badge>
           <Badge
             variant="outline"
@@ -1019,7 +1020,7 @@ function TaskCard({
                           variant="outline"
                           className="rounded-full border-border/70 bg-background/70 text-[10px] text-muted-foreground"
                         >
-                          Required
+                          Obrigatório
                         </Badge>
                       ) : null}
                     </div>
@@ -1044,7 +1045,9 @@ function TaskCard({
                           text: event.target.value,
                         }))
                       }
-                      placeholder={question.placeholder || "Type your answer"}
+                      placeholder={
+                        question.placeholder || "Digite sua resposta"
+                      }
                       disabled={Boolean(submittingAction)}
                       className="min-h-24 resize-y rounded-2xl bg-background"
                     />
@@ -1054,7 +1057,7 @@ function TaskCard({
                     </div>
                   ) : (
                     <div className="text-xs text-muted-foreground">
-                      No response provided.
+                      Nenhuma resposta fornecida.
                     </div>
                   )
                 ) : (
@@ -1216,7 +1219,7 @@ function TaskCard({
                       canResolveUserInput ? (
                         <div className="space-y-1">
                           <div className="text-xs font-medium text-muted-foreground">
-                            Other
+                            Outro
                           </div>
                           <Textarea
                             value={draft.otherText}
@@ -1231,14 +1234,14 @@ function TaskCard({
                                     : current.selectedOptionIds,
                               }))
                             }
-                            placeholder="Add another answer"
+                            placeholder="Adicionar outra resposta"
                             disabled={Boolean(submittingAction)}
                             className="min-h-20 resize-y rounded-2xl bg-background"
                           />
                         </div>
                       ) : question.answer?.otherText ? (
                         <div className="rounded-xl border border-border/70 bg-background px-3 py-2 text-sm whitespace-pre-wrap text-foreground">
-                          {`Other: ${question.answer.otherText}`}
+                          {`Outro: ${question.answer.otherText}`}
                         </div>
                       ) : null
                     ) : null}
@@ -1247,7 +1250,7 @@ function TaskCard({
                     !questionAnswerText &&
                     !question.answer?.otherText ? (
                       <div className="text-xs text-muted-foreground">
-                        No response provided.
+                        Nenhuma resposta fornecida.
                       </div>
                     ) : null}
                   </div>
@@ -1274,7 +1277,7 @@ function TaskCard({
               ) : (
                 <CheckCircle2 className="mr-1 h-4 w-4" />
               )}
-              Submit Response
+              Enviar Resposta
             </Button>
           </div>
         ) : null}
@@ -1305,7 +1308,7 @@ function TaskCard({
             className="rounded-full border-primary/20 bg-primary/5 text-primary"
           >
             <GitBranch className="mr-1 h-3 w-3" />
-            Plan Approval
+            Aprovação do Plano
           </Badge>
           <Badge
             variant="outline"
@@ -1361,7 +1364,7 @@ function TaskCard({
             <Textarea
               value={resolutionNoteDraft}
               onChange={(event) => setResolutionNoteDraft(event.target.value)}
-              placeholder="Optional approval note or revision feedback"
+              placeholder="Observação opcional de aprovação ou feedback de revisão"
               disabled={Boolean(submittingAction)}
               className="min-h-24 resize-y rounded-2xl bg-background"
             />
@@ -1382,7 +1385,7 @@ function TaskCard({
                 ) : (
                   <CheckCircle2 className="mr-1 h-4 w-4" />
                 )}
-                Approve Plan
+                Aprovar Plano
               </Button>
               <Button
                 type="button"
@@ -1401,7 +1404,7 @@ function TaskCard({
                 ) : (
                   <RotateCcw className="mr-1 h-4 w-4" />
                 )}
-                Request Changes
+                Solicitar Alterações
               </Button>
             </div>
           </div>
@@ -1439,7 +1442,7 @@ function TaskCard({
             className="rounded-full border-primary/20 bg-primary/5 text-primary"
           >
             <Shield className="mr-1 h-3 w-3" />
-            Runtime Authorization
+            Autorização em Tempo de Execução
           </Badge>
           <Badge
             variant="outline"
@@ -1454,7 +1457,7 @@ function TaskCard({
 
         <div className="space-y-1.5">
           <p className="text-sm leading-6 font-medium text-foreground">
-            {`Authorize ${runtimeAuthorization.runtimeToolStableKey} on ${runtimeAuthorization.runtimeDisplayName}`}
+            {`Autorizar ${runtimeAuthorization.runtimeToolStableKey} em ${runtimeAuthorization.runtimeDisplayName}`}
           </p>
           <p className="text-xs leading-5 text-muted-foreground">
             {runtimeAuthorization.reason}
@@ -1464,7 +1467,7 @@ function TaskCard({
         <div className="grid gap-2">
           <div className="rounded-2xl border border-border/70 bg-muted/20 px-4 py-3">
             <div className="text-[11px] font-medium tracking-[0.08em] text-muted-foreground/70 uppercase">
-              Exposure
+              Exposição
             </div>
             <div className="mt-1 text-sm text-foreground">
               {runtimeAuthorization.exposureDisplayName}
@@ -1472,7 +1475,7 @@ function TaskCard({
           </div>
           <div className="rounded-2xl border border-border/70 bg-muted/20 px-4 py-3">
             <div className="text-[11px] font-medium tracking-[0.08em] text-muted-foreground/70 uppercase">
-              Requested Action
+              Ação Solicitada
             </div>
             <div className="mt-2">
               {(() => {
@@ -1499,7 +1502,7 @@ function TaskCard({
           {runtimeAuthorization.approvedGrant ? (
             <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/10 px-4 py-3">
               <div className="text-[11px] font-medium tracking-[0.08em] text-emerald-700/80 uppercase">
-                Approved Authorization
+                Autorização Aprovada
               </div>
               <div className="mt-2 space-y-2">
                 {(() => {
@@ -1541,18 +1544,19 @@ function TaskCard({
               // explainer instead of a useless empty approve UI.
               <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-foreground">
                 <div className="text-[11px] font-medium tracking-[0.08em] text-amber-800 uppercase dark:text-amber-300">
-                  Manual grant required
+                  Necessário um consentimento manual
                 </div>
                 <p className="mt-2 text-sm">
-                  This tool needs a target origin/scope you haven&apos;t
-                  granted. Open{" "}
+                  Esta ferramenta precisa de uma origem/escopo alvo que você não
+                  concedeu. Abra{" "}
                   <a
                     href="/dashboard/settings/runtime-authorizations"
                     className="font-medium underline underline-offset-2"
                   >
-                    Settings → Runtime Authorizations
+                    Configurações → Autorizações de tempo de execução
                   </a>{" "}
-                  to add a grant for this capability, then re-trigger the tool.
+                  para adicionar um consentimento para esta capacidade, e depois
+                  reativar a ferramenta.
                 </p>
                 {(() => {
                   const ra = runtimeAuthorization.requestedAction as {
@@ -1561,7 +1565,7 @@ function TaskCard({
                   const src = ra.browser?.scopeSource
                   return src ? (
                     <p className="mt-2 text-[11px] text-muted-foreground">
-                      scopeSource: <code>{src}</code>
+                      escopoFonte: <code>{src}</code>
                     </p>
                   ) : null
                 })()}
@@ -1569,7 +1573,7 @@ function TaskCard({
             ) : (
               <div className="rounded-2xl border border-border/70 bg-muted/20 px-4 py-3">
                 <div className="text-[11px] font-medium tracking-[0.08em] text-muted-foreground/70 uppercase">
-                  Authorization Range
+                  Escopo de autorização
                 </div>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {runtimeAuthorization.grantOptions.map((option) => {
@@ -1603,7 +1607,7 @@ function TaskCard({
             {runtimeAuthorization.grantOptions.length > 0 ? (
               <div className="rounded-2xl border border-border/70 bg-muted/20 px-4 py-3">
                 <div className="text-[11px] font-medium tracking-[0.08em] text-muted-foreground/70 uppercase">
-                  Applies To
+                  Aplica-se a
                 </div>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {runtimeAuthorization.availablePresets.map((preset) => (
@@ -1669,7 +1673,7 @@ function TaskCard({
                 ) : (
                   <XCircle className="mr-1 h-4 w-4" />
                 )}
-                Reject
+                Recusar
               </Button>
             </div>
           </div>
@@ -2019,7 +2023,7 @@ function FileBlockPreview({ blocks }: { blocks: FileRefBlock[] }) {
         >
           <img
             src={expandedImage}
-            alt="Expanded"
+            alt="Expandido"
             className="max-h-full max-w-full rounded-lg object-contain"
           />
         </div>
@@ -2154,7 +2158,7 @@ function MarkdownTextBlock({
                   <div className="pointer-events-none absolute inset-x-3 top-3 flex justify-end lg:hidden">
                     <span className="inline-flex items-center gap-1 rounded-full bg-background/92 px-2 py-1 text-[10px] font-medium text-foreground shadow-sm ring-1 ring-border/70">
                       <Expand className="size-3" />
-                      Expand
+                      Expandir
                     </span>
                   </div>
                 ) : null}
@@ -2427,8 +2431,10 @@ function ServerToolCallDisplay({ calls }: { calls: ServerToolCall[] }) {
     0
   )
   const summary =
-    `${calls.length} 个工具调用` +
-    (totalResults > 0 ? ` · ${totalResults} 个结果` : "")
+    `${calls.length} ${calls.length === 1 ? "chamada de ferramenta" : "chamadas de ferramentas"}` +
+    (totalResults > 0
+      ? ` · ${totalResults} ${totalResults === 1 ? "resultado" : "resultados"}`
+      : "")
 
   return (
     <div className="mt-2 border-t border-gray-200 pt-2 dark:border-white/5">
@@ -2489,7 +2495,7 @@ function ServerToolCallDisplay({ calls }: { calls: ServerToolCall[] }) {
                     ))}
                     {links.length > 5 ? (
                       <span className="ml-4 text-[10px] text-muted-foreground/40">
-                        +{links.length - 5} 更多结果
+                        +{links.length - 5} Mais resultados
                       </span>
                     ) : null}
                   </div>
@@ -2600,7 +2606,7 @@ export default function MessageBubble({
         author.workspaceMemberId &&
         author.workspaceMemberId === viewerWorkspaceMemberId
       )
-        return "You"
+        return "Você"
       return author.name || authorMember?.name || "User"
     }
     if (author?.participantType === CONVERSATION_PARTICIPANT_TYPE.EXTERNAL) {
@@ -2776,9 +2782,9 @@ export default function MessageBubble({
   async function copyText(text: string) {
     try {
       await navigator.clipboard.writeText(text)
-      toast.success("Copied")
+      toast.success("Copiado")
     } catch {
-      toast.error("Failed to copy")
+      toast.error("Falha ao copiar")
     } finally {
       setContextMenu(null)
     }
@@ -2851,7 +2857,7 @@ export default function MessageBubble({
                 className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-foreground transition-colors hover:bg-muted"
               >
                 <Copy className="size-4" />
-                Copy selection
+                Copiar seleção
               </button>
             ) : null}
             {canCopyMessage ? (
@@ -2861,7 +2867,7 @@ export default function MessageBubble({
                 className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-foreground transition-colors hover:bg-muted"
               >
                 <Copy className="size-4" />
-                Copy
+                Copiar
               </button>
             ) : null}
             {canQuoteMessage ? (
@@ -2871,7 +2877,7 @@ export default function MessageBubble({
                 className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-foreground transition-colors hover:bg-muted"
               >
                 <CornerUpLeft className="size-4" />
-                Quote
+                Citar
               </button>
             ) : null}
           </div>,
@@ -3029,7 +3035,7 @@ export default function MessageBubble({
                   onClick={() => setCompactExpanded((current) => !current)}
                   aria-expanded={compactExpanded}
                   aria-label={
-                    compactExpanded ? "Collapse message" : "Expand message"
+                    compactExpanded ? "Recolher mensagem" : "Expandir mensagem"
                   }
                 >
                   {compactExpanded ? (
@@ -3105,7 +3111,7 @@ export default function MessageBubble({
             <span
               className="mt-1 block shrink-0 rounded-full transition-opacity hover:opacity-90 focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none"
               tabIndex={0}
-              aria-label={`View ${resolvedAuthorName}`}
+              aria-label={`Ver ${resolvedAuthorName}`}
             >
               <ChatAvatar
                 name={resolvedAuthorName}
@@ -3123,7 +3129,7 @@ export default function MessageBubble({
             type="button"
             onClick={() => onParticipantClick?.(authorMember!)}
             className="mt-1 shrink-0 rounded-full transition-opacity hover:opacity-90"
-            aria-label={`Open ${resolvedAuthorName}`}
+            aria-label={`Abrir ${resolvedAuthorName}`}
           >
             <ChatAvatar
               name={resolvedAuthorName}
@@ -3263,7 +3269,7 @@ export default function MessageBubble({
                     onClick={async () => {
                       await onRetryModelError?.(messageId)
                     }}
-                    aria-label="重试"
+                    aria-label="Tentar novamente"
                   >
                     {retryPending ? (
                       <Loader2 className="h-3 w-3 animate-spin" />
@@ -3273,7 +3279,9 @@ export default function MessageBubble({
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent>
-                  <p>{retryPending ? "正在重试" : "重试"}</p>
+                  <p>
+                    {retryPending ? "Tentando novamente…" : "Tentar novamente"}
+                  </p>
                 </TooltipContent>
               </Tooltip>
             ) : null}

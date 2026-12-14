@@ -79,7 +79,9 @@ export default function FilePreviewDom({
         }
 
         if (!response.ok) {
-          throw new Error(`Failed to load file (${response.status})`)
+          throw new Error(
+            `Não foi possível carregar o arquivo (${response.status})`
+          )
         }
 
         if (isTextLike) {
@@ -105,7 +107,9 @@ export default function FilePreviewDom({
           return
         }
         setErrorMessage(
-          error instanceof Error ? error.message : "Failed to load file preview"
+          error instanceof Error
+            ? error.message
+            : "Falhou em carregar pré-visualização do arquivo"
         )
         setLoading(false)
       }
@@ -381,7 +385,9 @@ export default function FilePreviewDom({
           </div>
         </div>
         <div className="preview-body">
-          {loading ? <div className="state">Loading preview...</div> : null}
+          {loading ? (
+            <div className="state">Carregando pré-visualização...</div>
+          ) : null}
           {!loading && errorMessage ? (
             <div className="state">{errorMessage}</div>
           ) : null}

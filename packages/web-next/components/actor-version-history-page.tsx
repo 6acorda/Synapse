@@ -73,14 +73,14 @@ function VersionListItem({
               v{version.version}
             </div>
             {version.version === currentVersion ? (
-              <Badge variant="secondary">current</Badge>
+              <Badge variant="secondary">corrente</Badge>
             ) : null}
           </div>
           <div className="mt-1 text-xs text-muted-foreground">
             {formatDate(version.createdAt)}
           </div>
           <div className="mt-2 line-clamp-2 text-sm text-muted-foreground">
-            {summary || "No summary."}
+            {summary || "Sem resumo."}
           </div>
         </div>
       </div>
@@ -122,7 +122,7 @@ export function ActorVersionHistoryPage({ actorId }: { actorId: string }) {
           toast.error(
             error instanceof Error
               ? error.message
-              : "Failed to load actor history"
+              : "Não conseguiu carregar histórico de atores"
           )
         }
       } finally {
@@ -170,8 +170,7 @@ export function ActorVersionHistoryPage({ actorId }: { actorId: string }) {
     return (
       <div className="flex h-full items-center justify-center">
         <div className="flex items-center gap-3 text-sm text-muted-foreground">
-          <Loader2 className="size-4 animate-spin" />
-          Loading actor history...
+          <Loader2 className="size-4 animate-spin" />A história dos atores...
         </div>
       </div>
     )
@@ -182,16 +181,16 @@ export function ActorVersionHistoryPage({ actorId }: { actorId: string }) {
       <div className="flex h-full items-center justify-center p-6">
         <Card className="max-w-lg">
           <CardHeader>
-            <CardTitle>Actor not found</CardTitle>
+            <CardTitle>Ator não encontrado</CardTitle>
             <CardDescription>
-              This actor is unavailable in the current workspace.
+              Este ator não está disponível no espaço de trabalho atual.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <Button asChild variant="outline">
               <Link href="/dashboard/contacts">
                 <ArrowLeft data-icon="inline-start" />
-                Back to contacts
+                Voltamos aos contactos
               </Link>
             </Button>
           </CardContent>
@@ -231,13 +230,13 @@ export function ActorVersionHistoryPage({ actorId }: { actorId: string }) {
             <Button asChild variant="outline" size="sm">
               <Link href={`/dashboard/actors/${actor.id}/edit`}>
                 <PencilLine data-icon="inline-start" />
-                Edit actor
+                Edição de ator
               </Link>
             </Button>
             <Button asChild variant="outline" size="sm">
               <Link href="/dashboard/contacts">
                 <ArrowLeft data-icon="inline-start" />
-                Back
+                Voltar
               </Link>
             </Button>
           </div>
@@ -246,7 +245,7 @@ export function ActorVersionHistoryPage({ actorId }: { actorId: string }) {
         <ScrollArea className="min-h-0 flex-1 p-3">
           <div className="flex flex-col gap-2">
             <div className="px-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-              Versions
+              Versões
             </div>
             {versions.length > 0 ? (
               versions.map((version) => (
@@ -262,7 +261,7 @@ export function ActorVersionHistoryPage({ actorId }: { actorId: string }) {
               ))
             ) : (
               <p className="px-1 text-sm text-muted-foreground">
-                No version history yet.
+                Ainda não há histórico de versões.
               </p>
             )}
           </div>
@@ -277,8 +276,8 @@ export function ActorVersionHistoryPage({ actorId }: { actorId: string }) {
                 <div className="flex flex-wrap items-center gap-2">
                   <h1 className="text-2xl font-semibold text-foreground">
                     {selectedVersion
-                      ? `Version ${selectedVersion.version}`
-                      : "Version history"}
+                      ? `Versão ${selectedVersion.version}`
+                      : "História da versão"}
                   </h1>
                   {selectedVersion ? (
                     <Badge variant="outline">
@@ -288,8 +287,8 @@ export function ActorVersionHistoryPage({ actorId }: { actorId: string }) {
                 </div>
                 <p className="mt-2 text-sm text-muted-foreground">
                   {selectedVersion
-                    ? "Snapshot on the right is the exact actor definition stored for that version."
-                    : "Select a version from the left to inspect the recorded changes."}
+                    ? "Impressão à direita é a definição exata de ator armazenada para essa versão."
+                    : "Selecione uma versão da esquerda para inspecionar as alterações gravadas."}
                 </p>
               </div>
             </div>
@@ -301,10 +300,10 @@ export function ActorVersionHistoryPage({ actorId }: { actorId: string }) {
                 <>
                   <Card>
                     <CardHeader>
-                      <CardTitle>Change summary</CardTitle>
+                      <CardTitle>Resumo da alteração</CardTitle>
                       <CardDescription>
-                        Compact/provider can use this summary and delta to
-                        decide how to represent actor evolution.
+                        Compact/provider pode utilizar este resumo e delta para
+                        decidir como representar a evolução dos atores.
                       </CardDescription>
                     </CardHeader>
                     <CardContent className="flex flex-col gap-5">
@@ -319,7 +318,7 @@ export function ActorVersionHistoryPage({ actorId }: { actorId: string }) {
                       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                         <div className="rounded-[28px] border border-border bg-muted/20 p-5">
                           <div className="text-sm font-medium text-foreground">
-                            Changed fields
+                            Mudanças nos campos
                           </div>
                           <div className="mt-3 flex flex-wrap gap-2">
                             {selectedFieldChanges.length ? (
@@ -330,7 +329,7 @@ export function ActorVersionHistoryPage({ actorId }: { actorId: string }) {
                               ))
                             ) : (
                               <span className="text-sm text-muted-foreground">
-                                No structured field changes.
+                                Nenhuma alteração estruturada de campo.
                               </span>
                             )}
                           </div>
@@ -338,7 +337,7 @@ export function ActorVersionHistoryPage({ actorId }: { actorId: string }) {
 
                         <div className="rounded-[28px] border border-border bg-muted/20 p-5">
                           <div className="text-sm font-medium text-foreground">
-                            Changed docs
+                            Documentação alterada
                           </div>
                           <div className="mt-3 flex flex-wrap gap-2">
                             {selectedDocChanges.length ? (
@@ -352,7 +351,7 @@ export function ActorVersionHistoryPage({ actorId }: { actorId: string }) {
                               ))
                             ) : (
                               <span className="text-sm text-muted-foreground">
-                                No doc diffs recorded.
+                                Nenhuma diferença documental registrada.
                               </span>
                             )}
                           </div>
@@ -364,10 +363,10 @@ export function ActorVersionHistoryPage({ actorId }: { actorId: string }) {
                   {selectedDocChanges.length ? (
                     <Card>
                       <CardHeader>
-                        <CardTitle>Doc-level edits</CardTitle>
+                        <CardTitle>Edições de nível doc</CardTitle>
                         <CardDescription>
-                          Each changed doc keeps a compact summary and
-                          field-level diff.
+                          Cada documento alterado mantém um resumo compacto e
+                          diferença de nível de campo.
                         </CardDescription>
                       </CardHeader>
                       <CardContent className="flex flex-col gap-4">
@@ -393,7 +392,7 @@ export function ActorVersionHistoryPage({ actorId }: { actorId: string }) {
                             </div>
                             <div className="mt-5 rounded-3xl border border-border bg-muted/20 p-4">
                               <div className="mb-3 text-sm font-medium text-foreground">
-                                Field changes
+                                Mudanças de campo
                               </div>
                               {doc.fieldChanges?.length ? (
                                 <div className="flex flex-col gap-3">
@@ -431,8 +430,8 @@ export function ActorVersionHistoryPage({ actorId }: { actorId: string }) {
                                 </div>
                               ) : (
                                 <p className="text-sm text-muted-foreground">
-                                  No field-level detail recorded for this doc
-                                  change.
+                                  Nenhum detalhe de nível de campo registrado
+                                  para esta alteração do documento.
                                 </p>
                               )}
                             </div>
@@ -444,9 +443,9 @@ export function ActorVersionHistoryPage({ actorId }: { actorId: string }) {
 
                   <Card>
                     <CardHeader>
-                      <CardTitle>Snapshot</CardTitle>
+                      <CardTitle>Impressão</CardTitle>
                       <CardDescription>
-                        The stored actor definition for this exact version.
+                        A definição de ator armazenada para esta versão exata.
                       </CardDescription>
                     </CardHeader>
                     <CardContent className="flex flex-col gap-4">
@@ -458,14 +457,14 @@ export function ActorVersionHistoryPage({ actorId }: { actorId: string }) {
                             </Badge>
                             {selectedVersion.snapshot.canRepresentUser ? (
                               <Badge variant="outline">
-                                Can represent user
+                                Pode representar usuário
                               </Badge>
                             ) : null}
                           </div>
                           <div className="mt-4 space-y-3 text-sm">
                             <div className="flex items-center justify-between gap-4">
                               <span className="text-muted-foreground">
-                                Name
+                                Nome
                               </span>
                               <span className="font-medium text-foreground">
                                 {selectedVersion.snapshot.displayName}
@@ -474,20 +473,21 @@ export function ActorVersionHistoryPage({ actorId }: { actorId: string }) {
                             <Separator />
                             <div className="flex items-center justify-between gap-4">
                               <span className="text-muted-foreground">
-                                Title
+                                Título
                               </span>
                               <span className="font-medium text-foreground">
-                                {selectedVersion.snapshot.title || "Not set"}
+                                {selectedVersion.snapshot.title ||
+                                  "Não definido"}
                               </span>
                             </div>
                             <Separator />
                             <div className="flex items-center justify-between gap-4">
                               <span className="text-muted-foreground">
-                                Specialties
+                                Especialidades
                               </span>
                               <span className="font-medium text-foreground">
                                 {selectedVersion.snapshot.specialties.length ||
-                                  "No structured specialties"}
+                                  "Sem especialidades estruturadas"}
                               </span>
                             </div>
                           </div>
@@ -495,11 +495,11 @@ export function ActorVersionHistoryPage({ actorId }: { actorId: string }) {
 
                         <div className="rounded-[28px] border border-border bg-muted/20 p-5">
                           <div className="text-sm font-medium text-foreground">
-                            Narrative docs
+                            Documentários narrativos
                           </div>
                           <div className="mt-3 text-sm text-muted-foreground">
-                            {selectedVersion.snapshot.docs.length} sections
-                            stored in this snapshot.
+                            {selectedVersion.snapshot.docs.length} secções
+                            armazenadas neste instantâneo.
                           </div>
                         </div>
                       </div>
@@ -529,7 +529,7 @@ export function ActorVersionHistoryPage({ actorId }: { actorId: string }) {
                           ))
                       ) : (
                         <p className="text-sm text-muted-foreground">
-                          No docs were stored in this version.
+                          Nenhum documento foi armazenado nesta versão.
                         </p>
                       )}
                     </CardContent>
@@ -538,9 +538,9 @@ export function ActorVersionHistoryPage({ actorId }: { actorId: string }) {
               ) : (
                 <Card>
                   <CardHeader>
-                    <CardTitle>No version selected</CardTitle>
+                    <CardTitle>Nenhuma versão selecionada</CardTitle>
                     <CardDescription>
-                      Select a version from the left to inspect it.
+                      Selecione uma versão da esquerda para inspecioná-la.
                     </CardDescription>
                   </CardHeader>
                 </Card>

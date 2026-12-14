@@ -69,7 +69,7 @@ export default function MeTabScreen() {
 
   async function handleSaveProfile() {
     if (!name.trim()) {
-      setError("名称不能为空。")
+      setError("O nome não pode estar vazio.")
       return
     }
 
@@ -80,7 +80,9 @@ export default function MeTabScreen() {
       await updateProfile({ name: name.trim() })
     } catch (nextError) {
       setError(
-        nextError instanceof Error ? nextError.message : "保存资料失败。"
+        nextError instanceof Error
+          ? nextError.message
+          : "Falha ao salvar os dados."
       )
     } finally {
       setSaving(false)
@@ -100,10 +102,14 @@ export default function MeTabScreen() {
       })
       setFriendIdProfile(nextProfile)
       setFriendIdDraft(nextProfile.identityId)
-      setFriendIdMessage(`好友 ID 已更新为 ${nextProfile.identityId}`)
+      setFriendIdMessage(
+        `O ID do amigo foi atualizado para ${nextProfile.identityId}`
+      )
     } catch (nextError) {
       setFriendIdMessage(
-        nextError instanceof Error ? nextError.message : "保存好友 ID 失败。"
+        nextError instanceof Error
+          ? nextError.message
+          : "Falha ao salvar o ID do amigo."
       )
     } finally {
       setFriendIdSaving(false)
@@ -125,12 +131,14 @@ export default function MeTabScreen() {
       setFriendIdDraft(nextProfile.identityId)
       setFriendIdMessage(
         nextProfile.identitySearchEnabled
-          ? "已开启通过好友 ID 搜索。"
-          : "已关闭通过好友 ID 搜索。"
+          ? "Pesquisa por ID de amigo ativada."
+          : "Pesquisa por ID de amigo desativada."
       )
     } catch (nextError) {
       setFriendIdMessage(
-        nextError instanceof Error ? nextError.message : "更新搜索开关失败。"
+        nextError instanceof Error
+          ? nextError.message
+          : "Falha ao atualizar a chave de pesquisa."
       )
     } finally {
       setFriendIdSaving(false)
@@ -139,7 +147,7 @@ export default function MeTabScreen() {
 
   return (
     <ScreenScroll bottomPadding={52} topPadding={0}>
-      <MobilePageHeader title="我的" />
+      <MobilePageHeader title="Meus" />
 
       <SectionBlock>
         <View style={styles.profileCard}>
@@ -150,24 +158,28 @@ export default function MeTabScreen() {
             icon="user"
           />
           <View style={styles.profileBody}>
-            <Text style={styles.profileName}>{user?.name || "未命名用户"}</Text>
-            <Text style={styles.profileEmail}>{user?.email || "未登录"}</Text>
+            <Text style={styles.profileName}>
+              {user?.name || "Usuário sem nome"}
+            </Text>
+            <Text style={styles.profileEmail}>
+              {user?.email || "Não logado"}
+            </Text>
           </View>
           {workspaceName ? <Pill label={workspaceName} tone="primary" /> : null}
         </View>
       </SectionBlock>
 
       <SectionBlock>
-        <SectionTitleRow title="个人资料" />
+        <SectionTitleRow title="Perfil" />
         <Field
-          label="显示名称"
+          label="Nome de exibição"
           value={name}
           onChangeText={setName}
-          placeholder="输入你希望在移动端展示的名称"
+          placeholder="Digite o nome que deseja exibir no aplicativo móvel"
         />
         {error ? <Text style={styles.error}>{error}</Text> : null}
         <Button
-          label={saving ? "保存中..." : "保存个人资料"}
+          label={saving ? "Salvando..." : "Salvar perfil"}
           icon="save"
           onPress={() => void handleSaveProfile()}
           disabled={saving}
@@ -175,22 +187,22 @@ export default function MeTabScreen() {
       </SectionBlock>
 
       <SectionBlock>
-        <SectionTitleRow title="好友 ID" />
+        <SectionTitleRow title="ID de amigo" />
         <Field
-          label="唯一 ID"
+          label="ID único"
           value={friendIdDraft}
           onChangeText={setFriendIdDraft}
-          placeholder="输入你的好友 ID"
+          placeholder="Digite o ID do seu contato"
           autoCapitalize="none"
           autoCorrect={false}
-          hint="好友 ID 整个平台唯一，默认关闭被搜索。"
+          hint="O ID do amigo é único em toda a plataforma, a pesquisa por padrão está desativada."
         />
         {friendIdMessage ? (
           <Text style={styles.workspaceMeta}>{friendIdMessage}</Text>
         ) : null}
         <View style={styles.friendIdActions}>
           <Button
-            label={friendIdSaving ? "保存中..." : "保存 ID"}
+            label={friendIdSaving ? "Salvando..." : "Salvar ID"}
             icon="save"
             variant="secondary"
             onPress={() => void handleSaveFriendId()}
@@ -201,7 +213,9 @@ export default function MeTabScreen() {
           />
           <Button
             label={
-              friendIdProfile?.identitySearchEnabled ? "关闭搜索" : "开启搜索"
+              friendIdProfile?.identitySearchEnabled
+                ? "Fechar busca"
+                : "Iniciar busca"
             }
             icon={friendIdProfile?.identitySearchEnabled ? "eye-off" : "eye"}
             variant="secondary"
@@ -214,18 +228,18 @@ export default function MeTabScreen() {
 
       <SectionBlock>
         <SectionTitleRow
-          title="工作区"
+          title="Espaço de trabalho"
           action={
             !needsOnboarding ? (
-              <Text style={styles.workspaceMeta}>{workspaces.length} 个</Text>
+              <Text style={styles.workspaceMeta}>{workspaces.length}</Text>
             ) : null
           }
         />
         {needsOnboarding ? (
           <EmptyState
             icon="briefcase"
-            title="当前还没有工作区"
-            description="请先在 Web 端创建 workspace，再回到移动端继续。"
+            title="Ainda não há espaços de trabalho"
+            description="Crie um workspace no navegador primeiro, depois volte ao aplicativo móvel."
           />
         ) : (
           <View style={styles.listShell}>
@@ -270,7 +284,7 @@ export default function MeTabScreen() {
                         active && styles.workspaceStateActive,
                       ]}
                     >
-                      {active ? "当前" : "切换"}
+                      {active ? "Atualmente" : "Alternar"}
                     </Text>
                   </View>
                 </Pressable>
@@ -281,16 +295,16 @@ export default function MeTabScreen() {
       </SectionBlock>
 
       <SectionBlock>
-        <SectionTitleRow title="设备操作" />
+        <SectionTitleRow title="Operações de dispositivo" />
         <View style={styles.listShell}>
           <ActionRow
-            label="退出登录"
+            label="Sair"
             icon="log-out"
             danger
             onPress={() => void signOut()}
           />
         </View>
-        <Text style={styles.connectionHint}>API：{getApiBaseForDisplay()}</Text>
+        <Text style={styles.connectionHint}>API:{getApiBaseForDisplay()}</Text>
       </SectionBlock>
     </ScreenScroll>
   )

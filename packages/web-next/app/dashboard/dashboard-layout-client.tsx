@@ -25,20 +25,20 @@ import {
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 
 const navItems = [
-  { href: "/dashboard", label: "Home", icon: House },
-  { href: "/dashboard/chat", label: "Chat", icon: MessageSquare },
-  { href: "/dashboard/contacts", label: "Contacts", icon: ContactRound },
+  { href: "/dashboard", label: "Início", icon: House },
+  { href: "/dashboard/chat", label: "Conversa", icon: MessageSquare },
+  { href: "/dashboard/contacts", label: "Contatos", icon: ContactRound },
   {
     href: "/dashboard/remote-agents",
-    label: "Remote Agents",
+    label: "Agentes remotos",
     icon: SquareTerminal,
   },
-  { href: "/dashboard/memories", label: "Memories", icon: Brain },
-  { href: "/dashboard/skills", label: "Skills", icon: ScrollText },
+  { href: "/dashboard/memories", label: "Memórias", icon: Brain },
+  { href: "/dashboard/skills", label: "Habilidades", icon: ScrollText },
   { href: "/dashboard/plugins", label: "Plugins", icon: Puzzle },
-  { href: "/settings/models", label: "Model Groups", icon: Cpu },
-  { href: "/settings/models/actors", label: "Actor Assignment", icon: Bot },
-  { href: "/dashboard/access", label: "Access", icon: ShieldCheck },
+  { href: "/settings/models", label: "Grupos de Modelo", icon: Cpu },
+  { href: "/settings/models/actors", label: "Atribuição de Agente", icon: Bot },
+  { href: "/dashboard/access", label: "Acesso", icon: ShieldCheck },
 ]
 
 function OnboardingGuard({ children }: { children: ReactNode }) {
@@ -80,8 +80,8 @@ function DashboardInner({ children }: { children: ReactNode }) {
     )
     .sort((left, right) => right.href.length - left.href.length)[0]
   const pageTitle = pathname.startsWith("/dashboard/actors")
-    ? "Actors"
-    : matchedNavItem?.label || "Home"
+    ? "Agentes"
+    : matchedNavItem?.label || "Início"
 
   const handleLogout = () => {
     void logout().finally(() => {

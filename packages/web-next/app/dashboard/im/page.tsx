@@ -336,11 +336,11 @@ function prettyConnectionMode(mode: TransportConnectionMode) {
 function prettyAccountInboundActorMode(mode: TransportAccountInboundActorMode) {
   switch (mode) {
     case "follow_owner_chief_actor":
-      return "Follow owner chief actor"
+      return "Seguir o agente principal do proprietário"
     case "specified_actor":
-      return "Specific actor"
+      return "Agente específico"
     default:
-      return "No default actor"
+      return "Sem agente padrão"
   }
 }
 
@@ -349,20 +349,20 @@ function prettySessionInboundActorMode(
 ) {
   switch (mode) {
     case "inherit_account":
-      return "Follow binding setting"
+      return "Seguir a configuração do vínculo"
     case "specified_actor":
-      return "Specific actor"
+      return "Agente específico"
     default:
-      return "No default actor"
+      return "Sem agente padrão"
   }
 }
 
 function formatDateTime(value?: string | number) {
-  if (!value) return "Never"
+  if (!value) return "Nunca"
   try {
-    return new Date(value).toLocaleString()
+    return new Date(value).toLocaleString("pt-BR")
   } catch {
-    return "Unknown"
+    return "Desconhecido"
   }
 }
 
@@ -459,7 +459,9 @@ function TransportAccountOwnerFields({
     <div className="space-y-4 rounded-2xl border bg-muted/20 p-4">
       <div className="grid gap-4 md:grid-cols-[14rem_minmax(0,1fr)]">
         <div className="space-y-2">
-          <Label htmlFor={`${idPrefix}-owner-scope`}>Account owner</Label>
+          <Label htmlFor={`${idPrefix}-owner-scope`}>
+            Proprietário da conta
+          </Label>
           <Select
             value={ownerScope}
             onValueChange={(value) =>
@@ -470,15 +472,19 @@ function TransportAccountOwnerFields({
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="workspace">Workspace</SelectItem>
-              <SelectItem value="workspace_member">Workspace member</SelectItem>
+              <SelectItem value="workspace">Espaço de trabalho</SelectItem>
+              <SelectItem value="workspace_member">
+                Membro do espaço de trabalho
+              </SelectItem>
             </SelectContent>
           </Select>
         </div>
 
         {ownerScope === "workspace_member" ? (
           <div className="space-y-2">
-            <Label htmlFor={`${idPrefix}-owner-user`}>Owner member</Label>
+            <Label htmlFor={`${idPrefix}-owner-user`}>
+              Membro proprietário
+            </Label>
             <Select
               value={ownerWorkspaceMemberId || UNASSIGNED_VALUE}
               onValueChange={(value) =>
@@ -489,11 +495,11 @@ function TransportAccountOwnerFields({
               disabled={workspaceMembers.length === 0}
             >
               <SelectTrigger id={`${idPrefix}-owner-user`}>
-                <SelectValue placeholder="Select workspace member" />
+                <SelectValue placeholder="Selecionar membro do espaço de trabalho" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value={UNASSIGNED_VALUE}>
-                  Select workspace member
+                  Selecionar membro do espaço de trabalho
                 </SelectItem>
                 {workspaceMembers.map((member) => (
                   <SelectItem key={member.id} value={member.id}>
@@ -506,9 +512,11 @@ function TransportAccountOwnerFields({
         ) : null}
       </div>
       <div className="text-xs text-muted-foreground">
-        Workspace-owned accounts are shared workspace infrastructure.
-        Member-owned accounts keep the transport login bound to one workspace
-        member while sessions still sync into workspace conversations.
+        As contas pertencentes ao espaço de trabalho são infraestrutura
+        compartilhada do espaço de trabalho. As contas pertencentes a membros
+        mantêm o login de transporte vinculado a um único membro do espaço de
+        trabalho, enquanto as sessões ainda se sincronizam nas conversas do
+        espaço de trabalho.
       </div>
     </div>
   )
@@ -538,7 +546,7 @@ function TransportAccountInboundActorFields({
       <div className="grid gap-4 md:grid-cols-[16rem_minmax(0,1fr)]">
         <div className="space-y-2">
           <Label htmlFor={`${idPrefix}-inbound-actor-mode`}>
-            Inbound actor
+            Ator de entrada
           </Label>
           <Select
             value={inboundActorMode}
@@ -552,11 +560,11 @@ function TransportAccountInboundActorFields({
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="none">No default actor</SelectItem>
-              <SelectItem value="specified_actor">Specific actor</SelectItem>
+              <SelectItem value="none">Sem agente padrão</SelectItem>
+              <SelectItem value="specified_actor">Agente específico</SelectItem>
               {ownerScope === "workspace_member" ? (
                 <SelectItem value="follow_owner_chief_actor">
-                  Follow owner chief actor
+                  Seguir o agente principal do proprietário
                 </SelectItem>
               ) : null}
             </SelectContent>
@@ -565,7 +573,7 @@ function TransportAccountInboundActorFields({
 
         {inboundActorMode === "specified_actor" ? (
           <div className="space-y-2">
-            <Label htmlFor={`${idPrefix}-inbound-actor-id`}>Actor</Label>
+            <Label htmlFor={`${idPrefix}-inbound-actor-id`}>Agente</Label>
             <Select
               value={inboundActorId || UNASSIGNED_VALUE}
               onValueChange={(value) =>
@@ -574,10 +582,12 @@ function TransportAccountInboundActorFields({
               disabled={actors.length === 0}
             >
               <SelectTrigger id={`${idPrefix}-inbound-actor-id`}>
-                <SelectValue placeholder="Select actor" />
+                <SelectValue placeholder="Selecionar agente" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value={UNASSIGNED_VALUE}>Select actor</SelectItem>
+                <SelectItem value={UNASSIGNED_VALUE}>
+                  Selecionar agente
+                </SelectItem>
                 {actors.map((actor) => (
                   <SelectItem key={actor.actorId} value={actor.actorId}>
                     {actorOptionLabel(actor)}
@@ -610,7 +620,7 @@ function TransportSessionInboundActorFields({
   return (
     <div className="space-y-2">
       <Label htmlFor={`session-inbound-actor-mode-${sessionId}`}>
-        Inbound actor
+        Ator de entrada
       </Label>
       <Select
         value={draft.inboundActorMode}
@@ -629,10 +639,10 @@ function TransportSessionInboundActorFields({
         </SelectTrigger>
         <SelectContent>
           <SelectItem value="inherit_account">
-            Follow binding setting
+            Seguir a configuração do vínculo
           </SelectItem>
-          <SelectItem value="specified_actor">Specific actor</SelectItem>
-          <SelectItem value="none">No default actor</SelectItem>
+          <SelectItem value="specified_actor">Agente específico</SelectItem>
+          <SelectItem value="none">Sem agente padrão</SelectItem>
         </SelectContent>
       </Select>
       {draft.inboundActorMode === "specified_actor" ? (
@@ -647,10 +657,10 @@ function TransportSessionInboundActorFields({
           disabled={disabled || actors.length === 0}
         >
           <SelectTrigger>
-            <SelectValue placeholder="Select actor" />
+            <SelectValue placeholder="Selecionar agente" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value={UNASSIGNED_VALUE}>Select actor</SelectItem>
+            <SelectItem value={UNASSIGNED_VALUE}>Selecionar agente</SelectItem>
             {actors.map((actor) => (
               <SelectItem key={actor.actorId} value={actor.actorId}>
                 {actorOptionLabel(actor)}
@@ -701,7 +711,7 @@ function QqAccountConfigEditor({
   return (
     <div className="space-y-3 rounded-2xl border border-dashed bg-muted/20 p-4">
       <div className="text-xs font-medium text-foreground">
-        QQ account config
+        Configuração da conta QQ
       </div>
       {account.connectionMode === "webhook" ? (
         <Label className="flex items-center gap-2">
@@ -716,12 +726,12 @@ function QqAccountConfigEditor({
             }
             className="size-4"
           />
-          Webhook inbound confirmed (OQ2 verified)
+          Webhook de entrada confirmado (OQ2 verificado)
         </Label>
       ) : null}
       <div className="space-y-1">
         <Label htmlFor={`qq-domains-${account.id}`}>
-          Allowed URL domains (one per line)
+          Domínios de URL permitidos (um por linha)
         </Label>
         <textarea
           id={`qq-domains-${account.id}`}
@@ -733,16 +743,16 @@ function QqAccountConfigEditor({
             })
           }
           className="min-h-20 w-full rounded-md border bg-background px-3 py-2 text-sm"
-          placeholder={"dashboard.example.com\nlinks.example.com"}
+          placeholder={"dashboard.example.com"}
         />
         <p className="text-xs text-muted-foreground">
-          Must match QQ console &quot;消息URL配置&quot; entries. Wildcards and
-          IPs are rejected by the server normalizer.
+          Use as entradas de &quot;消息URL配置&quot; no console do QQ. O
+          servidor rejeita curingas e endereços IP.
         </p>
       </div>
       <div className="flex justify-end">
         <Button size="sm" variant="outline" disabled={saving} onClick={onSave}>
-          {saving ? "Saving..." : "Save QQ config"}
+          {saving ? "Saving..." : "Salvar configuração do QQ"}
         </Button>
       </div>
     </div>
@@ -1058,7 +1068,7 @@ export default function ImPage() {
       setError(
         loadError instanceof Error
           ? loadError.message
-          : "Failed to load IM workspace state"
+          : "Falha ao carregar o estado do espaço de trabalho IM"
       )
     } finally {
       setRefreshing(false)
@@ -1092,7 +1102,7 @@ export default function ImPage() {
         if (cancelled) return
         setWeixinSession(result?.session || null)
         if (result?.session?.transportAccount) {
-          toast.success("WeChat account connected")
+          toast.success("Conta WeChat conectada")
           await loadData(true)
           return
         }
@@ -1108,7 +1118,7 @@ export default function ImPage() {
         setError(
           pollError instanceof Error
             ? pollError.message
-            : "Failed to poll WeChat QR session"
+            : "Falha ao consultar a sessão QR do WeChat"
         )
         return
       }
@@ -1176,7 +1186,7 @@ export default function ImPage() {
           return next
         })
         if (result?.session?.transportAccount) {
-          toast.success("DingTalk account connected")
+          toast.success("Conta DingTalk conectada")
           await loadData(true)
           return
         }
@@ -1202,7 +1212,7 @@ export default function ImPage() {
           setError(
             pollError instanceof Error
               ? pollError.message
-              : "Failed to poll DingTalk Device Flow"
+              : "Falha ao consultar o fluxo de dispositivo do DingTalk"
           )
           return
         }
@@ -1251,7 +1261,7 @@ export default function ImPage() {
         const next = result?.session || null
         setWhatsappUnofficialSession(next)
         if (next?.transportAccountId) {
-          toast.success("WhatsApp account linked")
+          toast.success("Conta WhatsApp vinculada")
           await loadData(true)
           return
         }
@@ -1267,7 +1277,7 @@ export default function ImPage() {
         setError(
           pollError instanceof Error
             ? pollError.message
-            : "Failed to poll WhatsApp login session"
+            : "Falha ao consultar a sessão de login do WhatsApp"
         )
         return
       }
@@ -1296,7 +1306,9 @@ export default function ImPage() {
       feishuForm.ownerScope === "workspace_member" &&
       !feishuForm.ownerWorkspaceMemberId
     ) {
-      setError("Select a workspace member owner for the Feishu account.")
+      setError(
+        "Selecione um membro do espaço de trabalho como proprietário para a conta Feishu."
+      )
       setCreatingFeishu(false)
       return
     }
@@ -1304,7 +1316,7 @@ export default function ImPage() {
       feishuForm.inboundActorMode === "specified_actor" &&
       !feishuForm.inboundActorId
     ) {
-      setError("Select an actor for inbound routing.")
+      setError("Selecione um agente para roteamento de entrada.")
       setCreatingFeishu(false)
       return
     }
@@ -1349,17 +1361,17 @@ export default function ImPage() {
       await loadData(true)
       if (result?.account?.connectionMode === "webhook") {
         toast.success(
-          "Feishu account created. Configure the callback URL next."
+          "Conta Feishu criada. Configure o URL de callback a seguir."
         )
       } else {
-        toast.success("Feishu account created")
+        toast.success("Conta Feishu criada")
       }
     } catch (createError) {
       clientLog.error("Failed to create Feishu account:", createError)
       setError(
         createError instanceof Error
           ? createError.message
-          : "Failed to create Feishu account"
+          : "Falha ao criar conta Feishu"
       )
     } finally {
       setCreatingFeishu(false)
@@ -1374,7 +1386,9 @@ export default function ImPage() {
       wecomForm.ownerScope === "workspace_member" &&
       !wecomForm.ownerWorkspaceMemberId
     ) {
-      setError("Select a workspace member owner for the WeCom account.")
+      setError(
+        "Selecione um membro do espaço de trabalho como proprietário para a conta WeCom."
+      )
       setCreatingWecom(false)
       return
     }
@@ -1382,12 +1396,12 @@ export default function ImPage() {
       wecomForm.inboundActorMode === "specified_actor" &&
       !wecomForm.inboundActorId
     ) {
-      setError("Select an actor for inbound routing.")
+      setError("Selecione um agente para roteamento de entrada.")
       setCreatingWecom(false)
       return
     }
     if (!wecomForm.botId.trim() || !wecomForm.secret.trim()) {
-      setError("BotID and Secret are required for the WeCom account.")
+      setError("BotID e Secret são obrigatórios para a conta WeCom.")
       setCreatingWecom(false)
       return
     }
@@ -1428,13 +1442,13 @@ export default function ImPage() {
             : "",
       }))
       await loadData(true)
-      toast.success("WeCom account created")
+      toast.success("Conta WeCom criada")
     } catch (createError) {
       clientLog.error("Failed to create WeCom account:", createError)
       setError(
         createError instanceof Error
           ? createError.message
-          : "Failed to create WeCom account"
+          : "Falha ao criar conta WeCom"
       )
     } finally {
       setCreatingWecom(false)
@@ -1446,7 +1460,7 @@ export default function ImPage() {
     setCreatingQq(true)
     setError(null)
     if (!qqForm.appId.trim() || !qqForm.clientSecret.trim()) {
-      setError("appId and clientSecret are required for QQ bot accounts.")
+      setError("appId e clientSecret são obrigatórios para contas de bot QQ.")
       setCreatingQq(false)
       return
     }
@@ -1454,7 +1468,9 @@ export default function ImPage() {
       qqForm.ownerScope === "workspace_member" &&
       !qqForm.ownerWorkspaceMemberId
     ) {
-      setError("Select a workspace member owner for the QQ account.")
+      setError(
+        "Selecione um membro do espaço de trabalho como proprietário para a conta QQ."
+      )
       setCreatingQq(false)
       return
     }
@@ -1462,7 +1478,7 @@ export default function ImPage() {
       qqForm.inboundActorMode === "specified_actor" &&
       !qqForm.inboundActorId
     ) {
-      setError("Select an actor for inbound routing.")
+      setError("Selecione um agente para roteamento de entrada.")
       setCreatingQq(false)
       return
     }
@@ -1513,17 +1529,17 @@ export default function ImPage() {
       await loadData(true)
       if (result?.account?.connectionMode === "webhook") {
         toast.success(
-          "QQ account created. Configure the callback URL in QQ console next."
+          "Conta QQ criada. Configure o URL de callback no console do QQ a seguir."
         )
       } else {
-        toast.success("QQ account created")
+        toast.success("Conta QQ criada")
       }
     } catch (createError) {
       clientLog.error("Failed to create QQ account:", createError)
       setError(
         createError instanceof Error
           ? createError.message
-          : "Failed to create QQ account"
+          : "Falha ao criar conta QQ"
       )
     } finally {
       setCreatingQq(false)
@@ -1535,7 +1551,7 @@ export default function ImPage() {
     setCreatingTelegram(true)
     setError(null)
     if (!telegramForm.botToken.trim()) {
-      setError("Bot token is required for Telegram accounts.")
+      setError("Token do bot é obrigatório para contas Telegram.")
       setCreatingTelegram(false)
       return
     }
@@ -1543,7 +1559,7 @@ export default function ImPage() {
       telegramForm.connectionMode === "webhook" &&
       !telegramForm.webhookSecretToken.trim()
     ) {
-      setError("Webhook secret token is required for webhook mode.")
+      setError("Token secreto do webhook é obrigatório para modo webhook.")
       setCreatingTelegram(false)
       return
     }
@@ -1551,7 +1567,9 @@ export default function ImPage() {
       telegramForm.ownerScope === "workspace_member" &&
       !telegramForm.ownerWorkspaceMemberId
     ) {
-      setError("Select a workspace member owner for the Telegram account.")
+      setError(
+        "Selecione um membro do espaço de trabalho como proprietário para a conta Telegram."
+      )
       setCreatingTelegram(false)
       return
     }
@@ -1559,7 +1577,7 @@ export default function ImPage() {
       telegramForm.inboundActorMode === "specified_actor" &&
       !telegramForm.inboundActorId
     ) {
-      setError("Select an actor for inbound routing.")
+      setError("Selecione um agente para roteamento de entrada.")
       setCreatingTelegram(false)
       return
     }
@@ -1606,17 +1624,17 @@ export default function ImPage() {
       await loadData(true)
       if (result?.account?.connectionMode === "webhook") {
         toast.success(
-          "Telegram account created. Webhook registered with BotFather token."
+          "Conta Telegram criada. Webhook registrado com token do BotFather."
         )
       } else {
-        toast.success("Telegram account created")
+        toast.success("Conta do Telegram criada")
       }
     } catch (createError) {
       clientLog.error("Failed to create Telegram account:", createError)
       setError(
         createError instanceof Error
           ? createError.message
-          : "Failed to create Telegram account"
+          : "Falha ao criar conta do Telegram"
       )
     } finally {
       setCreatingTelegram(false)
@@ -1637,7 +1655,7 @@ export default function ImPage() {
     ]
     const missing = required.find(([key]) => !whatsappForm[key].trim())
     if (missing) {
-      setError(`${missing[1]} is required for WhatsApp Cloud accounts.`)
+      setError(`${missing[1]} é obrigatório para contas da WhatsApp Cloud.`)
       setCreatingWhatsapp(false)
       return
     }
@@ -1645,7 +1663,9 @@ export default function ImPage() {
       whatsappForm.ownerScope === "workspace_member" &&
       !whatsappForm.ownerWorkspaceMemberId
     ) {
-      setError("Select a workspace member owner for the WhatsApp account.")
+      setError(
+        "Selecione um membro do espaço de trabalho como proprietário da conta da WhatsApp."
+      )
       setCreatingWhatsapp(false)
       return
     }
@@ -1684,14 +1704,14 @@ export default function ImPage() {
       }))
       await loadData(true)
       toast.success(
-        "WhatsApp account created. Configure the Meta webhook next."
+        "Conta da WhatsApp criada. Configure o webhook Meta a seguir."
       )
     } catch (createError) {
       clientLog.error("Failed to create WhatsApp account:", createError)
       setError(
         createError instanceof Error
           ? createError.message
-          : "Failed to create WhatsApp account"
+          : "Falha ao criar conta da WhatsApp"
       )
     } finally {
       setCreatingWhatsapp(false)
@@ -1706,7 +1726,9 @@ export default function ImPage() {
       whatsappUnofficialForm.ownerScope === "workspace_member" &&
       !whatsappUnofficialForm.ownerWorkspaceMemberId
     ) {
-      setError("Select a workspace member owner for the WhatsApp account.")
+      setError(
+        "Selecione um membro do espaço de trabalho como proprietário da conta da WhatsApp."
+      )
       setStartingWhatsappUnofficial(false)
       return
     }
@@ -1714,7 +1736,7 @@ export default function ImPage() {
       whatsappUnofficialForm.inboundActorMode === "specified_actor" &&
       !whatsappUnofficialForm.inboundActorId
     ) {
-      setError("Select an actor for inbound routing.")
+      setError("Selecione um agente para roteamento de entrada.")
       setStartingWhatsappUnofficial(false)
       return
     }
@@ -1722,7 +1744,9 @@ export default function ImPage() {
       whatsappUnofficialForm.loginMethod === "pairing" &&
       !whatsappUnofficialForm.phoneNumberE164.trim()
     ) {
-      setError("Enter a phone number for pairing-code login.")
+      setError(
+        "Digite um número de telefone para login com código de pareamento."
+      )
       setStartingWhatsappUnofficial(false)
       return
     }
@@ -1747,15 +1771,15 @@ export default function ImPage() {
       setWhatsappUnofficialSession(result?.session || null)
       toast.success(
         whatsappUnofficialForm.loginMethod === "pairing"
-          ? "Pairing code ready"
-          : "WhatsApp QR code ready"
+          ? "Código de pareamento pronto"
+          : "Código QR da WhatsApp pronto"
       )
     } catch (createError) {
       clientLog.error("Failed to start WhatsApp unofficial login:", createError)
       setError(
         createError instanceof Error
           ? createError.message
-          : "Failed to start WhatsApp login session"
+          : "Falha ao iniciar sessão de login da WhatsApp"
       )
     } finally {
       setStartingWhatsappUnofficial(false)
@@ -1797,15 +1821,15 @@ export default function ImPage() {
       }))
       toast.success(
         result.paused
-          ? "Session paused (operator kill-switch engaged)"
-          : "Session resumed"
+          ? "Sessão pausada (interruptor de operador ativado)"
+          : "Sessão retomada"
       )
     } catch (guardError) {
       clientLog.error("Failed to toggle WhatsApp session guard:", guardError)
       setError(
         guardError instanceof Error
           ? guardError.message
-          : "Failed to toggle session guard"
+          : "Falha ao alternar guarda de sessão"
       )
     } finally {
       setTogglingGuardAccountId(null)
@@ -1820,7 +1844,9 @@ export default function ImPage() {
       weixinForm.ownerScope === "workspace_member" &&
       !weixinForm.ownerWorkspaceMemberId
     ) {
-      setError("Select a workspace member owner for the WeChat account.")
+      setError(
+        "Selecione um membro do espaço de trabalho como proprietário da conta do WeChat."
+      )
       setCreatingWeixin(false)
       return
     }
@@ -1828,7 +1854,7 @@ export default function ImPage() {
       weixinForm.inboundActorMode === "specified_actor" &&
       !weixinForm.inboundActorId
     ) {
-      setError("Select an actor for inbound routing.")
+      setError("Selecione um agente para roteamento de entrada.")
       setCreatingWeixin(false)
       return
     }
@@ -1848,13 +1874,13 @@ export default function ImPage() {
             : null,
       })
       setWeixinSession(result?.session || null)
-      toast.success("WeChat QR code ready")
+      toast.success("Código QR do WeChat pronto")
     } catch (createError) {
       clientLog.error("Failed to start WeChat QR session:", createError)
       setError(
         createError instanceof Error
           ? createError.message
-          : "Failed to start WeChat QR session"
+          : "Falha ao iniciar sessão QR do WeChat"
       )
     } finally {
       setCreatingWeixin(false)
@@ -1877,7 +1903,7 @@ export default function ImPage() {
       setError(
         submitError instanceof Error
           ? submitError.message
-          : "Failed to submit verification code"
+          : "Falha ao enviar código de verificação"
       )
     } finally {
       setSubmittingWeixinVerifyCode(false)
@@ -1887,21 +1913,25 @@ export default function ImPage() {
   async function handleStartDingtalkDeviceFlow() {
     if (!workspaceId) return
     if (!dingtalkForm.displayName.trim()) {
-      setError("Display name is required to start DingTalk registration.")
+      setError(
+        "O nome de exibição é obrigatório para iniciar o registro do DingTalk."
+      )
       return
     }
     if (
       dingtalkForm.ownerScope === "workspace_member" &&
       !dingtalkForm.ownerWorkspaceMemberId
     ) {
-      setError("Select a workspace member owner for the DingTalk account.")
+      setError(
+        "Selecione um membro do espaço de trabalho como proprietário da conta do DingTalk."
+      )
       return
     }
     if (
       dingtalkForm.inboundActorMode === "specified_actor" &&
       !dingtalkForm.inboundActorId
     ) {
-      setError("Select an actor for inbound routing.")
+      setError("Selecione um agente para roteamento de entrada.")
       return
     }
     setCreatingDingtalk(true)
@@ -1930,20 +1960,22 @@ export default function ImPage() {
         setDingtalkManualMode(true)
         toast.warning(
           result.error
-            ? `DingTalk Device Flow unavailable: ${result.error}`
-            : "DingTalk Device Flow unavailable; please enter credentials manually."
+            ? `Fluxo de dispositivo do DingTalk indisponível: ${result.error}`
+            : "Fluxo de dispositivo do DingTalk indisponível; por favor, insira credenciais manualmente."
         )
       } else {
         setDingtalkSession(result.session)
         setDingtalkManualMode(false)
-        toast.success("DingTalk QR ready — scan with the DingTalk mobile app")
+        toast.success(
+          "Código QR do DingTalk pronto — escaneie com o aplicativo móvel do DingTalk"
+        )
       }
     } catch (createError) {
       clientLog.error("Failed to start DingTalk Device Flow:", createError)
       setError(
         createError instanceof Error
           ? createError.message
-          : "Failed to start DingTalk Device Flow"
+          : "Falha ao iniciar fluxo de dispositivo do DingTalk"
       )
     } finally {
       setCreatingDingtalk(false)
@@ -1953,25 +1985,29 @@ export default function ImPage() {
   async function handleCreateDingtalkManual() {
     if (!workspaceId) return
     if (!dingtalkForm.clientId.trim() || !dingtalkForm.clientSecret.trim()) {
-      setError("Both clientId and clientSecret are required.")
+      setError("Ambos clientId e clientSecret são obrigatórios.")
       return
     }
     if (!dingtalkForm.displayName.trim()) {
-      setError("Display name is required for the manual DingTalk account.")
+      setError(
+        "O nome de exibição é obrigatório para a conta manual do DingTalk."
+      )
       return
     }
     if (
       dingtalkForm.ownerScope === "workspace_member" &&
       !dingtalkForm.ownerWorkspaceMemberId
     ) {
-      setError("Select a workspace member owner for the DingTalk account.")
+      setError(
+        "Selecione um membro do espaço de trabalho como proprietário da conta do DingTalk."
+      )
       return
     }
     if (
       dingtalkForm.inboundActorMode === "specified_actor" &&
       !dingtalkForm.inboundActorId
     ) {
-      setError("Select an actor for inbound routing.")
+      setError("Selecione um agente para roteamento de entrada.")
       return
     }
     setCreatingDingtalkManual(true)
@@ -1992,7 +2028,7 @@ export default function ImPage() {
             ? dingtalkForm.inboundActorId
             : null,
       })
-      toast.success("DingTalk account created")
+      toast.success("Conta do DingTalk criada")
       setDingtalkForm(EMPTY_DINGTALK_FORM)
       setDingtalkSession(null)
       setDingtalkManualMode(false)
@@ -2005,7 +2041,7 @@ export default function ImPage() {
       setError(
         createError instanceof Error
           ? createError.message
-          : "Failed to create DingTalk account"
+          : "Falha ao criar conta do DingTalk"
       )
     } finally {
       setCreatingDingtalkManual(false)
@@ -2017,7 +2053,7 @@ export default function ImPage() {
     const draft = sessionDrafts[session.id]
     if (!draft) return
     if (draft.inboundActorMode === "specified_actor" && !draft.inboundActorId) {
-      setError("Select an actor for this session.")
+      setError("Selecione um agente para esta sessão.")
       return
     }
 
@@ -2052,13 +2088,13 @@ export default function ImPage() {
           },
         }))
       }
-      toast.success("IM session settings saved")
+      toast.success("Configurações da sessão IM salvas")
     } catch (saveError) {
       clientLog.error("Failed to update IM session settings:", saveError)
       setError(
         saveError instanceof Error
           ? saveError.message
-          : "Failed to update IM session settings"
+          : "Falha ao atualizar as configurações da sessão IM"
       )
     } finally {
       setSavingSessionId(null)
@@ -2073,11 +2109,13 @@ export default function ImPage() {
       draft.ownerScope === "workspace_member" &&
       !draft.ownerWorkspaceMemberId
     ) {
-      setError("Select a workspace member owner before saving the account.")
+      setError(
+        "Selecione um proprietário de conta de membro do espaço de trabalho antes de salvar."
+      )
       return
     }
     if (draft.inboundActorMode === "specified_actor" && !draft.inboundActorId) {
-      setError("Select an actor before saving the account.")
+      setError("Selecione um agente antes de salvar a conta.")
       return
     }
 
@@ -2113,13 +2151,13 @@ export default function ImPage() {
           },
         }))
       }
-      toast.success("Binding settings saved")
+      toast.success("Configurações de vinculação salvas")
     } catch (saveError) {
       clientLog.error("Failed to update transport account settings:", saveError)
       setError(
         saveError instanceof Error
           ? saveError.message
-          : "Failed to update transport account settings"
+          : "Falha ao atualizar as configurações da conta de transporte"
       )
     } finally {
       setSavingAccountId(null)
@@ -2166,13 +2204,13 @@ export default function ImPage() {
           },
         }))
       }
-      toast.success("QQ account config saved")
+      toast.success("Configuração da conta QQ salva")
     } catch (saveError) {
       clientLog.error("Failed to update QQ account config:", saveError)
       setError(
         saveError instanceof Error
           ? saveError.message
-          : "Failed to update QQ account config"
+          : "Falha ao atualizar a configuração da conta QQ"
       )
     } finally {
       setSavingQqConfigId(null)
@@ -2182,7 +2220,7 @@ export default function ImPage() {
   async function handleDisconnectAccount(account: TransportAccountSummary) {
     if (!workspaceId || account.status !== "active") return
     const confirmed = window.confirm(
-      "Disconnect this account? It will stop receiving and sending new messages."
+      "Desconectar esta conta? Isso interromperá a recepção e envio de novas mensagens."
     )
     if (!confirmed) return
 
@@ -2200,7 +2238,7 @@ export default function ImPage() {
           )
         )
       }
-      toast.success("Account disconnected")
+      toast.success("Conta desconectada")
     } catch (disconnectError) {
       clientLog.error(
         "Failed to disconnect transport account:",
@@ -2209,7 +2247,7 @@ export default function ImPage() {
       setError(
         disconnectError instanceof Error
           ? disconnectError.message
-          : "Failed to disconnect transport account"
+          : "Falha ao desconectar a conta de transporte"
       )
     } finally {
       setDisconnectingAccountId(null)
@@ -2242,13 +2280,13 @@ export default function ImPage() {
             updatedExternalUser.linkedWorkspaceMemberId || UNASSIGNED_VALUE,
         }))
       }
-      toast.success("External user mapping updated")
+      toast.success("Mapeamento de usuário externo atualizado")
     } catch (linkError) {
       clientLog.error("Failed to update external user mapping:", linkError)
       setError(
         linkError instanceof Error
           ? linkError.message
-          : "Failed to update external user mapping"
+          : "Falha ao atualizar o mapeamento de usuário externo"
       )
     } finally {
       setLinkingAddressId(null)
@@ -2258,7 +2296,7 @@ export default function ImPage() {
   if (!workspaceId) {
     return (
       <div className="flex h-[60vh] items-center justify-center text-muted-foreground">
-        No workspace selected.
+        Nenhum espaço de trabalho selecionado.
       </div>
     )
   }
@@ -2271,12 +2309,13 @@ export default function ImPage() {
             <div>
               <CardTitle className="text-2xl">IM</CardTitle>
               <CardDescription className="mt-1 max-w-3xl">
-                Connect Feishu, WeChat, WeCom, DingTalk, QQ, Telegram, and
-                WhatsApp as shared workspace accounts or bind the login to a
-                specific workspace member. Each external direct chat or group
-                chat still creates its own workspace conversation automatically.
-                Session routing and address ownership mapping are managed here,
-                not in the chat page.
+                Conecte Feishu, WeChat, WeCom, DingTalk, QQ, Telegram e WhatsApp
+                como contas de espaço de trabalho compartilhadas ou vincule o
+                login a um membro específico do espaço de trabalho. Cada chat
+                direto ou grupo externo ainda cria automaticamente sua própria
+                conversa no espaço de trabalho. O roteamento de sessão e o
+                mapeamento de propriedade de endereço são gerenciados aqui, não
+                na página de chat.
               </CardDescription>
             </div>
             <Button
@@ -2289,25 +2328,27 @@ export default function ImPage() {
               ) : (
                 <RefreshCw className="size-4" />
               )}
-              Refresh
+              Atualizar
             </Button>
           </div>
         </CardHeader>
         <CardContent className="grid gap-3 px-6 py-5 text-sm text-muted-foreground md:grid-cols-4">
           <div>
-            <div className="font-medium text-foreground">Workspace</div>
+            <div className="font-medium text-foreground">
+              Espaço de trabalho
+            </div>
             <div>{workspaceName || workspaceId}</div>
           </div>
           <div>
-            <div className="font-medium text-foreground">Accounts</div>
+            <div className="font-medium text-foreground">Contas</div>
             <div>{accounts.length}</div>
           </div>
           <div>
-            <div className="font-medium text-foreground">Sessions</div>
+            <div className="font-medium text-foreground">Sessões</div>
             <div>{sessions.length}</div>
           </div>
           <div>
-            <div className="font-medium text-foreground">Addresses</div>
+            <div className="font-medium text-foreground">Endereços</div>
             <div>{externalUsers.length}</div>
           </div>
         </CardContent>
@@ -2318,18 +2359,19 @@ export default function ImPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Bot className="size-4" />
-              Add Feishu App Bot
+              Adicionar Bot do App Feishu
             </CardTitle>
             <CardDescription>
-              Enter app credentials directly. Choose whether this transport
-              account is workspace-owned or member-owned. For webhook mode,
-              Synapse generates the callback URL after the account is created.
+              Insira as credenciais do aplicativo diretamente. Escolha se esta
+              conta de transporte é de propriedade do espaço de trabalho ou de
+              um membro. Para o modo webhook, o Synapse gera a URL de chamada
+              após a criação da conta.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid gap-4 md:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="feishu-display-name">Display name</Label>
+                <Label htmlFor="feishu-display-name">Nome de exibição</Label>
                 <Input
                   id="feishu-display-name"
                   value={feishuForm.displayName}
@@ -2339,11 +2381,11 @@ export default function ImPage() {
                       displayName: event.target.value,
                     }))
                   }
-                  placeholder="Customer Support Bot"
+                  placeholder="Bot de Suporte ao Cliente"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="feishu-connection-mode">Connection mode</Label>
+                <Label htmlFor="feishu-connection-mode">Modo de conexão</Label>
                 <Select
                   value={feishuForm.connectionMode}
                   onValueChange={(value) =>
@@ -2359,7 +2401,7 @@ export default function ImPage() {
                   <SelectContent>
                     <SelectItem value="webhook">Webhook</SelectItem>
                     <SelectItem value="long_connection">
-                      Long connection
+                      Conexão longa
                     </SelectItem>
                   </SelectContent>
                 </Select>
@@ -2368,7 +2410,7 @@ export default function ImPage() {
 
             <div className="grid gap-4 md:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="feishu-app-id">App ID</Label>
+                <Label htmlFor="feishu-app-id">ID do aplicativo</Label>
                 <Input
                   id="feishu-app-id"
                   value={feishuForm.appId}
@@ -2382,7 +2424,7 @@ export default function ImPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="feishu-app-secret">App Secret</Label>
+                <Label htmlFor="feishu-app-secret">Segredo do aplicativo</Label>
                 <Input
                   id="feishu-app-secret"
                   type="password"
@@ -2393,7 +2435,7 @@ export default function ImPage() {
                       appSecret: event.target.value,
                     }))
                   }
-                  placeholder="Enter App Secret"
+                  placeholder="Insira o segredo do aplicativo"
                 />
               </div>
             </div>
@@ -2402,7 +2444,7 @@ export default function ImPage() {
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="feishu-verification-token">
-                    Verification token
+                    Token de verificação
                   </Label>
                   <Input
                     id="feishu-verification-token"
@@ -2413,11 +2455,13 @@ export default function ImPage() {
                         verificationToken: event.target.value,
                       }))
                     }
-                    placeholder="verification token"
+                    placeholder="token de verificação"
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="feishu-encrypt-key">Encrypt key</Label>
+                  <Label htmlFor="feishu-encrypt-key">
+                    Criar chave de criptografia
+                  </Label>
                   <Input
                     id="feishu-encrypt-key"
                     type="password"
@@ -2428,7 +2472,7 @@ export default function ImPage() {
                         encryptKey: event.target.value,
                       }))
                     }
-                    placeholder="encrypt key"
+                    placeholder="criar chave de criptografia"
                   />
                 </div>
               </div>
@@ -2487,7 +2531,7 @@ export default function ImPage() {
                 onClick={() => void handleCreateFeishuAccount()}
                 disabled={creatingFeishu}
               >
-                {creatingFeishu ? "Creating..." : "Create Feishu account"}
+                {creatingFeishu ? "Creating..." : "Criar conta Feishu"}
               </Button>
             </div>
           </CardContent>
@@ -2497,20 +2541,20 @@ export default function ImPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Bot className="size-4" />
-              Add WeCom AI Bot (long connection)
+              Adicionar Bot AI WeCom (conexão longa)
             </CardTitle>
             <CardDescription>
-              Enter the smart-bot BotID and Secret from the WeCom admin console
-              (API mode &gt; long connection). Synapse opens a persistent
-              WebSocket to wss://openws.work.weixin.qq.com — no public callback
-              URL required. v1 supports text and markdown only; image / file /
-              template_card are out of scope.
+              Insira o BotID e a Secret do console administrativo WeCom (modo
+              API &gt; conexão longa). O Synapse abre um WebSocket persistente
+              para wss://openws.work.weixin.qq.com — não é necessário URL de
+              callback público. A versão v1 suporta apenas texto e markdown;
+              imagem / arquivo / template_card estão fora do escopo.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid gap-4 md:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="wecom-display-name">Display name</Label>
+                <Label htmlFor="wecom-display-name">Nome de exibição</Label>
                 <Input
                   id="wecom-display-name"
                   value={wecomForm.displayName}
@@ -2520,12 +2564,12 @@ export default function ImPage() {
                       displayName: event.target.value,
                     }))
                   }
-                  placeholder="WeCom AI Bot"
+                  placeholder="Bot AI WeCom"
                 />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="wecom-base-ws-url">
-                  Base WSS URL (optional)
+                  URL WSS base (opcional)
                 </Label>
                 <Input
                   id="wecom-base-ws-url"
@@ -2552,7 +2596,7 @@ export default function ImPage() {
                       botId: event.target.value,
                     }))
                   }
-                  placeholder="bot id from WeCom admin"
+                  placeholder="bot id do WeCom admin"
                 />
               </div>
               <div className="space-y-2">
@@ -2625,7 +2669,7 @@ export default function ImPage() {
                 onClick={() => void handleCreateWecomAccount()}
                 disabled={creatingWecom}
               >
-                {creatingWecom ? "Creating..." : "Create WeCom account"}
+                {creatingWecom ? "Creating..." : "Criar conta WeCom"}
               </Button>
             </div>
           </CardContent>
@@ -2635,17 +2679,18 @@ export default function ImPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <ScanLine className="size-4" />
-              Connect WeChat via QR
+              Conectar WeChat via QR
             </CardTitle>
             <CardDescription>
-              Start a QR session, scan with WeChat, and Synapse stores the bot
-              token automatically after confirmation. The connected login can be
-              owned by the workspace or by a specific workspace member.
+              Inicie uma sessão QR, escaneie com WeChat e o Synapse armazenará o
+              token do bot automaticamente após a confirmação. A conta conectada
+              pode ser propriedade do workspace ou de um membro específico do
+              workspace.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="weixin-display-name">Display name</Label>
+              <Label htmlFor="weixin-display-name">Nome de exibição</Label>
               <Input
                 id="weixin-display-name"
                 value={weixinForm.displayName}
@@ -2655,11 +2700,11 @@ export default function ImPage() {
                     displayName: event.target.value,
                   }))
                 }
-                placeholder="Sales WeChat Bot"
+                placeholder="Bot WeChat de Vendas"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="weixin-base-url">Base URL (optional)</Label>
+              <Label htmlFor="weixin-base-url">URL base (opcional)</Label>
               <Input
                 id="weixin-base-url"
                 value={weixinForm.baseUrl}
@@ -2726,7 +2771,7 @@ export default function ImPage() {
               onClick={() => void handleStartWeixinQr()}
               disabled={creatingWeixin}
             >
-              {creatingWeixin ? "Generating QR..." : "Generate WeChat QR"}
+              {creatingWeixin ? "Gerando QR..." : "Gerar QR WeChat"}
             </Button>
 
             {weixinSession ? (
@@ -2734,7 +2779,7 @@ export default function ImPage() {
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <div className="text-sm font-medium text-foreground">
-                      QR session
+                      Sessão QR
                     </div>
                     <div className="text-xs text-muted-foreground">
                       Status: {weixinSession.status}
@@ -2747,7 +2792,7 @@ export default function ImPage() {
                   <div className="overflow-hidden rounded-2xl border bg-white p-3">
                     <Image
                       src={weixinQrImageUrl}
-                      alt="WeChat QR"
+                      alt="QR WeChat"
                       width={288}
                       height={288}
                       unoptimized
@@ -2767,7 +2812,7 @@ export default function ImPage() {
                       onChange={(event) =>
                         setWeixinVerifyCode(event.target.value)
                       }
-                      placeholder="Verification code"
+                      placeholder="Código de verificação"
                       inputMode="numeric"
                       disabled={submittingWeixinVerifyCode}
                       onKeyDown={(event) => {
@@ -2782,16 +2827,16 @@ export default function ImPage() {
                         submittingWeixinVerifyCode || !weixinVerifyCode.trim()
                       }
                     >
-                      Submit
+                      Enviar
                     </Button>
                   </div>
                 ) : null}
                 <div className="text-xs text-muted-foreground">
-                  Expires: {formatDateTime(weixinSession.expiresAt)}
+                  Expira: {formatDateTime(weixinSession.expiresAt)}
                 </div>
                 {weixinSession.transportAccount ? (
                   <div className="rounded-xl bg-background px-3 py-3 text-sm">
-                    Connected account:{" "}
+                    Conta conectada:{" "}
                     <span className="font-medium text-foreground">
                       {weixinSession.transportAccount.displayName}
                     </span>
@@ -2805,18 +2850,18 @@ export default function ImPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Add DingTalk Bot</CardTitle>
+          <CardTitle>Adicionar Bot DingTalk</CardTitle>
           <CardDescription>
-            Connect a DingTalk enterprise robot via Stream mode. The default
-            flow uses the scan-to-authorize Device Flow; if the registration
-            provider is unavailable, the form falls back to manual entry of
-            AppKey + AppSecret.
+            Conecte um robô empresarial do DingTalk via modo Stream. O fluxo
+            padrão usa o Device Flow scan-to-authorize; se o provedor de
+            registro não estiver disponível, o formulário cai para a entrada
+            manual do AppKey + AppSecret.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="dingtalk-display-name">Display name</Label>
+              <Label htmlFor="dingtalk-display-name">Nome de exibição</Label>
               <Input
                 id="dingtalk-display-name"
                 placeholder="DingTalk Bot"
@@ -2886,15 +2931,17 @@ export default function ImPage() {
           {dingtalkManualMode ? (
             <div className="space-y-3 rounded-2xl border border-amber-200 bg-amber-50/50 p-4 dark:border-amber-900/50 dark:bg-amber-950/20">
               <div className="text-sm font-medium text-foreground">
-                Manual AppKey / AppSecret
+                Chave de Aplicativo Manual / Segredo do Aplicativo
               </div>
               <div className="text-xs text-muted-foreground">
-                Paste the credentials from the DingTalk Open Platform (Developer
-                Console → your app → Credentials).
+                Cole as credenciais da Plataforma Aberta do DingTalk (Painel do
+                Desenvolvedor → seu aplicativo → Credenciais).
               </div>
               <div className="grid gap-3 md:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="dingtalk-client-id">Client ID (AppKey)</Label>
+                  <Label htmlFor="dingtalk-client-id">
+                    ID do Cliente (Chave de Aplicativo)
+                  </Label>
                   <Input
                     id="dingtalk-client-id"
                     placeholder="dingxxxxxxxxxxxxxxxx"
@@ -2909,7 +2956,7 @@ export default function ImPage() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="dingtalk-client-secret">
-                    Client Secret (AppSecret)
+                    Segredo do Cliente (Segredo do Aplicativo)
                   </Label>
                   <Input
                     id="dingtalk-client-secret"
@@ -2932,7 +2979,7 @@ export default function ImPage() {
                 >
                   {creatingDingtalkManual
                     ? "Saving..."
-                    : "Create DingTalk account"}
+                    : "Criar conta do DingTalk"}
                 </Button>
                 <Button
                   variant="ghost"
@@ -2943,7 +2990,7 @@ export default function ImPage() {
                   }}
                   disabled={creatingDingtalkManual}
                 >
-                  Back to scan
+                  Voltar para varredura
                 </Button>
               </div>
             </div>
@@ -2954,7 +3001,7 @@ export default function ImPage() {
             >
               {creatingDingtalk
                 ? "Starting..."
-                : "Scan to register DingTalk bot"}
+                : "Varra para registrar o bot do DingTalk"}
             </Button>
           )}
 
@@ -2963,7 +3010,7 @@ export default function ImPage() {
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <div className="text-sm font-medium text-foreground">
-                    Device Flow session
+                    Sessão de Fluxo de Dispositivo
                   </div>
                   <div className="text-xs text-muted-foreground">
                     Status: {dingtalkSession.status}
@@ -2976,7 +3023,7 @@ export default function ImPage() {
                 <div className="overflow-hidden rounded-2xl border bg-white p-3">
                   <Image
                     src={dingtalkQrImageUrl}
-                    alt="DingTalk authorize QR"
+                    alt="QR Code de autorização do DingTalk"
                     width={288}
                     height={288}
                     unoptimized
@@ -2987,7 +3034,7 @@ export default function ImPage() {
 
               {dingtalkSession.userCode ? (
                 <div className="rounded-xl bg-background px-3 py-2 text-sm">
-                  User code:{" "}
+                  Código do usuário:{" "}
                   <span className="font-mono font-semibold tracking-wide">
                     {dingtalkSession.userCode}
                   </span>
@@ -3007,12 +3054,12 @@ export default function ImPage() {
               ) : null}
 
               <div className="text-xs text-muted-foreground">
-                Expires: {formatDateTime(dingtalkSession.expiresAt)}
+                Expira: {formatDateTime(dingtalkSession.expiresAt)}
               </div>
 
               {dingtalkSession.transportAccount ? (
                 <div className="rounded-xl bg-background px-3 py-3 text-sm">
-                  Connected account:{" "}
+                  Conta conectada:{" "}
                   <span className="font-medium text-foreground">
                     {dingtalkSession.transportAccount.displayName}
                   </span>
@@ -3027,19 +3074,19 @@ export default function ImPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Bot className="size-4" />
-            Add QQ Bot
+            Adicionar Bot QQ
           </CardTitle>
           <CardDescription>
-            Connect a QQ official bot via webhook or long connection. Long
-            connection is recommended for v1 — webhook needs the operator to
-            confirm that QQ actually delivers C2C / GROUP_AT events before
-            inbound messages are accepted.
+            Conecte um bot oficial do QQ via webhook ou conexão longa. A conexão
+            longa é recomendada para v1 — o webhook precisa que o operador
+            confirme que o QQ realmente entrega eventos C2C / GROUP_AT antes de
+            aceitar mensagens de entrada.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="qq-display-name">Display name</Label>
+              <Label htmlFor="qq-display-name">Nome de exibição</Label>
               <Input
                 id="qq-display-name"
                 value={qqForm.displayName}
@@ -3049,11 +3096,11 @@ export default function ImPage() {
                     displayName: event.target.value,
                   }))
                 }
-                placeholder="QQ Customer Bot"
+                placeholder="Bot do Cliente do QQ"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="qq-connection-mode">Connection mode</Label>
+              <Label htmlFor="qq-connection-mode">Modo de conexão</Label>
               <Select
                 value={qqForm.connectionMode}
                 onValueChange={(value) =>
@@ -3068,7 +3115,7 @@ export default function ImPage() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="long_connection">
-                    Long connection (recommended)
+                    Conexão longa (recomendada)
                   </SelectItem>
                   <SelectItem value="webhook">Webhook</SelectItem>
                 </SelectContent>
@@ -3078,7 +3125,7 @@ export default function ImPage() {
 
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="qq-app-id">App ID</Label>
+              <Label htmlFor="qq-app-id">ID do aplicativo</Label>
               <Input
                 id="qq-app-id"
                 value={qqForm.appId}
@@ -3092,7 +3139,7 @@ export default function ImPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="qq-client-secret">Client secret</Label>
+              <Label htmlFor="qq-client-secret">Segredo do cliente</Label>
               <Input
                 id="qq-client-secret"
                 type="password"
@@ -3103,14 +3150,14 @@ export default function ImPage() {
                     clientSecret: event.target.value,
                   }))
                 }
-                placeholder="QQ console clientSecret"
+                placeholder="clientSecret do console do QQ"
               />
             </div>
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="qq-bot-secret">
-              Bot secret (optional, for webhook Ed25519)
+              Segredo do Bot (opcional, para webhook Ed25519)
             </Label>
             <Input
               id="qq-bot-secret"
@@ -3122,12 +3169,12 @@ export default function ImPage() {
                   botSecret: event.target.value,
                 }))
               }
-              placeholder="Falls back to clientSecret if empty"
+              placeholder="Retorna ao clientSecret se vazio"
             />
             <p className="text-xs text-muted-foreground">
-              QQ webhooks sign payloads with an Ed25519 seed derived from the
-              bot secret. Leave empty unless the QQ console exposes a separate
-              botSecret distinct from clientSecret.
+              Os webhooks do QQ assinam os payloads com uma semente Ed25519
+              derivada do segredo do bot. Deixe em branco a menos que o console
+              do QQ exponha um botSecret separado de clientSecret.
             </p>
           </div>
 
@@ -3145,20 +3192,20 @@ export default function ImPage() {
                   }
                   className="size-4"
                 />
-                I confirmed that QQ webhook delivers C2C / GROUP_AT message
-                events for this account (OQ2 verified).
+                Conforme que o webhook do QQ entrega eventos de mensagem C2C /
+                GROUP_AT para esta conta (OQ2 verificado).
               </Label>
               <p className="text-xs text-muted-foreground">
-                If unchecked: this account&apos;s bindings default to outbound
-                disabled and inbound messages are dropped. Long connection mode
-                ignores this gate.
+                Se desmarcado: as vinculações desta conta padrão como saída
+                desativada e mensagens de entrada são descartadas. O modo de
+                conexão longa ignora este controle.
               </p>
             </div>
           ) : null}
 
           <div className="space-y-2">
             <Label htmlFor="qq-url-domains">
-              Allowed URL domains (one per line)
+              Domínios de URL permitidos (um por linha)
             </Label>
             <textarea
               id="qq-url-domains"
@@ -3169,13 +3216,14 @@ export default function ImPage() {
                   configuredUrlDomains: event.target.value,
                 }))
               }
-              placeholder={"dashboard.example.com\nlinks.example.com"}
+              placeholder={"dashboard.example.com"}
               className="min-h-24 w-full rounded-md border bg-background px-3 py-2 text-sm"
             />
             <p className="text-xs text-muted-foreground">
-              Must match domains registered under QQ console &quot;消息URL
-              配置&quot;. Any unlisted hostname in an outbound message will fail
-              locally (no quota consumed). Wildcards and IPs are rejected.
+              Use os domínios cadastrados em &quot;消息URL 配置&quot; no console
+              do QQ. Mensagens destinadas a outros domínios falham antes do
+              envio e não consomem a cota. Curingas e endereços IP são
+              rejeitados.
             </p>
           </div>
 
@@ -3232,7 +3280,7 @@ export default function ImPage() {
               onClick={() => void handleCreateQqAccount()}
               disabled={creatingQq}
             >
-              {creatingQq ? "Creating..." : "Create QQ account"}
+              {creatingQq ? "Creating..." : "Criar conta do QQ"}
             </Button>
           </div>
         </CardContent>
@@ -3242,19 +3290,19 @@ export default function ImPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Bot className="size-4" />
-            Add Telegram Bot
+            Adicionar Bot Telegram
           </CardTitle>
           <CardDescription>
-            Connect a Telegram bot via a BotFather token. Long connection
-            (getUpdates long-poll) needs no public URL; webhook mode registers a
-            callback with a secret token. Synapse probes the token with getMe on
-            create.
+            Conecte um bot do Telegram via token do BotFather. A conexão longa
+            (getUpdates long-poll) não precisa URL pública; o modo webhook
+            registra um callback com um token de segredo. O Synapse testa o
+            token com getMe ao criar.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="telegram-display-name">Display name</Label>
+              <Label htmlFor="telegram-display-name">Nome de exibição</Label>
               <Input
                 id="telegram-display-name"
                 value={telegramForm.displayName}
@@ -3264,11 +3312,11 @@ export default function ImPage() {
                     displayName: event.target.value,
                   }))
                 }
-                placeholder="Telegram Support Bot"
+                placeholder="Bot de Suporte do Telegram"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="telegram-connection-mode">Connection mode</Label>
+              <Label htmlFor="telegram-connection-mode">Modo de conexão</Label>
               <Select
                 value={telegramForm.connectionMode}
                 onValueChange={(value) =>
@@ -3283,7 +3331,7 @@ export default function ImPage() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="long_connection">
-                    Long connection (recommended)
+                    Conexão longa (recomendada)
                   </SelectItem>
                   <SelectItem value="webhook">Webhook</SelectItem>
                 </SelectContent>
@@ -3292,7 +3340,7 @@ export default function ImPage() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="telegram-bot-token">Bot token</Label>
+            <Label htmlFor="telegram-bot-token">Token do bot</Label>
             <Input
               id="telegram-bot-token"
               type="password"
@@ -3306,7 +3354,7 @@ export default function ImPage() {
               placeholder="123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11"
             />
             <p className="text-xs text-muted-foreground">
-              The token issued by @BotFather. Validated live with getMe on
+              O token emitido por @BotFather. Validado ao vivo com getMe no
               create.
             </p>
           </div>
@@ -3314,7 +3362,7 @@ export default function ImPage() {
           {telegramForm.connectionMode === "webhook" ? (
             <div className="space-y-2">
               <Label htmlFor="telegram-webhook-secret">
-                Webhook secret token
+                Token secreto do webhook
               </Label>
               <Input
                 id="telegram-webhook-secret"
@@ -3326,17 +3374,17 @@ export default function ImPage() {
                     webhookSecretToken: event.target.value,
                   }))
                 }
-                placeholder="Required for webhook mode"
+                placeholder="Necessário para o modo de webhook"
               />
               <p className="text-xs text-muted-foreground">
-                Sent as the X-Telegram-Bot-Api-Secret-Token header. Synapse
-                registers the webhook for you with setWebhook.
+                Enviado como cabeçalho X-Telegram-Bot-Api-Secret-Token. O
+                Synapse registra o webhook para você com setWebhook.
               </p>
             </div>
           ) : null}
 
           <div className="space-y-2">
-            <Label htmlFor="telegram-api-root">API root (optional)</Label>
+            <Label htmlFor="telegram-api-root">Raiz da API (opcional)</Label>
             <Input
               id="telegram-api-root"
               value={telegramForm.apiRoot}
@@ -3349,8 +3397,8 @@ export default function ImPage() {
               placeholder="https://api.telegram.org"
             />
             <p className="text-xs text-muted-foreground">
-              Override only for a self-hosted Bot API server. Leave empty for
-              the public Telegram API.
+              Sobrescreva apenas para um servidor Bot API auto-hospedado. Deixe
+              vazio para a API Telegram pública.
             </p>
           </div>
 
@@ -3407,7 +3455,7 @@ export default function ImPage() {
               onClick={() => void handleCreateTelegramAccount()}
               disabled={creatingTelegram}
             >
-              {creatingTelegram ? "Creating..." : "Create Telegram account"}
+              {creatingTelegram ? "Creating..." : "Criar conta do Telegram"}
             </Button>
           </div>
         </CardContent>
@@ -3417,18 +3465,19 @@ export default function ImPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Bot className="size-4" />
-            Add WhatsApp (Cloud API)
+            Adicionar WhatsApp (Cloud API)
           </CardTitle>
           <CardDescription>
-            Connect an official WhatsApp Business Cloud number. Webhook-only.
-            After creating the account, register the callback URL + verify token
-            shown below in the Meta App dashboard (WhatsApp &gt; Configuration).
+            Conecte um número oficial de WhatsApp Business Cloud. Apenas
+            webhook. Após criar a conta, registre o URL de callback e o token de
+            verificação exibidos abaixo no dashboard do Meta App (WhatsApp &gt;
+            Configurações).
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="whatsapp-display-name">Display name</Label>
+              <Label htmlFor="whatsapp-display-name">Nome de exibição</Label>
               <Input
                 id="whatsapp-display-name"
                 value={whatsappForm.displayName}
@@ -3442,7 +3491,9 @@ export default function ImPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="whatsapp-graph-version">Graph API version</Label>
+              <Label htmlFor="whatsapp-graph-version">
+                Versão da Graph API
+              </Label>
               <Input
                 id="whatsapp-graph-version"
                 value={whatsappForm.graphApiVersion}
@@ -3459,7 +3510,9 @@ export default function ImPage() {
 
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="whatsapp-phone-number-id">Phone number ID</Label>
+              <Label htmlFor="whatsapp-phone-number-id">
+                ID do número de telefone
+              </Label>
               <Input
                 id="whatsapp-phone-number-id"
                 value={whatsappForm.phoneNumberId}
@@ -3473,7 +3526,7 @@ export default function ImPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="whatsapp-waba-id">WABA ID</Label>
+              <Label htmlFor="whatsapp-waba-id">ID WABA</Label>
               <Input
                 id="whatsapp-waba-id"
                 value={whatsappForm.wabaId}
@@ -3483,14 +3536,14 @@ export default function ImPage() {
                     wabaId: event.target.value,
                   }))
                 }
-                placeholder="WhatsApp Business Account ID"
+                placeholder="ID da Conta de WhatsApp Business"
               />
             </div>
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="whatsapp-app-id">App ID</Label>
+              <Label htmlFor="whatsapp-app-id">ID do aplicativo</Label>
               <Input
                 id="whatsapp-app-id"
                 value={whatsappForm.appId}
@@ -3500,11 +3553,11 @@ export default function ImPage() {
                     appId: event.target.value,
                   }))
                 }
-                placeholder="Meta App ID"
+                placeholder="ID do Meta App"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="whatsapp-app-secret">App secret</Label>
+              <Label htmlFor="whatsapp-app-secret">Segredo da aplicação</Label>
               <Input
                 id="whatsapp-app-secret"
                 type="password"
@@ -3515,13 +3568,13 @@ export default function ImPage() {
                     appSecret: event.target.value,
                   }))
                 }
-                placeholder="Meta App secret"
+                placeholder="Segredo do Meta App"
               />
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="whatsapp-access-token">Access token</Label>
+            <Label htmlFor="whatsapp-access-token">Token de acesso</Label>
             <Input
               id="whatsapp-access-token"
               type="password"
@@ -3532,12 +3585,14 @@ export default function ImPage() {
                   accessToken: event.target.value,
                 }))
               }
-              placeholder="System-user permanent access token"
+              placeholder="Token de acesso permanente do usuário-sistema"
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="whatsapp-verify-token">Webhook verify token</Label>
+            <Label htmlFor="whatsapp-verify-token">
+              Token de verificação do webhook
+            </Label>
             <Input
               id="whatsapp-verify-token"
               value={whatsappForm.webhookVerifyToken}
@@ -3547,11 +3602,12 @@ export default function ImPage() {
                   webhookVerifyToken: event.target.value,
                 }))
               }
-              placeholder="A token you choose; Meta echoes it on GET verify"
+              placeholder="Um token que você escolhe; o Meta ecoa em GET verify"
             />
             <p className="text-xs text-muted-foreground">
-              You choose this value. Enter the SAME token in the Meta webhook
-              configuration so the GET verification handshake succeeds.
+              Você escolhe este valor. Digite o MESMO token na configuração do
+              webhook do Meta para que a handshake de verificação GET tenha
+              sucesso.
             </p>
           </div>
 
@@ -3579,21 +3635,22 @@ export default function ImPage() {
           {whatsappWebhookInfo ? (
             <div className="space-y-2 rounded-2xl border border-dashed bg-muted/20 p-4">
               <div className="text-sm font-medium text-foreground">
-                Configure the Meta webhook next
+                Configure o webhook do Meta a seguir
               </div>
               <p className="text-xs text-muted-foreground">
-                In the Meta App dashboard (WhatsApp &gt; Configuration) set the
-                callback URL and verify token below, then subscribe to the{" "}
-                <span className="font-mono">messages</span> field.
+                No dashboard do Meta App (WhatsApp &gt; Configurações), defina o
+                URL de callback e o token de verificação abaixo, depois
+                inscreva-se no campo{" "}
+                <span className="font-mono">mensagens.</span> campo.
               </p>
               <div className="rounded-xl bg-background px-3 py-2 text-xs">
-                <div className="text-muted-foreground">Callback URL</div>
+                <div className="text-muted-foreground">URL de callback</div>
                 <div className="font-mono break-all text-foreground">
                   {whatsappWebhookInfo.callbackUrl || "(set app.baseUrl)"}
                 </div>
               </div>
               <div className="rounded-xl bg-background px-3 py-2 text-xs">
-                <div className="text-muted-foreground">Verify token</div>
+                <div className="text-muted-foreground">Verificar token</div>
                 <div className="font-mono break-all text-foreground">
                   {whatsappWebhookInfo.verifyToken}
                 </div>
@@ -3606,7 +3663,7 @@ export default function ImPage() {
               onClick={() => void handleCreateWhatsappAccount()}
               disabled={creatingWhatsapp}
             >
-              {creatingWhatsapp ? "Creating..." : "Create WhatsApp account"}
+              {creatingWhatsapp ? "Creating..." : "Criar uma conta no WhatsApp"}
             </Button>
           </div>
         </CardContent>
@@ -3616,34 +3673,34 @@ export default function ImPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <ScanLine className="size-4" />
-            Connect WhatsApp (unofficial)
+            Conecte o WhatsApp (não oficial)
           </CardTitle>
           <CardDescription>
-            Link a personal WhatsApp account over an unofficial Baileys socket
-            by scanning a QR code or entering a pairing code. No Meta business
-            verification required.
+            Vincule uma conta pessoal do WhatsApp pelo conector não oficial
+            Baileys. Escaneie um código QR ou digite o código de pareamento. A
+            verificação comercial da Meta é dispensada.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2 rounded-2xl border border-amber-300 bg-amber-50/70 p-4 text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200">
             <div className="text-sm font-semibold">
-              Unofficial connector — use at your own risk
+              Conector não oficial. Use por sua conta e risco.
             </div>
             <p className="text-xs">
-              This links a real WhatsApp account through an unofficial protocol
-              that is <strong>not sanctioned by WhatsApp/Meta</strong> and
-              violates the WhatsApp Terms of Service. The linked number can be{" "}
-              <strong>rate-limited, suspended, or permanently banned</strong> at
-              any time without warning. Do not use a primary/personal number,
-              keep automated send volume low, and engage the operator
-              kill-switch immediately if you suspect a protocol break. Synapse
-              cannot recover a banned account.
+              Isso conecta uma conta real do WhatsApp por meio de um protocolo
+              não oficial que a <strong>Meta não autoriza</strong> e que viola
+              os Termos de Serviço do WhatsApp. O número conectado pode sofrer{" "}
+              <strong>limitação, suspensão ou banimento definitivo</strong> a
+              qualquer momento e sem aviso. Não use seu número principal ou
+              pessoal. Mantenha baixo o volume de mensagens automáticas e
+              suspenda a sessão diante de qualquer sinal de falha no protocolo.
+              O Synapse não pode recuperar uma conta banida.
             </p>
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="whatsapp-unofficial-display-name">
-              Display name
+              Nome de exibição
             </Label>
             <Input
               id="whatsapp-unofficial-display-name"
@@ -3654,13 +3711,13 @@ export default function ImPage() {
                   displayName: event.target.value,
                 }))
               }
-              placeholder="WhatsApp Personal"
+              placeholder="WhatsApp pessoal"
             />
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="whatsapp-unofficial-login-method">
-              Login method
+              Método de login
             </Label>
             <Select
               value={whatsappUnofficialForm.loginMethod}
@@ -3675,8 +3732,10 @@ export default function ImPage() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="qr">QR scan</SelectItem>
-                <SelectItem value="pairing">Pairing code (phone)</SelectItem>
+                <SelectItem value="qr">Escanagem QR</SelectItem>
+                <SelectItem value="pairing">
+                  Código de emparelhamento (telefone)
+                </SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -3684,7 +3743,7 @@ export default function ImPage() {
           {whatsappUnofficialForm.loginMethod === "pairing" ? (
             <div className="space-y-2">
               <Label htmlFor="whatsapp-unofficial-phone">
-                Phone number (E.164)
+                Número de telefone (E.164)
               </Label>
               <Input
                 id="whatsapp-unofficial-phone"
@@ -3759,8 +3818,8 @@ export default function ImPage() {
             {startingWhatsappUnofficial
               ? "Starting..."
               : whatsappUnofficialForm.loginMethod === "pairing"
-                ? "Get pairing code"
-                : "Generate WhatsApp QR"}
+                ? "Obtenha o código de acoplamento"
+                : "Gerar WhatsApp QR"}
           </Button>
 
           {whatsappUnofficialSession ? (
@@ -3768,7 +3827,7 @@ export default function ImPage() {
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <div className="text-sm font-medium text-foreground">
-                    Login session
+                    Sessão de login
                   </div>
                   <div className="text-xs text-muted-foreground">
                     Status: {whatsappUnofficialSession.status}
@@ -3794,13 +3853,13 @@ export default function ImPage() {
 
               {whatsappUnofficialSession.pairingCode ? (
                 <div className="rounded-xl bg-background px-3 py-2 text-sm">
-                  Pairing code:{" "}
+                  Código de acoplamento:{" "}
                   <span className="font-mono text-lg font-semibold tracking-widest">
                     {whatsappUnofficialSession.pairingCode}
                   </span>
                   <div className="mt-1 text-xs text-muted-foreground">
-                    Enter this on your phone: WhatsApp &gt; Linked devices &gt;
-                    Link with phone number.
+                    No celular, abra: WhatsApp &gt; Aparelhos conectados &gt;
+                    Conectar com número de telefone.
                   </div>
                 </div>
               ) : null}
@@ -3812,12 +3871,12 @@ export default function ImPage() {
               ) : null}
 
               <div className="text-xs text-muted-foreground">
-                Expires: {formatDateTime(whatsappUnofficialSession.expiresAt)}
+                Expira: {formatDateTime(whatsappUnofficialSession.expiresAt)}
               </div>
 
               {whatsappUnofficialSession.transportAccountId ? (
                 <div className="rounded-xl bg-background px-3 py-3 text-sm">
-                  Linked account ID:{" "}
+                  Identificação da conta vinculada:{" "}
                   <span className="font-mono text-foreground">
                     {whatsappUnofficialSession.transportAccountId}
                   </span>
@@ -3828,7 +3887,7 @@ export default function ImPage() {
                   size="sm"
                   onClick={() => void handleCancelWhatsappUnofficialLogin()}
                 >
-                  Cancel login
+                  Cancelar o login
                 </Button>
               )}
             </div>
@@ -3838,21 +3897,21 @@ export default function ImPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Connected Accounts</CardTitle>
+          <CardTitle>Contas ligadas</CardTitle>
           <CardDescription>
-            Accounts can be owned by the workspace or by a specific workspace
-            member. Conversations are still created from inbound IM sessions,
-            not hand-bound from chat.
+            As contas podem pertencer ao espaço de trabalho ou a um de seus
+            membros. As conversas são criadas a partir de sessões de mensagens
+            recebidas.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
           {loading ? (
             <div className="text-sm text-muted-foreground">
-              Loading accounts...
+              Carregando contas...
             </div>
           ) : accounts.length === 0 ? (
             <div className="rounded-2xl border border-dashed px-4 py-4 text-sm text-muted-foreground">
-              No IM accounts connected yet.
+              Ainda não há contas ligadas.
             </div>
           ) : (
             accounts.map((account) => {
@@ -3896,7 +3955,7 @@ export default function ImPage() {
                           displayName: draft.inboundActorId,
                         }
                       )
-                    : "Select actor"
+                    : "Selecionar agente"
                   : prettyAccountInboundActorMode(draft.inboundActorMode)
               return (
                 <div
@@ -3920,16 +3979,16 @@ export default function ImPage() {
                       <Badge variant="outline">{account.status}</Badge>
                     </div>
                     <div className="mt-1 text-xs text-muted-foreground">
-                      Account key: {account.accountKey}
+                      Chave da conta: {account.accountKey}
                     </div>
                     <div className="mt-1 text-xs text-muted-foreground">
-                      Owner: {savedOwnerLabel}
+                      Proprietário: {savedOwnerLabel}
                     </div>
                     <div className="mt-1 text-xs text-muted-foreground">
-                      Inbound actor: {savedInboundActorLabel}
+                      Atores de entrada: {savedInboundActorLabel}
                     </div>
                     <div className="mt-1 text-xs text-muted-foreground">
-                      Updated: {formatDateTime(account.updatedAt)}
+                      Atualizado: {formatDateTime(account.updatedAt)}
                     </div>
                   </div>
 
@@ -3937,7 +3996,7 @@ export default function ImPage() {
                     {connectorMetadata?.get(account.transportKind)
                       ?.showsBaseUrlConfig === true ? (
                       <div className="text-xs text-muted-foreground">
-                        Base URL:{" "}
+                        URL de base:{" "}
                         {String(
                           account.config?.baseUrl ||
                             "https://ilinkai.weixin.qq.com"
@@ -3946,7 +4005,7 @@ export default function ImPage() {
                     ) : null}
                     {webhookUrl ? (
                       <div className="rounded-xl bg-background px-3 py-2 text-xs text-muted-foreground">
-                        Webhook URL:{" "}
+                        URL do Webhook:{" "}
                         <span className="break-all text-foreground">
                           {webhookUrl}
                         </span>
@@ -3955,10 +4014,10 @@ export default function ImPage() {
                     <div className="grid gap-3 rounded-xl border bg-background/80 p-3">
                       <div>
                         <div className="text-sm font-medium text-foreground">
-                          Binding settings
+                          Configurações vinculativas
                         </div>
                         <div className="text-xs text-muted-foreground">
-                          Owner and default inbound actor.
+                          Proprietário e actor de entrada por defeito.
                         </div>
                       </div>
                       <div className="grid gap-3 md:grid-cols-[12rem_minmax(0,1fr)]">
@@ -3989,9 +4048,11 @@ export default function ImPage() {
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="workspace">Workspace</SelectItem>
+                            <SelectItem value="workspace">
+                              Espaço de trabalho
+                            </SelectItem>
                             <SelectItem value="workspace_member">
-                              Workspace member
+                              Membro do espaço de trabalho
                             </SelectItem>
                           </SelectContent>
                         </Select>
@@ -4015,11 +4076,11 @@ export default function ImPage() {
                             }
                           >
                             <SelectTrigger>
-                              <SelectValue placeholder="Select workspace member" />
+                              <SelectValue placeholder="Selecionar membro do espaço de trabalho" />
                             </SelectTrigger>
                             <SelectContent>
                               <SelectItem value={UNASSIGNED_VALUE}>
-                                Select workspace member
+                                Selecionar membro do espaço de trabalho
                               </SelectItem>
                               {sortedWorkspaceMembers.map((member) => (
                                 <SelectItem key={member.id} value={member.id}>
@@ -4078,12 +4139,13 @@ export default function ImPage() {
                           <div className="flex items-center justify-between gap-3">
                             <div>
                               <div className="text-sm font-medium text-foreground">
-                                Operator kill-switch
+                                Interruptor de execução do operador
                               </div>
                               <div className="text-xs text-muted-foreground">
-                                Pause this unofficial session immediately if you
-                                suspect a protocol break or ban risk. Outbound
-                                and inbound stop until resumed.
+                                Pause esta sessão não oficial imediatamente se
+                                suspeitar de falha no protocolo ou risco de
+                                banimento. O envio e o recebimento ficam
+                                suspensos até a retomada.
                               </div>
                             </div>
                             <Switch
@@ -4098,12 +4160,12 @@ export default function ImPage() {
                           </div>
                           {whatsappGuardState[account.id]?.paused ? (
                             <div className="text-xs text-amber-600 dark:text-amber-400">
-                              Session paused
+                              Sessão suspensa
                               {whatsappGuardState[account.id].remainingMs > 0
-                                ? ` — auto-resumes in ~${Math.ceil(
+                                ? ` — retoma automaticamente em cerca de ${Math.ceil(
                                     whatsappGuardState[account.id].remainingMs /
                                       1000
-                                  )}s`
+                                  )} s`
                                 : ""}
                             </div>
                           ) : null}
@@ -4111,9 +4173,9 @@ export default function ImPage() {
                       ) : null}
                       <div className="flex items-center justify-between gap-3">
                         <div className="space-y-1 text-xs text-muted-foreground">
-                          <div>Effective owner: {draftOwnerLabel}</div>
+                          <div>Proprietário efectivo: {draftOwnerLabel}</div>
                           <div>
-                            Effective inbound actor: {draftInboundActorLabel}
+                            Atores de entrada eficazes: {draftInboundActorLabel}
                           </div>
                         </div>
                         <div className="flex items-center gap-2">
@@ -4128,7 +4190,7 @@ export default function ImPage() {
                             >
                               {disconnectingAccountId === account.id
                                 ? "Disconnecting..."
-                                : "Disconnect"}
+                                : "Desligação"}
                             </Button>
                           ) : null}
                           <Button
@@ -4141,7 +4203,7 @@ export default function ImPage() {
                           >
                             {savingAccountId === account.id
                               ? "Saving..."
-                              : "Save"}
+                              : "Salvar"}
                           </Button>
                         </div>
                       </div>
@@ -4156,22 +4218,22 @@ export default function ImPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>IM Sessions</CardTitle>
+          <CardTitle>Sessões IM</CardTitle>
           <CardDescription>
-            Each external direct chat or group chat maps to its own
-            conversation. Routing and outbound delivery are configured at the
-            session level here.
+            Cada conversa direta ou em grupo de um serviço externo tem uma
+            conversa correspondente. Configure o roteamento e o envio para cada
+            sessão.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
           {loading ? (
             <div className="text-sm text-muted-foreground">
-              Loading sessions...
+              Sessões de carregamento...
             </div>
           ) : sessions.length === 0 ? (
             <div className="rounded-2xl border border-dashed px-4 py-4 text-sm text-muted-foreground">
-              No IM sessions discovered yet. Send a message to the bot from
-              Feishu, WeChat, or WeCom to create one automatically.
+              Enviar uma mensagem para o bot a partir de Feishu, WeChat ou WeCom
+              para criar uma automaticamente.
             </div>
           ) : (
             sessions.map((session) => {
@@ -4198,33 +4260,33 @@ export default function ImPage() {
                         {prettyEndpointType(session.endpoint.endpointType)}
                       </Badge>
                       <Badge variant="outline">
-                        {draft.outboundEnabled ? "outbound on" : "outbound off"}
+                        {draft.outboundEnabled ? "saída em" : "saída"}
                       </Badge>
                     </div>
                     <div className="mt-1 text-xs text-muted-foreground">
-                      Account: {session.account.displayName}
+                      Conta: {session.account.displayName}
                     </div>
                     <div className="mt-1 text-xs text-muted-foreground">
-                      Endpoint: {session.endpoint.externalId}
+                      Ponto final: {session.endpoint.externalId}
                     </div>
                     <div className="mt-1 text-xs text-muted-foreground">
-                      Last inbound: {formatDateTime(session.lastInboundAt)}
+                      Última entrada: {formatDateTime(session.lastInboundAt)}
                     </div>
                     <div className="mt-1 text-xs text-muted-foreground">
-                      Last outbound: {formatDateTime(session.lastOutboundAt)}
+                      Última saída: {formatDateTime(session.lastOutboundAt)}
                     </div>
                     <div className="mt-1 text-xs text-muted-foreground">
-                      Inbound actor:{" "}
+                      Atores de entrada:{" "}
                       {sessionInboundActorLabel(session, actorById)}
                     </div>
                     <div className="mt-3 text-sm">
                       <div className="font-medium text-foreground">
-                        {session.conversationTitle || "Conversation pending"}
+                        {session.conversationTitle || "Conversa pendente"}
                       </div>
                       <div className="text-xs text-muted-foreground">
                         {session.conversationId
-                          ? "Conversation linked automatically"
-                          : "Waiting for conversation creation"}
+                          ? "Conversa ligada automaticamente"
+                          : "Esperando para a criação de conversa"}
                       </div>
                     </div>
                   </div>
@@ -4234,12 +4296,12 @@ export default function ImPage() {
                       <div className="flex items-center justify-between gap-3">
                         <div>
                           <div className="text-sm font-medium text-foreground">
-                            Outbound enabled
+                            Atividade de saída
                           </div>
                           <div className="text-xs text-muted-foreground">
-                            External delivery only happens when a message
-                            explicitly targets a participant that is reachable
-                            in this IM session.
+                            A entrega externa só ocorre quando uma mensagem visa
+                            explicitamente um participante que é acessível nesta
+                            sessão de IM.
                           </div>
                         </div>
                         <Switch
@@ -4272,8 +4334,8 @@ export default function ImPage() {
                         }
                       />
                       <div className="text-xs text-muted-foreground">
-                        Choose whether this session follows the binding, uses a
-                        specific actor, or has no default actor.
+                        Escolha se esta sessão segue a ligação, usa um ator
+                        específico ou não tem nenhum ator padrão.
                       </div>
                     </div>
 
@@ -4284,14 +4346,14 @@ export default function ImPage() {
                             href={`/dashboard/chat?conversation=${session.conversationId}`}
                           >
                             <MessageSquare className="size-4" />
-                            Open conversation
+                            Conversa aberta
                             <ArrowUpRight className="size-3.5" />
                           </Link>
                         </Button>
                       ) : (
                         <div className="flex items-center gap-2 text-xs text-muted-foreground">
                           <Link2 className="size-3.5" />
-                          Auto-created on inbound
+                          Criação automática em entrada
                         </div>
                       )}
                       <Button
@@ -4304,7 +4366,7 @@ export default function ImPage() {
                       >
                         {savingSessionId === session.id
                           ? "Saving..."
-                          : "Save session"}
+                          : "Sessão de salvação"}
                       </Button>
                     </div>
                   </div>
@@ -4319,23 +4381,23 @@ export default function ImPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Users className="size-4" />
-            Transport Addresses
+            Endereços de transporte
           </CardTitle>
           <CardDescription>
-            Address ownership is workspace-scoped at the transport level. The
-            same external address under the same bot maps to one workspace user
-            across every session, and linked addresses speak as that workspace
-            user inside bound conversations.
+            No transporte, a vinculação de endereços vale para todo o espaço de
+            trabalho. O mesmo endereço externo, atendido pelo mesmo bot,
+            corresponde ao mesmo usuário em todas as sessões. As mensagens desse
+            endereço aparecem em nome do usuário vinculado.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
           {loading ? (
             <div className="text-sm text-muted-foreground">
-              Loading transport addresses...
+              Carregando endereços de transporte...
             </div>
           ) : externalUsers.length === 0 ? (
             <div className="rounded-2xl border border-dashed px-4 py-4 text-sm text-muted-foreground">
-              No transport addresses discovered yet.
+              Ainda não há endereços de transporte descobertos.
             </div>
           ) : (
             externalUsers.map((externalUser) => (
@@ -4356,10 +4418,10 @@ export default function ImPage() {
                     </Badge>
                   </div>
                   <div className="text-xs text-muted-foreground">
-                    External ID: {externalUser.externalId}
+                    Identificação externa: {externalUser.externalId}
                   </div>
                   <div className="text-xs text-muted-foreground">
-                    Last seen: {formatDateTime(externalUser.lastSeenAt)}
+                    Última vez visto: {formatDateTime(externalUser.lastSeenAt)}
                   </div>
                   <div className="flex flex-wrap gap-2 pt-1">
                     {externalUser.sessions.length > 0 ? (
@@ -4377,7 +4439,7 @@ export default function ImPage() {
                               {sessionRef.endpointDisplayName ||
                                 sessionRef.conversationTitle ||
                                 sessionRef.endpointExternalId ||
-                                "Open session"}
+                                "Sessão aberta"}
                               <ArrowUpRight className="size-3.5" />
                             </Link>
                           </Button>
@@ -4388,13 +4450,13 @@ export default function ImPage() {
                           >
                             {sessionRef.endpointDisplayName ||
                               sessionRef.endpointExternalId ||
-                              "Session"}
+                              "Sessão"}
                           </Badge>
                         )
                       )
                     ) : (
                       <div className="text-xs text-muted-foreground">
-                        No linked sessions yet
+                        Sem sessões ligadas ainda
                       </div>
                     )}
                   </div>
@@ -4403,12 +4465,12 @@ export default function ImPage() {
                 <div className="space-y-2 rounded-2xl border bg-background/80 p-4">
                   <div>
                     <div className="text-sm font-medium text-foreground">
-                      Linked workspace user
+                      Utilizador de espaço de trabalho ligado
                     </div>
                     <div className="text-xs text-muted-foreground">
-                      This mapping applies across the workspace for this bot
-                      address and controls how inbound authors and outbound
-                      recipients resolve inside bound conversations.
+                      Este vínculo é válido para o endereço do bot em todo o
+                      espaço de trabalho. Ele identifica quem envia e quem
+                      recebe mensagens nas conversas vinculadas.
                     </div>
                   </div>
                   <Select
@@ -4425,10 +4487,12 @@ export default function ImPage() {
                     disabled={linkingAddressId === externalUser.id}
                   >
                     <SelectTrigger>
-                      <SelectValue placeholder="Unlinked" />
+                      <SelectValue placeholder="Não vinculados" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value={UNASSIGNED_VALUE}>Unlinked</SelectItem>
+                      <SelectItem value={UNASSIGNED_VALUE}>
+                        Não vinculados
+                      </SelectItem>
                       {sortedWorkspaceMembers.map((member) => (
                         <SelectItem key={member.id} value={member.id}>
                           {workspaceMemberLabel(member)}
@@ -4438,8 +4502,8 @@ export default function ImPage() {
                   </Select>
                   <div className="text-xs text-muted-foreground">
                     {externalUser.linkedWorkspaceMemberName
-                      ? `Currently linked to ${externalUser.linkedWorkspaceMemberName}`
-                      : "No workspace member linked"}
+                      ? `Atualmente ligado a ${externalUser.linkedWorkspaceMemberName}`
+                      : "Nenhum membro do espaço de trabalho ligado"}
                   </div>
                 </div>
               </div>
@@ -4456,12 +4520,12 @@ export default function ImPage() {
 
       <div className="grid gap-3 text-xs text-muted-foreground md:grid-cols-2">
         <div className="rounded-2xl border bg-muted/20 px-4 py-3">
-          Feishu webhook mode requires Verification Token and Encrypt Key. Long
-          connection only needs App ID and App Secret.
+          O modo Feishu webhook requer um token de verificação e uma chave de
+          encriptação.
         </div>
         <div className="rounded-2xl border bg-muted/20 px-4 py-3">
-          WeChat QR login stores the token after confirmation and starts polling
-          via the transport runtime automatically.
+          O login QR do WeChat armazena o token após a confirmação e começa a
+          votação através do tempo de execução do transporte automaticamente.
         </div>
       </div>
     </div>

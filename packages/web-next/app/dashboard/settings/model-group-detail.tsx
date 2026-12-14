@@ -207,7 +207,7 @@ export default function ModelGroupDetail({
             onClick={onBack}
             className="text-muted-foreground hover:text-foreground"
           >
-            <ArrowLeft className="mr-1 h-4 w-4" /> Back
+            <ArrowLeft className="mr-1 h-4 w-4" /> Voltar
           </Button>
         ) : backHref ? (
           <Button
@@ -217,7 +217,7 @@ export default function ModelGroupDetail({
             className="text-muted-foreground hover:text-foreground"
           >
             <Link href={backHref}>
-              <ArrowLeft className="mr-1 h-4 w-4" /> Back
+              <ArrowLeft className="mr-1 h-4 w-4" /> Voltar
             </Link>
           </Button>
         ) : null}
@@ -249,13 +249,13 @@ export default function ModelGroupDetail({
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-blue-500 border-t-transparent" />
         </div>
       ) : !group ? (
-        <p className="text-muted-foreground">Group not found</p>
+        <p className="text-muted-foreground">Grupo não encontrado</p>
       ) : (
         <>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-muted-foreground">
-              {group.items.length} model{group.items.length !== 1 ? "s" : ""}{" "}
-              configured
+              {group.items.length} Modelo{group.items.length !== 1 ? "s" : ""}{" "}
+              Configuração
             </p>
             <div className="flex gap-2">
               <Button
@@ -264,7 +264,7 @@ export default function ModelGroupDetail({
                 onClick={() => void loadGroup()}
                 className="border-gray-200 hover:bg-gray-50 dark:border-white/10 dark:hover:bg-white/5"
               >
-                <RefreshCw className="mr-1 h-4 w-4" /> Refresh
+                <RefreshCw className="mr-1 h-4 w-4" /> Atualizar
               </Button>
               <Button
                 size="sm"
@@ -274,7 +274,7 @@ export default function ModelGroupDetail({
                 }}
                 className="bg-primary hover:bg-primary/80"
               >
-                <Plus className="mr-1 h-4 w-4" /> Add Model
+                <Plus className="mr-1 h-4 w-4" /> Adicionar Modelo
               </Button>
             </div>
           </div>
@@ -283,9 +283,11 @@ export default function ModelGroupDetail({
             <Card className="border-gray-200 bg-white ring-1 ring-gray-200 dark:border-white/10 dark:bg-gray-900 dark:ring-white/10">
               <CardContent className="flex flex-col items-center py-12">
                 <Cpu className="mb-4 h-12 w-12 text-muted-foreground/50" />
-                <p className="text-muted-foreground">No models in this group</p>
+                <p className="text-muted-foreground">
+                  Nenhum modelo neste grupo
+                </p>
                 <p className="mt-1 text-xs text-muted-foreground/60">
-                  Add a model to start using this group
+                  Adicionar um modelo para começar a usar este grupo
                 </p>
               </CardContent>
             </Card>
@@ -330,12 +332,14 @@ export default function ModelGroupDetail({
                           ) : null}
                         </div>
                         <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-                          <span>{item.modelName || "No model configured"}</span>
-                          <span>Priority: {item.priority}</span>
-                          <span>Weight: {item.weight}</span>
+                          <span>
+                            {item.modelName || "Nenhum modelo configurado"}
+                          </span>
+                          <span>Prioridade: {item.priority}</span>
+                          <span>Peso: {item.weight}</span>
                           {item.maxOutputTokens ? (
                             <span>
-                              Max output tokens: {item.maxOutputTokens}
+                              Tokens de saída máxima: {item.maxOutputTokens}
                             </span>
                           ) : null}
                         </div>
@@ -346,7 +350,7 @@ export default function ModelGroupDetail({
                         variant="ghost"
                         size="icon"
                         onClick={() => setVersionsItemId(item.id)}
-                        title="Version history"
+                        title="História da versão"
                         className="text-muted-foreground hover:text-primary"
                       >
                         <History className="h-4 w-4" />
@@ -358,7 +362,7 @@ export default function ModelGroupDetail({
                           setEditItem(item)
                           setItemDialogOpen(true)
                         }}
-                        title="Edit"
+                        title="Edição"
                         className="text-muted-foreground hover:text-foreground"
                       >
                         <Cpu className="h-4 w-4" />
@@ -367,7 +371,7 @@ export default function ModelGroupDetail({
                         variant="ghost"
                         size="icon"
                         onClick={() => void handleToggleItem(item)}
-                        title={item.isEnabled ? "Disable" : "Enable"}
+                        title={item.isEnabled ? "Desativar" : "Ativar"}
                         className={
                           item.isEnabled
                             ? "text-emerald-400 hover:text-red-400"
@@ -384,7 +388,7 @@ export default function ModelGroupDetail({
                         variant="ghost"
                         size="icon"
                         onClick={() => void handleDeleteItem(item.id)}
-                        title="Remove"
+                        title="Remover"
                         className="text-muted-foreground hover:text-red-400"
                       >
                         <Trash2 className="h-4 w-4" />

@@ -155,7 +155,9 @@ export default function ChatPage() {
   if (!workspaceId) {
     return (
       <div className="flex h-[60vh] items-center justify-center">
-        <p className="text-muted-foreground">No workspace selected.</p>
+        <p className="text-muted-foreground">
+          Nenhum espaço de trabalho selecionado.
+        </p>
       </div>
     )
   }
@@ -201,11 +203,11 @@ export default function ChatPage() {
             </div>
             <div>
               <h3 className="mb-2 text-lg font-semibold text-foreground">
-                Select a Conversation
+                Selecionar uma conversa
               </h3>
               <p className="max-w-sm text-sm text-muted-foreground">
-                Choose an existing conversation or start a new one to begin
-                chatting with your digital employees.
+                Escolha uma conversa existente ou comece uma nova para começar a
+                conversar com seus funcionários digitais.
               </p>
             </div>
           </div>

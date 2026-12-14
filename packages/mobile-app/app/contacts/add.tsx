@@ -34,13 +34,13 @@ function buildSearchDetailParams(match: IdentitySearchMatchView) {
 function resultStateLabel(match: IdentitySearchMatchView) {
   switch (match.state) {
     case "same_workspace_member":
-      return "同 workspace 用户"
+      return "Usuário do mesmo workspace"
     case "friend":
-      return "已是好友"
+      return "Já são amigos"
     case "pending_request":
-      return "好友申请待处理"
+      return "Solicitação de amizade pendente"
     default:
-      return "可查看并发起好友申请"
+      return "Pode visualizar e solicitar amizade"
   }
 }
 
@@ -62,24 +62,26 @@ export default function AddFriendScreen() {
 
       if (result.outcome === "empty") {
         setResults([])
-        setMessage("请输入好友 ID。")
+        setMessage("Insira o ID do amigo.")
         return
       }
       if (result.outcome === "invalid") {
         setResults([])
         setMessage(
-          "好友 ID 需为 4-32 位，只能包含字母、数字、点、下划线或短横线。"
+          "O ID do amigo deve ter 4 a 32 caracteres, contendo apenas letras, números, pontos, sublinhados ou traços curtos."
         )
         return
       }
       if (result.outcome === "self") {
         setResults([])
-        setMessage("这是你自己的好友 ID。")
+        setMessage("Este é o seu próprio ID de amigo.")
         return
       }
       if (result.outcome === "not_found" || result.matches.length === 0) {
         setResults([])
-        setMessage("没有找到结果。对方可能关闭了 ID 搜索。")
+        setMessage(
+          "Nenhum resultado encontrado. O outro pode ter desativado a busca por ID."
+        )
         return
       }
 
@@ -101,10 +103,14 @@ export default function AddFriendScreen() {
         return
       }
 
-      setMessage("同一个账号在多个 workspace 中可被添加，请选择具体身份。")
+      setMessage(
+        "Uma conta pode ser adicionada em vários workspaces; selecione o perfil específico."
+      )
     } catch (error) {
       setResults([])
-      setMessage(error instanceof Error ? error.message : "搜索好友失败。")
+      setMessage(
+        error instanceof Error ? error.message : "Falha ao buscar amigos."
+      )
     } finally {
       setSearching(false)
     }
@@ -132,15 +138,16 @@ export default function AddFriendScreen() {
           <Feather name="chevron-left" size={20} color={theme.colors.text} />
         </Pressable>
         <Text numberOfLines={1} style={styles.headerTitle}>
-          添加好友
+          Adicionar amigos
         </Text>
         <View style={styles.headerSpacer} />
       </View>
 
       <SectionBlock>
         <Text style={styles.tipText}>
-          输入对方的好友
-          ID。查到后会进入联系人详情；如果没有结果，会直接在这里提示。
+          Insira o ID do amigo. Após encontrar, será redirecionado para os
+          detalhes do contato; se não houver resultados, uma mensagem aparecerá
+          aqui.
         </Text>
         <View style={styles.searchShell}>
           <Feather name="search" size={16} color={theme.colors.textSoft} />
@@ -149,14 +156,14 @@ export default function AddFriendScreen() {
             onChangeText={setQuery}
             autoCapitalize="none"
             autoCorrect={false}
-            placeholder="输入好友 ID"
+            placeholder="Insira o ID do amigo"
             placeholderTextColor={theme.colors.textSoft}
             style={styles.searchInput}
             onSubmitEditing={() => void handleSearch()}
           />
         </View>
         <Button
-          label={searching ? "搜索中..." : "搜索好友 ID"}
+          label={searching ? "Buscando..." : "Pesquisar ID de amigo"}
           icon="search"
           onPress={() => void handleSearch()}
           disabled={searching}
@@ -165,11 +172,15 @@ export default function AddFriendScreen() {
 
       {searching ? (
         <SectionBlock>
-          <LoadingBlock label="正在搜索好友..." />
+          <LoadingBlock label="Buscando amigos..." />
         </SectionBlock>
       ) : message && results.length === 0 ? (
         <SectionBlock>
-          <EmptyState icon="search" title="搜索结果" description={message} />
+          <EmptyState
+            icon="search"
+            title="Resultados da pesquisa"
+            description={message}
+          />
         </SectionBlock>
       ) : results.length > 1 ? (
         <SectionBlock>

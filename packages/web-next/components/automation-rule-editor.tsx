@@ -59,8 +59,8 @@ type AutomationRuleEditorProps = {
 }
 
 function formatDateTime(value?: string) {
-  if (!value) return "Not scheduled"
-  return new Date(value).toLocaleString()
+  if (!value) return "Sem agendamento"
+  return new Date(value).toLocaleString("pt-BR")
 }
 
 function normalizeDraftInstant(value?: string) {
@@ -218,7 +218,9 @@ export function AutomationRuleEditor({
         error
       )
       toast.error(
-        error instanceof Error ? error.message : "Failed to load event sources"
+        error instanceof Error
+          ? error.message
+          : "Não conseguiu carregar fontes de eventos"
       )
     } finally {
       setLoadingEventSources(false)
@@ -244,7 +246,9 @@ export function AutomationRuleEditor({
     } catch (error) {
       clientLog.error("Failed to save trigger:", error)
       toast.error(
-        error instanceof Error ? error.message : "Failed to save trigger"
+        error instanceof Error
+          ? error.message
+          : "Não conseguiu salvar o gatilho"
       )
     } finally {
       setSavingTrigger(false)
@@ -254,7 +258,7 @@ export function AutomationRuleEditor({
   if (!workspaceId) {
     return (
       <div className="px-4 pt-6 pb-6 text-sm text-muted-foreground lg:px-6">
-        Select a workspace to manage triggers.
+        Selecione um espaço de trabalho para gerenciar os gatilhos.
       </div>
     )
   }
@@ -267,7 +271,7 @@ export function AutomationRuleEditor({
             <Button asChild type="button" variant="outline" size="sm">
               <Link href="/dashboard/triggers">
                 <ArrowLeft data-icon="inline-start" />
-                Back to Triggers
+                De volta aos gatilhos
               </Link>
             </Button>
             <div>
@@ -276,7 +280,7 @@ export function AutomationRuleEditor({
               </h1>
               <p className="mt-1 text-sm text-muted-foreground">
                 {workspaceName
-                  ? `${description} Workspace: ${workspaceName}.`
+                  ? `Espaço de trabalho ${description}: ${workspaceName} .`
                   : description}
               </p>
             </div>
@@ -298,7 +302,7 @@ export function AutomationRuleEditor({
           <Button asChild type="button" variant="outline" size="sm">
             <Link href="/dashboard/triggers">
               <ArrowLeft data-icon="inline-start" />
-              Back to Triggers
+              De volta aos gatilhos
             </Link>
           </Button>
           <div>
@@ -307,7 +311,7 @@ export function AutomationRuleEditor({
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
               {workspaceName
-                ? `${description} Workspace: ${workspaceName}.`
+                ? `Espaço de trabalho ${description}: ${workspaceName} .`
                 : description}
             </p>
           </div>
@@ -323,7 +327,7 @@ export function AutomationRuleEditor({
               data-icon="inline-start"
               className={loadingEventSources ? "animate-spin" : undefined}
             />
-            Refresh Event Sources
+            Fontes de Eventos Refrescantes
           </Button>
           <Button
             type="button"
@@ -344,17 +348,17 @@ export function AutomationRuleEditor({
 
       <AppCard variant="panel">
         <AppCardHeader className="gap-3">
-          <AppCardTitle>Trigger Definition</AppCardTitle>
+          <AppCardTitle>Definição de Trigger</AppCardTitle>
           <AppCardDescription>
-            Triggers can be schedule-based or event-based. Fired automations now
-            always write a notice in the owner conversation and optionally
-            target specific participants.
+            Gatilhos podem seguir um agendamento ou reagir a um evento. Quando
+            disparam, escrevem um aviso na conversa de origem e podem
+            direcioná-lo a participantes específicos.
           </AppCardDescription>
         </AppCardHeader>
         <AppCardContent className="grid gap-5">
           <div className="rounded-[24px] border border-border/70 bg-muted/20 p-4">
             <div className="text-sm font-medium text-foreground">
-              Trigger Preview
+              Previsão do Trigger
             </div>
             <div className="mt-3">
               <div className="text-sm font-medium text-foreground">
@@ -383,7 +387,7 @@ export function AutomationRuleEditor({
 
           <div className="rounded-[24px] border border-border/70 bg-muted/20 p-4">
             <div className="text-sm font-medium text-foreground">
-              Policy Preview
+              Previsão das políticas
             </div>
             <div className="mt-3">
               <div className="text-sm font-medium text-foreground">
@@ -412,7 +416,7 @@ export function AutomationRuleEditor({
 
           <div className="rounded-[24px] border border-border/70 bg-muted/20 p-4">
             <div className="text-sm font-medium text-foreground">
-              Delivery Preview
+              Previsão de entrega
             </div>
             <div className="mt-3">
               <div className="text-sm font-medium text-foreground">
@@ -445,7 +449,7 @@ export function AutomationRuleEditor({
                 className="text-sm font-medium text-foreground"
                 htmlFor="trigger-name"
               >
-                Name
+                Nome
               </label>
               <Input
                 id="trigger-name"
@@ -456,7 +460,7 @@ export function AutomationRuleEditor({
                     name: event.target.value,
                   }))
                 }
-                placeholder="Morning follow-up"
+                placeholder="Seguimento matinal"
               />
             </div>
             <div className="grid gap-2">
@@ -464,7 +468,7 @@ export function AutomationRuleEditor({
                 className="text-sm font-medium text-foreground"
                 htmlFor="trigger-kind"
               >
-                Trigger kind
+                Tipo de gatilho
               </label>
               <Select
                 value={formState.triggerKind}
@@ -476,11 +480,11 @@ export function AutomationRuleEditor({
                 }
               >
                 <SelectTrigger id="trigger-kind" className="w-full">
-                  <SelectValue placeholder="Trigger kind" />
+                  <SelectValue placeholder="Tipo de gatilho" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="schedule">Schedule</SelectItem>
-                  <SelectItem value="event">Event subscription</SelectItem>
+                  <SelectItem value="schedule">Programação</SelectItem>
+                  <SelectItem value="event">Subscrição ao evento</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -491,7 +495,7 @@ export function AutomationRuleEditor({
               className="text-sm font-medium text-foreground"
               htmlFor="trigger-description"
             >
-              Description
+              Descrição
             </label>
             <Textarea
               id="trigger-description"
@@ -503,7 +507,7 @@ export function AutomationRuleEditor({
                 }))
               }
               rows={3}
-              placeholder="Why this trigger exists and what it is expected to do."
+              placeholder="Por que esse gatilho existe e o que se espera que faça."
             />
           </div>
 
@@ -512,7 +516,7 @@ export function AutomationRuleEditor({
               className="text-sm font-medium text-foreground"
               htmlFor="trigger-conversation-id"
             >
-              Conversation ID
+              ID da conversa
             </label>
             <Input
               id="trigger-conversation-id"
@@ -523,13 +527,13 @@ export function AutomationRuleEditor({
                   conversationId: event.target.value,
                 }))
               }
-              placeholder="Conversation that owns and receives this automation"
+              placeholder="Conversa que possui e recebe esta automação"
             />
           </div>
 
           <div className="rounded-[24px] border border-border/70 bg-muted/20 p-4">
             <div className="text-sm font-medium text-foreground">
-              Trigger Setup
+              Configuração do Trigger
             </div>
             {formState.triggerKind === "schedule" ? (
               <div className="mt-4 grid gap-4">
@@ -539,7 +543,7 @@ export function AutomationRuleEditor({
                       className="text-sm font-medium text-foreground"
                       htmlFor="trigger-schedule-kind"
                     >
-                      Schedule kind
+                      Tipo de cronograma
                     </label>
                     <Select
                       value={formState.scheduleKind}
@@ -554,11 +558,11 @@ export function AutomationRuleEditor({
                         id="trigger-schedule-kind"
                         className="w-full"
                       >
-                        <SelectValue placeholder="Schedule kind" />
+                        <SelectValue placeholder="Tipo de cronograma" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="at">At</SelectItem>
-                        <SelectItem value="interval">Interval</SelectItem>
+                        <SelectItem value="at">Em</SelectItem>
+                        <SelectItem value="interval">Intervalo</SelectItem>
                         <SelectItem value="cron">Cron</SelectItem>
                       </SelectContent>
                     </Select>
@@ -569,7 +573,7 @@ export function AutomationRuleEditor({
                         className="text-sm font-medium text-foreground"
                         htmlFor="trigger-interval-seconds"
                       >
-                        Interval seconds
+                        Segundos de intervalo
                       </label>
                       <Input
                         id="trigger-interval-seconds"
@@ -591,7 +595,7 @@ export function AutomationRuleEditor({
                         className="text-sm font-medium text-foreground"
                         htmlFor="trigger-schedule-expr"
                       >
-                        Cron expression
+                        Expressão Cron
                       </label>
                       <Input
                         id="trigger-schedule-expr"
@@ -614,8 +618,8 @@ export function AutomationRuleEditor({
                       htmlFor="trigger-starts-at"
                     >
                       {formState.scheduleKind === "at"
-                        ? "Fire at"
-                        : "First fire"}
+                        ? "Fogo em"
+                        : "Primeiro incêndio"}
                     </label>
                     <Input
                       id="trigger-starts-at"
@@ -634,7 +638,7 @@ export function AutomationRuleEditor({
                       className="text-sm font-medium text-foreground"
                       htmlFor="trigger-timezone"
                     >
-                      Timezone
+                      Zona horária
                     </label>
                     <Input
                       id="trigger-timezone"
@@ -645,7 +649,7 @@ export function AutomationRuleEditor({
                           scheduleTimezone: event.target.value,
                         }))
                       }
-                      placeholder="Asia/Shanghai"
+                      placeholder="Ásia/Shanghai"
                       disabled={formState.scheduleKind !== "cron"}
                     />
                   </div>
@@ -658,7 +662,7 @@ export function AutomationRuleEditor({
                     className="text-sm font-medium text-foreground"
                     htmlFor="trigger-event-source"
                   >
-                    Event source
+                    Fonte de eventos
                   </label>
                   <Select
                     value={formState.eventSourceId}
@@ -670,7 +674,7 @@ export function AutomationRuleEditor({
                     }
                   >
                     <SelectTrigger id="trigger-event-source" className="w-full">
-                      <SelectValue placeholder="Select event source" />
+                      <SelectValue placeholder="Selecionar a fonte do evento" />
                     </SelectTrigger>
                     <SelectContent>
                       {eventSources.length > 0 ? (
@@ -686,7 +690,7 @@ export function AutomationRuleEditor({
                         ))
                       ) : (
                         <SelectItem value="__none" disabled>
-                          No available event sources
+                          Nenhuma fonte de eventos disponível
                         </SelectItem>
                       )}
                     </SelectContent>
@@ -697,7 +701,7 @@ export function AutomationRuleEditor({
                     className="text-sm font-medium text-foreground"
                     htmlFor="trigger-matcher-text"
                   >
-                    Matcher JSON
+                    Matching JSON
                   </label>
                   <Textarea
                     id="trigger-matcher-text"
@@ -718,7 +722,7 @@ export function AutomationRuleEditor({
 
           <div className="rounded-[24px] border border-border/70 bg-muted/20 p-4">
             <div className="text-sm font-medium text-foreground">
-              Policy / Termination
+              Política / Rescisão
             </div>
             <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               <div className="grid gap-2">
@@ -726,7 +730,7 @@ export function AutomationRuleEditor({
                   className="text-sm font-medium text-foreground"
                   htmlFor="trigger-active-from"
                 >
-                  Active from
+                  Attivo a partir de
                 </label>
                 <Input
                   id="trigger-active-from"
@@ -745,7 +749,7 @@ export function AutomationRuleEditor({
                   className="text-sm font-medium text-foreground"
                   htmlFor="trigger-active-until"
                 >
-                  Active until
+                  Ativa até
                 </label>
                 <Input
                   id="trigger-active-until"
@@ -764,7 +768,7 @@ export function AutomationRuleEditor({
                   className="text-sm font-medium text-foreground"
                   htmlFor="trigger-max-count"
                 >
-                  Max trigger count
+                  Número máximo de gatilhos
                 </label>
                 <Input
                   id="trigger-max-count"
@@ -777,7 +781,7 @@ export function AutomationRuleEditor({
                       maxTriggerCount: event.target.value,
                     }))
                   }
-                  placeholder="Unlimited"
+                  placeholder="Sem limites"
                 />
               </div>
               <div className="grid gap-2">
@@ -785,7 +789,7 @@ export function AutomationRuleEditor({
                   className="text-sm font-medium text-foreground"
                   htmlFor="trigger-completion-status"
                 >
-                  On completion
+                  No momento da conclusão
                 </label>
                 <Select
                   value={formState.completionStatus}
@@ -801,11 +805,11 @@ export function AutomationRuleEditor({
                     id="trigger-completion-status"
                     className="w-full"
                   >
-                    <SelectValue placeholder="Completion status" />
+                    <SelectValue placeholder="Estatuto da conclusão" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="completed">completed</SelectItem>
-                    <SelectItem value="archived">archived</SelectItem>
+                    <SelectItem value="completed">Completado</SelectItem>
+                    <SelectItem value="archived">arquivado</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -814,7 +818,7 @@ export function AutomationRuleEditor({
 
           <div className="rounded-[24px] border border-border/70 bg-muted/20 p-4">
             <div className="text-sm font-medium text-foreground">
-              Action / Delivery
+              Ação / Entrega
             </div>
             <div className="mt-4 grid gap-4">
               <div className="grid gap-2 md:max-w-sm">
@@ -822,7 +826,7 @@ export function AutomationRuleEditor({
                   className="text-sm font-medium text-foreground"
                   htmlFor="trigger-target-policy"
                 >
-                  Target policy
+                  Política de objectivos
                 </label>
                 <Select
                   value={formState.targetPolicy}
@@ -834,7 +838,7 @@ export function AutomationRuleEditor({
                   }
                 >
                   <SelectTrigger id="trigger-target-policy" className="w-full">
-                    <SelectValue placeholder="Target policy" />
+                    <SelectValue placeholder="Política de objectivos" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all_members">all_members</SelectItem>
@@ -850,7 +854,7 @@ export function AutomationRuleEditor({
                   className="text-sm font-medium text-foreground"
                   htmlFor="trigger-message"
                 >
-                  Visible system message
+                  Mensagem do sistema visível
                 </label>
                 <Textarea
                   id="trigger-message"
@@ -862,7 +866,7 @@ export function AutomationRuleEditor({
                     }))
                   }
                   rows={4}
-                  placeholder="This system message is shown in the conversation when the trigger fires."
+                  placeholder="Esta mensagem do sistema é mostrada na conversa quando o gatilho dispara."
                 />
               </div>
 
@@ -871,7 +875,7 @@ export function AutomationRuleEditor({
                   className="text-sm font-medium text-foreground"
                   htmlFor="trigger-wake-reason"
                 >
-                  Wake reason
+                  Motivo da ativação
                 </label>
                 <Textarea
                   id="trigger-wake-reason"
@@ -883,7 +887,7 @@ export function AutomationRuleEditor({
                     }))
                   }
                   rows={3}
-                  placeholder="Private reasoning text injected into the woken session context."
+                  placeholder="Texto de raciocínio privado injetado no contexto da sessão acordada."
                 />
               </div>
 
@@ -892,7 +896,7 @@ export function AutomationRuleEditor({
                   className="text-sm font-medium text-foreground"
                   htmlFor="trigger-target-participants"
                 >
-                  Target participant IDs
+                  Identificação dos participantes-alvo
                 </label>
                 <Textarea
                   id="trigger-target-participants"
@@ -904,16 +908,17 @@ export function AutomationRuleEditor({
                     }))
                   }
                   rows={4}
-                  placeholder="Comma, space, or newline separated conversation_participant IDs"
+                  placeholder="Comma, espaço ou linha nova separada conversa_IDs de participantes"
                 />
               </div>
             </div>
           </div>
 
           <div className="rounded-[22px] border border-border/70 bg-muted/20 px-4 py-3 text-sm text-muted-foreground">
-            Automations now always deliver inside the owner conversation.
-            `wakeReason` is stored separately from the visible notice, and
-            `specified_members` expects conversation participant IDs.
+            As automações agora sempre entregam dentro da conversa do
+            proprietário. `wakeReason` é armazenado separadamente do aviso
+            visível, e `specified_members` espera IDs de participantes da
+            conversa.
           </div>
         </AppCardContent>
       </AppCard>

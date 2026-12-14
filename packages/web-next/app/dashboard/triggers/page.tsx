@@ -58,8 +58,8 @@ type TriggerStatus = AutomationRuleView["status"]
 type TriggerCategory = AutomationRuleView["category"]
 
 function formatDateTime(value?: string) {
-  if (!value) return "Never"
-  return new Date(value).toLocaleString()
+  if (!value) return "Nunca"
+  return new Date(value).toLocaleString("pt-BR")
 }
 
 function triggerStatusVariant(status: TriggerStatus) {
@@ -235,7 +235,7 @@ export default function TriggersPage() {
     setSavingRule(true)
     try {
       await api.updateAutomation(workspaceId, rule.id, { status })
-      toast.success(`Trigger marked ${status}`)
+      toast.success(`Trigger com marcação ${status}`)
       await reloadRules()
       if (selectedRuleId === rule.id) {
         await reloadExecutions(rule.id)
@@ -243,7 +243,7 @@ export default function TriggersPage() {
     } catch (error) {
       clientLog.error("Failed to update trigger status:", error)
       toast.error(
-        error instanceof Error ? error.message : "Failed to update trigger"
+        error instanceof Error ? error.message : "Falhou em atualizar o gatilho"
       )
     } finally {
       setSavingRule(false)
@@ -253,7 +253,9 @@ export default function TriggersPage() {
   async function handleDeleteRule(rule: AutomationRuleView) {
     if (!workspaceId) return
     if (
-      !window.confirm(`Delete trigger "${rule.name}"? This cannot be undone.`)
+      !window.confirm(
+        `Excluir o gatilho “${rule.name}”? Essa ação não pode ser desfeita.`
+      )
     ) {
       return
     }
@@ -261,12 +263,14 @@ export default function TriggersPage() {
     setSavingRule(true)
     try {
       await api.deleteAutomation(workspaceId, rule.id)
-      toast.success("Trigger deleted")
+      toast.success("Trigger apagado")
       await reloadRules()
     } catch (error) {
       clientLog.error("Failed to delete trigger:", error)
       toast.error(
-        error instanceof Error ? error.message : "Failed to delete trigger"
+        error instanceof Error
+          ? error.message
+          : "Não conseguiu excluir o gatilho"
       )
     } finally {
       setSavingRule(false)
@@ -276,7 +280,7 @@ export default function TriggersPage() {
   if (!workspaceId) {
     return (
       <div className="px-4 pt-6 pb-6 text-sm text-muted-foreground lg:px-6">
-        Select a workspace to manage automation triggers.
+        Selecione um espaço de trabalho para gerir os gatilhos de automação.
       </div>
     )
   }
@@ -286,11 +290,11 @@ export default function TriggersPage() {
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            Triggers
+            Trigas
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Manage scheduled wakeups and event subscriptions for{" "}
-            {workspaceName || "this workspace"}.
+            Gerenciamento de vigilância programada e assinaturas de eventos para{" "}
+            {workspaceName || "este espaço de trabalho"}.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -304,12 +308,12 @@ export default function TriggersPage() {
               className={cn(loadingRules && "animate-spin")}
               data-icon="inline-start"
             />
-            Refresh
+            Atualizar
           </Button>
           <Button asChild type="button">
             <Link href="/dashboard/triggers/new">
               <Plus data-icon="inline-start" />
-              Create Trigger
+              Criar Trigger
             </Link>
           </Button>
         </div>
@@ -320,10 +324,10 @@ export default function TriggersPage() {
           <AppCardHeader className="gap-4">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <AppCardTitle>Automation Rules</AppCardTitle>
+                <AppCardTitle>Regras de automação</AppCardTitle>
                 <AppCardDescription>
-                  Schedule-based rules and event subscriptions share the same
-                  execution pipeline.
+                  Regras baseadas em cronograma e assinaturas de eventos
+                  compartilham a mesma linha de execução.
                 </AppCardDescription>
               </div>
               <Badge variant="outline">{rules.length}</Badge>
@@ -332,7 +336,7 @@ export default function TriggersPage() {
               <Input
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search by name, source, message..."
+                placeholder="Pesquisa pelo nome, fonte, mensagem..."
               />
               <div className="grid gap-3 sm:grid-cols-2">
                 <Select
@@ -345,13 +349,13 @@ export default function TriggersPage() {
                     <SelectValue placeholder="Status" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">All statuses</SelectItem>
-                    <SelectItem value="active">Active</SelectItem>
-                    <SelectItem value="paused">Paused</SelectItem>
-                    <SelectItem value="error">Error</SelectItem>
-                    <SelectItem value="completed">Completed</SelectItem>
-                    <SelectItem value="expired">Expired</SelectItem>
-                    <SelectItem value="archived">Archived</SelectItem>
+                    <SelectItem value="all">Todos os status</SelectItem>
+                    <SelectItem value="active">Ativo</SelectItem>
+                    <SelectItem value="paused">Pausa</SelectItem>
+                    <SelectItem value="error">Erro</SelectItem>
+                    <SelectItem value="completed">Completado</SelectItem>
+                    <SelectItem value="expired">Expirado</SelectItem>
+                    <SelectItem value="archived">Arquivado</SelectItem>
                   </SelectContent>
                 </Select>
                 <Select
@@ -361,17 +365,17 @@ export default function TriggersPage() {
                   }
                 >
                   <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Category" />
+                    <SelectValue placeholder="Categoria" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">All categories</SelectItem>
+                    <SelectItem value="all">Todas as categorias</SelectItem>
                     <SelectItem value={AUTOMATION_RULE_CATEGORY.SCHEDULE}>
-                      Schedule
+                      Programação
                     </SelectItem>
                     <SelectItem
                       value={AUTOMATION_RULE_CATEGORY.EVENT_SUBSCRIPTION}
                     >
-                      Event subscription
+                      Subscrição ao evento
                     </SelectItem>
                   </SelectContent>
                 </Select>
@@ -381,11 +385,11 @@ export default function TriggersPage() {
           <AppCardContent className="flex flex-col gap-3">
             {loadingRules ? (
               <div className="rounded-[22px] border border-dashed border-border px-4 py-10 text-center text-sm text-muted-foreground">
-                Loading triggers...
+                Carregar gatilhos...
               </div>
             ) : filteredRules.length === 0 ? (
               <div className="rounded-[22px] border border-dashed border-border px-4 py-10 text-center text-sm text-muted-foreground">
-                No triggers match the current filters.
+                Nenhum gatilho coincide com os filtros atuais.
               </div>
             ) : (
               filteredRules.map((rule) => {
@@ -419,8 +423,8 @@ export default function TriggersPage() {
                           </Badge>
                           <Badge variant="outline">
                             {rule.category === AUTOMATION_RULE_CATEGORY.SCHEDULE
-                              ? "schedule"
-                              : "event"}
+                              ? "programação"
+                              : "Evento"}
                           </Badge>
                         </div>
                         <div className="mt-1 text-xs text-muted-foreground">
@@ -440,14 +444,14 @@ export default function TriggersPage() {
                       {rule.delivery.wakeReasonText ||
                         rule.delivery.messageText ||
                         rule.description ||
-                        "No message"}
+                        "Sem mensagens"}
                     </p>
                     <div className="mt-3 flex flex-wrap gap-2 text-xs text-muted-foreground">
                       <span>
-                        Next {formatDateTime(rule.trigger.nextFireAt)}
+                        Avançar {formatDateTime(rule.trigger.nextFireAt)}
                       </span>
                       <span>
-                        Last run {formatDateTime(rule.lastTriggeredAt)}
+                        Última corrida {formatDateTime(rule.lastTriggeredAt)}
                       </span>
                     </div>
                   </button>
@@ -474,7 +478,7 @@ export default function TriggersPage() {
                         <Badge variant="outline">{selectedRule.category}</Badge>
                       </div>
                       <AppCardDescription className="mt-2">
-                        {selectedRule.description || "No description"}
+                        {selectedRule.description || "Nenhuma descrição"}
                       </AppCardDescription>
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -483,7 +487,7 @@ export default function TriggersPage() {
                           href={`/dashboard/triggers/${selectedRule.id}/edit`}
                         >
                           <PencilLine data-icon="inline-start" />
-                          Edit
+                          Edição
                         </Link>
                       </Button>
                       {selectedRule.status !== "active" ? (
@@ -497,7 +501,7 @@ export default function TriggersPage() {
                           disabled={savingRule}
                         >
                           <Play data-icon="inline-start" />
-                          Activate
+                          Ativar
                         </Button>
                       ) : (
                         <Button
@@ -510,7 +514,7 @@ export default function TriggersPage() {
                           disabled={savingRule}
                         >
                           <Pause data-icon="inline-start" />
-                          Pause
+                          Pausa
                         </Button>
                       )}
                       {selectedRule.status !== "archived" ? (
@@ -526,7 +530,7 @@ export default function TriggersPage() {
                           }
                           disabled={savingRule}
                         >
-                          Archive
+                          Arquivar
                         </Button>
                       ) : null}
                       <Button
@@ -537,7 +541,7 @@ export default function TriggersPage() {
                         disabled={savingRule}
                       >
                         <Trash2 data-icon="inline-start" />
-                        Delete
+                        Excluir
                       </Button>
                     </div>
                   </div>
@@ -549,7 +553,7 @@ export default function TriggersPage() {
                     </div>
                     <dl className="mt-3 grid gap-3 text-sm">
                       <div>
-                        <dt className="text-muted-foreground">Kind</dt>
+                        <dt className="text-muted-foreground">Tipo</dt>
                         <dd className="font-medium text-foreground">
                           {selectedRule.trigger.triggerKind}
                         </dd>
@@ -576,7 +580,9 @@ export default function TriggersPage() {
                       </div>
                       {selectedTriggerDisplay?.description ? (
                         <div>
-                          <dt className="text-muted-foreground">Behavior</dt>
+                          <dt className="text-muted-foreground">
+                            Comportamento
+                          </dt>
                           <dd className="font-medium text-foreground">
                             {selectedTriggerDisplay.description}
                           </dd>
@@ -587,7 +593,7 @@ export default function TriggersPage() {
 
                   <div className="rounded-[22px] border border-border/70 bg-muted/20 p-4">
                     <div className="text-sm font-medium text-foreground">
-                      Policy
+                      Políticas
                     </div>
                     <dl className="mt-3 grid gap-3 text-sm">
                       {selectedPolicyDisplay?.details.map((detail) => (
@@ -602,7 +608,9 @@ export default function TriggersPage() {
                       ))}
                       {selectedPolicyDisplay?.description ? (
                         <div>
-                          <dt className="text-muted-foreground">Behavior</dt>
+                          <dt className="text-muted-foreground">
+                            Comportamento
+                          </dt>
                           <dd className="font-medium text-foreground">
                             {selectedPolicyDisplay.description}
                           </dd>
@@ -613,7 +621,7 @@ export default function TriggersPage() {
 
                   <div className="rounded-[22px] border border-border/70 bg-muted/20 p-4">
                     <div className="text-sm font-medium text-foreground">
-                      Delivery
+                      Entrega
                     </div>
                     <dl className="mt-3 grid gap-3 text-sm">
                       {selectedDeliveryDisplay?.details.map((detail) => (
@@ -627,14 +635,14 @@ export default function TriggersPage() {
                         </div>
                       ))}
                       <div>
-                        <dt className="text-muted-foreground">Conversation</dt>
+                        <dt className="text-muted-foreground">Conversa</dt>
                         <dd className="font-medium text-foreground">
                           {selectedRule.conversationId}
                         </dd>
                       </div>
                       <div>
                         <dt className="text-muted-foreground">
-                          Created by participant
+                          Criado pelo participante
                         </dt>
                         <dd className="font-medium text-foreground">
                           {selectedRule.createdByParticipantId}
@@ -642,7 +650,9 @@ export default function TriggersPage() {
                       </div>
                       {selectedDeliveryDisplay?.description ? (
                         <div>
-                          <dt className="text-muted-foreground">Behavior</dt>
+                          <dt className="text-muted-foreground">
+                            Comportamento
+                          </dt>
                           <dd className="font-medium text-foreground">
                             {selectedDeliveryDisplay.description}
                           </dd>
@@ -657,10 +667,11 @@ export default function TriggersPage() {
                 <AppCardHeader className="gap-3">
                   <div className="flex items-center justify-between gap-3">
                     <div>
-                      <AppCardTitle>Execution Log</AppCardTitle>
+                      <AppCardTitle>Registo de execução</AppCardTitle>
                       <AppCardDescription>
-                        Trigger configuration and runtime executions are
-                        persisted separately for auditability.
+                        A configuração do gatilho e as execuções de tempo de
+                        execução são mantidas separadamente para efeitos de
+                        auditoria.
                       </AppCardDescription>
                     </div>
                     <Button
@@ -674,18 +685,18 @@ export default function TriggersPage() {
                         className={cn(loadingExecutions && "animate-spin")}
                         data-icon="inline-start"
                       />
-                      Refresh
+                      Atualizar
                     </Button>
                   </div>
                 </AppCardHeader>
                 <AppCardContent className="flex flex-col gap-4">
                   {loadingExecutions ? (
                     <div className="rounded-[22px] border border-dashed border-border px-4 py-10 text-center text-sm text-muted-foreground">
-                      Loading execution history...
+                      Carregando histórico de execução...
                     </div>
                   ) : executions.length === 0 ? (
                     <div className="rounded-[22px] border border-dashed border-border px-4 py-10 text-center text-sm text-muted-foreground">
-                      No executions recorded for this trigger yet.
+                      Ainda não foram registradas execuções por este gatilho.
                     </div>
                   ) : (
                     executions.map((execution, index) => (
@@ -699,7 +710,7 @@ export default function TriggersPage() {
                               {executionOccurrenceTitle(execution)}
                             </div>
                             <div className="mt-1 text-xs text-muted-foreground">
-                              Execution {execution.id.slice(0, 8)}
+                              Execução {execution.id.slice(0, 8)}
                             </div>
                             {execution.occurrenceDescription ? (
                               <p className="mt-2 text-sm text-muted-foreground">
@@ -722,20 +733,22 @@ export default function TriggersPage() {
                         </div>
                         <div className="mt-3 grid gap-3 text-sm lg:grid-cols-2">
                           <div>
-                            <div className="text-muted-foreground">Created</div>
+                            <div className="text-muted-foreground">Criado</div>
                             <div className="font-medium text-foreground">
                               {formatDateTime(execution.createdAt)}
                             </div>
                           </div>
                           <div>
-                            <div className="text-muted-foreground">Started</div>
+                            <div className="text-muted-foreground">
+                              Iniciado
+                            </div>
                             <div className="font-medium text-foreground">
                               {formatDateTime(execution.startedAt)}
                             </div>
                           </div>
                           <div>
                             <div className="text-muted-foreground">
-                              Completed
+                              Completado
                             </div>
                             <div className="font-medium text-foreground">
                               {formatDateTime(execution.completedAt)}
@@ -743,7 +756,7 @@ export default function TriggersPage() {
                           </div>
                           <div>
                             <div className="text-muted-foreground">
-                              Occurrence
+                              Incorrência
                             </div>
                             <div className="font-medium text-foreground">
                               {formatDateTime(execution.occurrenceOccurredAt)}
@@ -770,8 +783,8 @@ export default function TriggersPage() {
           ) : (
             <AppCard variant="panel">
               <AppCardContent className="py-16 text-center text-sm text-muted-foreground">
-                Select a trigger to inspect its definition and execution
-                history.
+                Selecione um gatilho para verificar sua definição e histórico de
+                execução.
               </AppCardContent>
             </AppCard>
           )}

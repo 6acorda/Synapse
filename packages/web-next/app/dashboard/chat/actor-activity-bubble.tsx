@@ -34,34 +34,34 @@ import { ToolIcon } from "./tool-icon"
 function formatTargetsLabel(runtime: ActorRuntimeState) {
   const targets = getActorRuntimeProcessingTargets(runtime)
   if (targets.length === 0) {
-    return "Active in the current turn"
+    return "Ativo no turno atual"
   }
 
   const names = targets.map((target) => target.name).filter(Boolean)
   if (names.length <= 2) {
-    return `Processing ${names.join(", ")}`
+    return `Processando ${names.join(", ")}`
   }
-  return `Processing ${names.slice(0, 2).join(", ")} +${names.length - 2}`
+  return `Processando ${names.slice(0, 2).join(", ")} e mais ${names.length - 2}`
 }
 
 function formatToolStateLabel(state: string) {
   switch (state) {
     case "running":
-      return "Running"
+      return "Em execução"
     case "pending":
-      return "Pending"
+      return "Pendente"
     case "input_required":
-      return "Needs input"
+      return "Aguardando resposta"
     case "completed":
-      return "Completed"
+      return "Completado"
     case "failed":
-      return "Failed"
+      return "Falhou"
     case "cancelled":
-      return "Cancelled"
+      return "Cancelado"
     case "skipped":
-      return "Skipped"
+      return "Ignorado"
     default:
-      return "Working"
+      return "Processando"
   }
 }
 
@@ -97,7 +97,7 @@ function ActivityBlocks({ blocks }: { blocks: CanonicalContentBlock[] }) {
   if (blocks.length === 0) {
     return (
       <div className="rounded-2xl border border-dashed border-border px-3 py-2 text-xs text-muted-foreground">
-        No detail yet
+        Sem detalhes ainda
       </div>
     )
   }
@@ -198,7 +198,7 @@ export default function ActorActivityBubble({
         setError(
           fetchError instanceof Error
             ? fetchError.message
-            : "Failed to load activity detail"
+            : "Falha ao carregar o detalhe da atividade"
         )
       })
       .finally(() => {
@@ -326,7 +326,7 @@ export default function ActorActivityBubble({
             {loading && !detail ? (
               <div className="flex items-center gap-2 px-1 py-2 text-sm text-muted-foreground">
                 <Loader2 className="size-4 animate-spin" />
-                <span>Loading current-turn activity…</span>
+                <span>Carregando atividade da rodada atual…</span>
               </div>
             ) : error ? (
               <div className="rounded-2xl border border-destructive/20 bg-destructive/5 px-3 py-2 text-xs text-destructive">
@@ -373,13 +373,13 @@ export default function ActorActivityBubble({
                     <div className="flex flex-col gap-3">
                       <div>
                         <div className="mb-1 text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase">
-                          Call
+                          Ligar
                         </div>
                         <ActivityBlocks blocks={item.requestBlocks} />
                       </div>
                       <div>
                         <div className="mb-1 text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase">
-                          Result
+                          Resultado
                         </div>
                         {resolvePresentation(item.resultSummary) ? (
                           <div className="mb-1.5 text-xs font-medium text-foreground">
@@ -394,7 +394,7 @@ export default function ActorActivityBubble({
               </div>
             ) : (
               <div className="rounded-2xl border border-dashed border-border px-3 py-2 text-xs text-muted-foreground">
-                No tool activity in this turn yet
+                Nenhuma atividade de ferramenta nesta rodada ainda
               </div>
             )}
           </div>

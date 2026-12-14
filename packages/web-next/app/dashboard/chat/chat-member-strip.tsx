@@ -148,7 +148,7 @@ export default function ChatMemberStrip({
           <span
             className="block rounded-full transition-opacity hover:opacity-90 focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none"
             tabIndex={0}
-            aria-label={`View ${member.name}`}
+            aria-label={`Ver ${member.name}`}
           >
             {avatar}
           </span>
@@ -175,7 +175,7 @@ export default function ChatMemberStrip({
               }
             }}
             className="rounded-full transition-opacity hover:opacity-90"
-            aria-label={`Open ${member.name}`}
+            aria-label={`Abrir ${member.name}`}
             title={`${member.name} · ${subtitle}`}
           >
             {avatar}
@@ -201,7 +201,7 @@ export default function ChatMemberStrip({
             }
           }}
           className="cursor-pointer"
-          aria-label="Add members"
+          aria-label="Adicionar membros"
         >
           <PlusIcon />
         </AvatarGroupCount>

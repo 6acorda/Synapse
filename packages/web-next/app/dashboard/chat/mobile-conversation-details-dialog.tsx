@@ -28,8 +28,8 @@ function summarizeMemberCounts(conversation: ConversationSummary) {
     (member) =>
       member.participantType === CONVERSATION_PARTICIPANT_TYPE.EXTERNAL
   ).length
-  const memberLabel = `${workspaceMemberCount} member${workspaceMemberCount === 1 ? "" : "s"}`
-  const actorLabel = `${actorCount} actor${actorCount === 1 ? "" : "s"}`
+  const memberLabel = `${workspaceMemberCount} membro${workspaceMemberCount === 1 ? "" : "s"}`
+  const actorLabel = `${actorCount} agente${actorCount === 1 ? "" : "s"}`
   if (externalCount === 0) return `${memberLabel} · ${actorLabel}`
   return `${memberLabel} · ${actorLabel} · ${externalCount} external${externalCount === 1 ? "" : "s"}`
 }
@@ -75,7 +75,7 @@ export default function MobileConversationDetailsDialog({
         showCloseButton={false}
         className="inset-0 start-0 top-0 h-[100dvh] max-w-none translate-x-0 translate-y-0 gap-0 rounded-none border-0 p-0 ring-0 rtl:translate-x-0"
       >
-        <DialogTitle className="sr-only">Conversation details</DialogTitle>
+        <DialogTitle className="sr-only">Detalhes da conversa</DialogTitle>
         <div className="flex min-h-svh flex-col bg-background">
           <header className="sticky top-0 z-20 border-b border-border bg-background px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3">
             <div className="relative flex items-center justify-between">
@@ -83,13 +83,13 @@ export default function MobileConversationDetailsDialog({
                 type="button"
                 onClick={() => onOpenChange(false)}
                 className="inline-flex h-8 w-8 items-center justify-center text-foreground transition-colors hover:text-primary"
-                aria-label="Back"
+                aria-label="Voltar"
               >
                 <ArrowDown className="size-4 rotate-90" />
               </button>
               <div className="pointer-events-none absolute inset-x-12 left-1/2 -translate-x-1/2 text-center">
                 <h1 className="truncate text-sm font-semibold text-foreground">
-                  Conversation details
+                  Detalhes da conversa
                 </h1>
               </div>
               <div className="flex h-8 w-8 items-center justify-center text-muted-foreground">
@@ -119,7 +119,7 @@ export default function MobileConversationDetailsDialog({
 
             <section className="px-4 py-5">
               <div className="mb-4 text-sm font-medium text-foreground">
-                Members
+                Membros
               </div>
               <div className="divide-y divide-border/70 rounded-3xl border border-border/70 bg-background">
                 {orderedMembers.map((member) => {

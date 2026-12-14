@@ -84,13 +84,13 @@ export default function PluginAdvancedStep({
         }
       )
       await onSaved?.(result)
-      toast.success("Advanced settings updated")
+      toast.success("Configurações avançadas atualizadas")
     } catch (error) {
       clientLog.error("Failed to update advanced plugin settings:", error)
       toast.error(
         error instanceof Error
           ? error.message
-          : "Failed to update advanced settings"
+          : "Não conseguiu atualizar as configurações avançadas"
       )
     } finally {
       setSaving(false)
@@ -101,8 +101,8 @@ export default function PluginAdvancedStep({
     return (
       <Card className="rounded-[28px]">
         <CardContent className="p-6 text-sm text-muted-foreground">
-          Finish installation first. Advanced owner and lifecycle settings
-          appear here after the installation exists.
+          As configurações avançadas de proprietário e ciclo de vida aparecem
+          aqui após a instalação existir.
         </CardContent>
       </Card>
     )
@@ -113,11 +113,11 @@ export default function PluginAdvancedStep({
       <CardHeader>
         <div className="flex items-center gap-2">
           <Layers3 className="size-5 text-muted-foreground" />
-          <CardTitle>Advanced</CardTitle>
+          <CardTitle>Avançado</CardTitle>
         </div>
         <CardDescription>
-          Change how this installation runtime is reused. Access stays in the
-          Access tab.
+          Alterar a forma como este tempo de execução da instalação é
+          reutilizado. Access permanece na guia Access.
         </CardDescription>
       </CardHeader>
 
@@ -140,7 +140,7 @@ export default function PluginAdvancedStep({
             disabled={saving}
           >
             <Save data-icon="inline-start" />
-            {saving ? "Saving..." : "Save Advanced Settings"}
+            {saving ? "Saving..." : "Salvar Configurações Avançadas"}
           </Button>
         </div>
       </CardContent>

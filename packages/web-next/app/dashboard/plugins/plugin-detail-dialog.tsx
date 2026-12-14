@@ -12,13 +12,8 @@ import type { MarketplacePluginView } from "@synapse/shared"
 import { Globe, Code, Puzzle, Wrench, Key } from "lucide-react"
 import { PLUGIN_BRAND_ICONS } from "@/components/plugin-brand-icons"
 
-function getLocale(defaultLocale?: string) {
-  if (typeof navigator !== "undefined") {
-    return (
-      navigator.languages?.[0] || navigator.language || defaultLocale || "en"
-    )
-  }
-  return defaultLocale || "en"
+function getLocale() {
+  return "pt-BR"
 }
 
 function translate(
@@ -52,17 +47,17 @@ function asToolSummary(value: unknown): PluginToolSummary {
 }
 
 const transportLabels: Record<string, string> = {
-  http: "Remote MCP (HTTP)",
-  builtin: "Built-in",
+  http: "MCP remoto (HTTP)",
+  builtin: "Integrado",
   stdio: "Local (stdio)",
 }
 
 const reuseScopeLabels: Record<string, string> = {
-  turn: "Turn",
-  session: "Session",
-  conversation: "Conversation",
-  actor: "Actor",
-  workspace: "Workspace",
+  turn: "Turno",
+  session: "Sessão",
+  conversation: "Conversa",
+  actor: "Agente",
+  workspace: "Espaço de trabalho",
 }
 
 export default function PluginDetailDialog({
@@ -74,7 +69,7 @@ export default function PluginDetailDialog({
   const tools = plugin.toolsManifest || []
   const configFields = plugin.configFields || []
   const hasRequiredConfig = configFields.some((field) => field.required)
-  const locale = getLocale(plugin.defaultLocale)
+  const locale = getLocale()
   const BrandIcon = plugin.orgSlug
     ? PLUGIN_BRAND_ICONS[plugin.orgSlug]
     : undefined
@@ -132,7 +127,7 @@ export default function PluginDetailDialog({
               variant="outline"
               className="border-gray-200 dark:border-white/10"
             >
-              Runtime:{" "}
+              Tempo de execução:{" "}
               {reuseScopeLabels[plugin.lifecycleScope] || plugin.lifecycleScope}
             </Badge>
             {(plugin.categories || []).map((category) => (
@@ -165,12 +160,12 @@ export default function PluginDetailDialog({
               <div className="mb-1 flex items-center gap-2">
                 <Key className="h-4 w-4 text-amber-400" />
                 <span className="text-xs font-medium text-amber-300">
-                  Requires configuration
+                  Requer configuração
                 </span>
               </div>
               <p className="text-xs text-muted-foreground">
-                This plugin requires an API key or other configuration to
-                function.
+                Este plugin requer uma chave API ou outra configuração para
+                funcionar.
               </p>
             </div>
           ) : null}
@@ -179,7 +174,7 @@ export default function PluginDetailDialog({
             <div>
               <h4 className="mb-2 flex items-center gap-2 text-sm font-medium">
                 <Wrench className="h-4 w-4 text-blue-400" />
-                Tools ({tools.length})
+                Ferramentas ({tools.length})
               </h4>
               <div className="space-y-2">
                 {tools.map((rawTool) => {
@@ -205,15 +200,15 @@ export default function PluginDetailDialog({
           <div className="flex gap-2 pt-2">
             {installedCount > 0 ? (
               <Badge className="border-green-500/30 bg-green-500/20 text-green-400">
-                Installed
-                {installedCount > 1 ? ` (${installedCount} instances)` : ""}
+                Instalado
+                {installedCount > 1 ? ` (${installedCount} instâncias)` : ""}
               </Badge>
             ) : null}
             <Button onClick={onInstall} className="flex-1">
-              {installedCount > 0 ? "Create Another Installation" : "Install"}
+              {installedCount > 0 ? "Criar outra instalação" : "Instalar"}
             </Button>
             <Button variant="outline" onClick={onClose}>
-              Close
+              Fechar
             </Button>
           </div>
         </div>

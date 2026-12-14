@@ -35,7 +35,7 @@ import {
 import { formatChatTimestamp } from "@shared/datetime"
 
 function formatTimestamp(timeText: string) {
-  return formatChatTimestamp(timeText, "time")
+  return formatChatTimestamp(timeText, "time", { locale: "pt-BR" })
 }
 
 function isMine(item: MobileChatItem, viewerParticipantId?: string) {
@@ -370,7 +370,9 @@ export function MessageItem({
             <Text
               style={[styles.deliveryStatus, mine && styles.deliveryStatusMine]}
             >
-              {localDeliveryStatus === "retrying" ? "待重试" : "发送中"}
+              {localDeliveryStatus === "retrying"
+                ? "Pending retry"
+                : "Enviando"}
             </Text>
           ) : null}
           {localDeliveryStatus === "retrying" &&
@@ -388,7 +390,7 @@ export function MessageItem({
                   styles.retryButton,
                 ]}
               >
-                重试
+                Tentar novamente
               </Text>
             </Pressable>
           ) : null}

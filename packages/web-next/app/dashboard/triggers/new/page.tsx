@@ -25,15 +25,15 @@ export default function NewTriggerPage() {
     <AutomationRuleEditor
       workspaceId={workspaceId}
       workspaceName={workspaceName}
-      title="Create Trigger"
-      description="Define a schedule or event subscription without squeezing the form into a modal."
-      submitLabel="Create Trigger"
-      loadingLabel="Preparing trigger editor..."
+      title="Criar Trigger"
+      description="Defina uma assinatura de horário ou evento sem comprimir o formulário em uma modalidade."
+      submitLabel="Criar Trigger"
+      loadingLabel="Preparando o editor de gatilho..."
       initialDraft={initialDraft}
       onSubmit={async (payload) => {
         if (!workspaceId) return
         await api.createAutomation(workspaceId, payload)
-        toast.success("Trigger created")
+        toast.success("Trigger criado")
         router.push("/dashboard/triggers")
       }}
     />

@@ -43,10 +43,13 @@ const CONTACT_FILTER = {
 type ContactFilter = (typeof CONTACT_FILTER)[keyof typeof CONTACT_FILTER]
 
 const FILTER_OPTIONS: Array<{ value: ContactFilter; label: string }> = [
-  { value: CONTACT_FILTER.ALL, label: "默认" },
-  { value: CONTACT_FILTER.FRIEND, label: "好友" },
-  { value: CONTACT_FILTER.ACTOR, label: "Actor" },
-  { value: CONTACT_FILTER.WORKSPACE_MEMBER, label: "Workspace Member" },
+  { value: CONTACT_FILTER.ALL, label: "Padrão" },
+  { value: CONTACT_FILTER.FRIEND, label: "Amigos" },
+  { value: CONTACT_FILTER.ACTOR, label: "Agente" },
+  {
+    value: CONTACT_FILTER.WORKSPACE_MEMBER,
+    label: "Membro do espaço de trabalho",
+  },
 ]
 
 function compareText(left: string, right: string) {
@@ -96,7 +99,7 @@ export default function ContactsTabScreen() {
   const error = hubQuery.error
     ? hubQuery.error instanceof Error
       ? hubQuery.error.message
-      : "联系人加载失败。"
+      : "Falha ao carregar contatos."
     : null
   const loadHub = () => hubQuery.refetch()
 
@@ -131,7 +134,7 @@ export default function ContactsTabScreen() {
             ? ALPHABET_ENTITY_TARGET_TYPE.ACTOR
             : ALPHABET_ENTITY_TARGET_TYPE.USER,
         trailingAccessory: isFriendEntry(entry) ? (
-          <Pill label="好友" tone="primary" />
+          <Pill label="Amigos" tone="primary" />
         ) : undefined,
         onPress: () =>
           router.push({
@@ -146,7 +149,7 @@ export default function ContactsTabScreen() {
   )
 
   const filterLabel =
-    FILTER_OPTIONS.find((option) => option.value === filter)?.label || "默认"
+    FILTER_OPTIONS.find((option) => option.value === filter)?.label || "Padrão"
   const pendingRequestCount = hub?.requestSummary.totalPendingCount || 0
 
   return (
@@ -154,7 +157,7 @@ export default function ContactsTabScreen() {
       <View style={styles.pageShell}>
         <View style={styles.headerGutter}>
           <MobilePageHeader
-            title="联系人"
+            title="Contatos"
             action={
               <MobileHeaderActions
                 onSearch={() => router.push("/search")}
@@ -164,7 +167,7 @@ export default function ContactsTabScreen() {
                 extraAction={
                   <Pressable
                     accessibilityRole="button"
-                    accessibilityLabel="好友申请"
+                    accessibilityLabel="Pedido de amizade"
                     onPress={() => router.push("/contacts/requests")}
                     style={({ pressed }) => [
                       styles.headerRequestTrigger,
@@ -188,18 +191,18 @@ export default function ContactsTabScreen() {
 
         {loading ? (
           <View style={styles.stateWrap}>
-            <LoadingBlock label="正在加载联系人..." />
+            <LoadingBlock label="Carregando contatos..." />
           </View>
         ) : error ? (
           <View style={styles.stateWrap}>
             <EmptyState
               icon="alert-circle"
-              title="联系人加载失败"
+              title="Falha ao carregar contatos"
               description={error}
               action={
                 <View style={styles.retryAction}>
                   <Button
-                    label="重试"
+                    label="Tentar novamente"
                     icon="refresh-cw"
                     onPress={() => void loadHub()}
                   />
@@ -232,17 +235,15 @@ export default function ContactsTabScreen() {
                     color={theme.colors.textSoft}
                   />
                 </Pressable>
-                <Text style={styles.countText}>
-                  {filteredEntries.length} 人
-                </Text>
+                <Text style={styles.countText}>{filteredEntries.length}</Text>
               </View>
             }
             emptyState={
               <View style={styles.emptyWrap}>
                 <EmptyState
                   icon="users"
-                  title="当前分类下没有联系人"
-                  description="切换分类，或者通过右上角 + 添加好友。"
+                  title="Nenhum contato nesta categoria"
+                  description="Mude a categoria ou adicione um amigo com o + no canto superior direito."
                 />
               </View>
             }

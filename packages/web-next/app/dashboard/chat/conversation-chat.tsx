@@ -74,15 +74,15 @@ function summarizeMemberCounts(conversation: ConversationSummary) {
     (member) =>
       member.participantType === CONVERSATION_PARTICIPANT_TYPE.EXTERNAL
   ).length
-  const workspaceMemberLabel = `${workspaceMemberCount} member${workspaceMemberCount === 1 ? "" : "s"}`
-  const actorLabel = `${actorCount} actor${actorCount === 1 ? "" : "s"}`
-  const remoteAgentLabel = `${remoteAgentCount} remote agent${remoteAgentCount === 1 ? "" : "s"}`
+  const workspaceMemberLabel = `${workspaceMemberCount} membro${workspaceMemberCount === 1 ? "" : "s"}`
+  const actorLabel = `${actorCount} agente${actorCount === 1 ? "" : "s"}`
+  const remoteAgentLabel = `${remoteAgentCount} agente${remoteAgentCount === 1 ? "" : "s"} remoto`
   if (externalCount === 0) {
     return remoteAgentCount > 0
       ? `${workspaceMemberLabel} · ${actorLabel} · ${remoteAgentLabel}`
       : `${workspaceMemberLabel} · ${actorLabel}`
   }
-  const externalLabel = `${externalCount} external${externalCount === 1 ? "" : "s"}`
+  const externalLabel = `${externalCount} externo${externalCount === 1 ? "" : "s"}`
   return remoteAgentCount > 0
     ? `${workspaceMemberLabel} · ${actorLabel} · ${remoteAgentLabel} · ${externalLabel}`
     : `${workspaceMemberLabel} · ${actorLabel} · ${externalLabel}`
@@ -298,7 +298,7 @@ export default function ConversationChat({
         title: member.title,
         avatarUrl: member.avatarUrl,
         emoji: member.emoji,
-        description: `${member.title || member.role || "Actor"} · In this conversation`,
+        description: `${member.title || member.role || "Actor"} · Nesta conversa`,
         searchTerms: buildMentionSearchTerms(member),
       }))
     const inConversationParticipants = conversation.members
@@ -335,12 +335,12 @@ export default function ConversationChat({
         description:
           member.participantType === CONVERSATION_PARTICIPANT_TYPE.EXTERNAL
             ? member.linkedWorkspaceMemberName
-              ? `External participant · linked to ${member.linkedWorkspaceMemberName}`
-              : "External participant"
+              ? `Participante externo · ligado a ${member.linkedWorkspaceMemberName}`
+              : "Participante externo"
             : member.participantType ===
                 CONVERSATION_PARTICIPANT_TYPE.REMOTE_AGENT
-              ? member.title || member.role || "Remote agent"
-              : "Workspace user",
+              ? member.title || member.role || "Agente remoto"
+              : "Usuário do espaço de trabalho",
         searchTerms: buildMentionSearchTerms(member),
       }))
     const outOfConversationActors = workspaceActors
@@ -358,7 +358,7 @@ export default function ConversationChat({
           title: normalized.title,
           avatarUrl: normalized.avatarUrl,
           emoji: normalized.emoji,
-          description: `${normalized.title || normalized.role} · Not in this conversation`,
+          description: `${normalized.title || normalized.role} · Não nesta conversa`,
           searchTerms: [
             normalized.displayName,
             normalized.title,
@@ -586,9 +586,10 @@ export default function ConversationChat({
         throw new Error("Workspace context is required to retry a message.")
       }
       await api.retryConversationMessage(workspaceId, conversation.id, itemId)
-      toast.success("已请求重试")
+      toast.success("Nova tentativa solicitada")
     } catch (error) {
-      const message = error instanceof Error ? error.message : "重试失败"
+      const message =
+        error instanceof Error ? error.message : "Repetição falhou"
       toast.error(message)
       throw error
     } finally {
@@ -714,7 +715,7 @@ export default function ConversationChat({
               type="button"
               onClick={onBack}
               className="inline-flex h-8 w-8 items-center justify-center text-foreground transition-colors hover:text-primary"
-              aria-label="Back"
+              aria-label="Voltar"
             >
               <ArrowDown className="size-4 rotate-90" />
             </button>
@@ -727,7 +728,7 @@ export default function ConversationChat({
               type="button"
               onClick={() => setConversationDetailsOpen(true)}
               className="inline-flex h-8 w-8 items-center justify-center text-foreground transition-colors hover:text-primary"
-              aria-label="More"
+              aria-label="Mais"
             >
               <MoreHorizontal className="size-4" />
             </button>
@@ -766,7 +767,7 @@ export default function ConversationChat({
               </h2>
               <div className="mt-0.5 truncate text-[11px] text-muted-foreground">
                 {memberSummary ||
-                  `${conversation.members.length} member${conversation.members.length > 1 ? "s" : ""}`}
+                  `${conversation.members.length} membro${conversation.members.length > 1 ? "s" : ""}`}
               </div>
             </div>
           </div>
@@ -805,10 +806,10 @@ export default function ConversationChat({
                 />
                 <div>
                   <h3 className="mb-2 text-lg font-semibold text-foreground">
-                    Chat in {title}
+                    Conversar em {title}
                   </h3>
                   <p className="max-w-md text-sm text-muted-foreground">
-                    No shared messages in this conversation yet.
+                    Ainda não há mensagens compartilhadas nesta conversa.
                   </p>
                 </div>
               </div>
@@ -823,8 +824,8 @@ export default function ConversationChat({
                       onClick={() => void handleLoadOlder()}
                     >
                       {loadingOlder
-                        ? "Loading earlier messages..."
-                        : "Load earlier messages"}
+                        ? "Carregando mensagens anteriores..."
+                        : "Carregar mensagens anteriores"}
                     </Button>
                   </div>
                 ) : null}
@@ -917,7 +918,7 @@ export default function ConversationChat({
               className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-xs text-primary-foreground shadow-lg transition-all hover:bg-primary/85"
             >
               <ArrowDown className="h-3 w-3" />
-              New messages
+              Mensagens novas
             </button>
           </div>
         ) : null}
@@ -942,8 +943,8 @@ export default function ConversationChat({
             </div>
             <span className="text-xs text-muted-foreground">
               {activeTypers.length === 1
-                ? "Someone is typing…"
-                : `${activeTypers.length} people are typing…`}
+                ? "Alguém está digitando..."
+                : `${activeTypers.length} pessoas estão digitando...`}
             </span>
           </div>
         ) : null}
@@ -951,7 +952,7 @@ export default function ConversationChat({
           workspaceId={workspaceId || null}
           participants={mentionableParticipants}
           disabled={composerDisabled}
-          placeholder="Type a message..."
+          placeholder="Digite uma mensagem..."
           replyTo={replyTo}
           onCancelReply={() => setReplyTo(null)}
           onSubmit={handleComposerSubmit}

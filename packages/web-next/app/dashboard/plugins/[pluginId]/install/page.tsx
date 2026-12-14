@@ -62,7 +62,7 @@ export default function PluginInstallPage() {
   if (loading) {
     return (
       <div className="py-16 text-center text-sm text-muted-foreground">
-        Loading install flow...
+        Flow de instalação de carga...
       </div>
     )
   }
@@ -70,7 +70,7 @@ export default function PluginInstallPage() {
   if (!plugin) {
     return (
       <div className="py-16 text-center text-sm text-muted-foreground">
-        Plugin not found.
+        Plugin não encontrado.
       </div>
     )
   }
@@ -87,24 +87,26 @@ export default function PluginInstallPage() {
           onClick={() => router.push(`/dashboard/plugins/${plugin.id}`)}
         >
           <ArrowLeft data-icon="inline-start" />
-          Back
+          Voltar
         </Button>
       </div>
 
       <PluginHeroCard
         plugin={plugin}
-        eyebrow={installation ? "Setup" : "New configuration"}
+        eyebrow={installation ? "Configuração" : "Nova configuração"}
       />
 
       <AppCard variant="panel">
         <AppCardHeader className="px-6 py-6">
           <AppCardTitle>
-            {installation ? "Update setup" : "Create configuration"}
+            {installation
+              ? "Configuração de atualização"
+              : "Criar configuração"}
           </AppCardTitle>
           <AppCardDescription>
             {installation
-              ? "Adjust setup before returning to configuration management."
-              : "Follow the guided setup below to create a new configuration for this plugin."}
+              ? "Ajustar a configuração antes de voltar ao gerenciamento de configuração."
+              : "Siga a configuração guiada abaixo para criar uma nova configuração para este plugin."}
           </AppCardDescription>
         </AppCardHeader>
         <AppCardContent className="min-h-0 px-6 pt-0 pb-6">

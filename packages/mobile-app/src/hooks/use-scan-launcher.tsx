@@ -46,8 +46,8 @@ export function useScanLauncher(
 
       setErrorMessage(
         Platform.OS === "web"
-          ? "浏览器没有授予相机权限。请检查地址栏里的相机权限设置后重试。"
-          : "系统没有授予相机权限，请允许后再试一次。"
+          ? "O navegador não concedeu permissão para a câmera. Verifique as configurações de permissão da câmera na barra de endereço e tente novamente."
+          : "O sistema não concedeu permissão para a câmera, permita e tente novamente."
       )
     } finally {
       setRequesting(false)

@@ -34,8 +34,8 @@ const clientLog = createLogger(
 )
 
 function formatDateTime(value?: string) {
-  if (!value) return "Never"
-  return new Date(value).toLocaleString()
+  if (!value) return "Nunca"
+  return new Date(value).toLocaleString("pt-BR")
 }
 
 function trustVariant(status?: RemoteAgentMachineTrustStatus) {
@@ -120,7 +120,9 @@ export default function RemoteAgentMachineDetailPage() {
     } catch (error) {
       clientLog.error("Failed to load remote machine:", error)
       toast.error(
-        error instanceof Error ? error.message : "Failed to load remote machine"
+        error instanceof Error
+          ? error.message
+          : "Não conseguiu carregar a máquina remota"
       )
     } finally {
       setLoading(false)
@@ -141,17 +143,17 @@ export default function RemoteAgentMachineDetailPage() {
             className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeft className="size-4" />
-            Back to Remote Agents
+            De volta aos agentes remotos
           </Link>
           <div className="flex items-center gap-2">
             <Server className="size-5 text-muted-foreground" />
             <h1 className="text-2xl font-semibold text-foreground">
-              {detail?.machine.title || "Remote machine"}
+              {detail?.machine.title || "Máquina remota"}
             </h1>
           </div>
           <p className="text-sm text-muted-foreground">
             {detail?.machine.description ||
-              "Daemon status, runtime discovery, and bound agents."}
+              "Status de demônio, descoberta de tempo de execução e agentes ligados."}
           </p>
         </div>
         <Button
@@ -161,16 +163,17 @@ export default function RemoteAgentMachineDetailPage() {
           disabled={refreshing}
         >
           <RefreshCcw className="mr-2 size-4" />
-          {refreshing ? "Refreshing..." : "Refresh"}
+          {refreshing ? "Refreshing..." : "Atualizar"}
         </Button>
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">
         <Card className="rounded-[28px] shadow-sm">
           <CardHeader>
-            <CardTitle>Machine overview</CardTitle>
+            <CardTitle>Visão geral da máquina</CardTitle>
             <CardDescription>
-              Workspace-scoped daemon status and last heartbeat information.
+              Estatuto do demônio no espaço de trabalho e última informação
+              sobre batimentos cardíacos.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -197,13 +200,16 @@ export default function RemoteAgentMachineDetailPage() {
                   </Badge>
                 </div>
                 <div className="grid gap-3 rounded-[24px] border border-border/70 p-4 text-sm text-muted-foreground">
-                  <div>Machine ID: {detail.machine.id}</div>
+                  <div>Identificação da máquina: {detail.machine.id}</div>
                   <div>
-                    Last seen: {formatDateTime(detail.machine.lastSeenAt)}
+                    Última vez visto:{" "}
+                    {formatDateTime(detail.machine.lastSeenAt)}
                   </div>
-                  <div>Created: {formatDateTime(detail.machine.createdAt)}</div>
-                  <div>Updated: {formatDateTime(detail.machine.updatedAt)}</div>
-                  <div>Bindings: {detail.bindings.length}</div>
+                  <div>Criado: {formatDateTime(detail.machine.createdAt)}</div>
+                  <div>
+                    Atualizado: {formatDateTime(detail.machine.updatedAt)}
+                  </div>
+                  <div>Posições de ligação: {detail.bindings.length}</div>
                 </div>
               </>
             )}
@@ -212,9 +218,9 @@ export default function RemoteAgentMachineDetailPage() {
 
         <Card className="rounded-[28px] shadow-sm">
           <CardHeader>
-            <CardTitle>Runtime catalog</CardTitle>
+            <CardTitle>Catálogo de tempo de execução</CardTitle>
             <CardDescription>
-              What the daemon most recently detected on this machine.
+              O que o demônio detectou mais recentemente nesta máquina.
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-3">
@@ -239,7 +245,8 @@ export default function RemoteAgentMachineDetailPage() {
                         {runtimeLabel(entry.runtimeKind)}
                       </div>
                       <div className="text-sm text-muted-foreground">
-                        {entry.executablePath || "No executable path reported"}
+                        {entry.executablePath ||
+                          "Nenhum caminho executável notificado"}
                       </div>
                     </div>
                     <Badge variant={runtimeVariant(entry.status)}>
@@ -247,18 +254,19 @@ export default function RemoteAgentMachineDetailPage() {
                     </Badge>
                   </div>
                   <div className="mt-3 grid gap-2 text-sm text-muted-foreground">
-                    <div>Version: {entry.version || "Unknown"}</div>
-                    <div>Last seen: {formatDateTime(entry.lastSeenAt)}</div>
+                    <div>Versão: {entry.version || "Desconhecido"}</div>
+                    <div>
+                      Última vez visto: {formatDateTime(entry.lastSeenAt)}
+                    </div>
                     {entry.lastError ? (
-                      <div>Error: {entry.lastError}</div>
+                      <div>Erro: {entry.lastError}</div>
                     ) : null}
                   </div>
                 </div>
               ))
             ) : (
               <div className="rounded-[24px] border border-dashed border-border px-4 py-10 text-center text-sm text-muted-foreground">
-                No runtime catalog received yet. Start the daemon once to
-                populate this.
+                Ainda não recebemos o catálogo de tempo de execução.
               </div>
             )}
           </CardContent>
@@ -267,9 +275,9 @@ export default function RemoteAgentMachineDetailPage() {
 
       <Card className="rounded-[28px] shadow-sm">
         <CardHeader>
-          <CardTitle>Bound agents</CardTitle>
+          <CardTitle>Agentes vinculados</CardTitle>
           <CardDescription>
-            Active RemoteAgents currently attached to this machine.
+            Agentes remotos ativos atualmente ligados a esta máquina.
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
@@ -318,30 +326,34 @@ export default function RemoteAgentMachineDetailPage() {
                       {sessionStateLabel(binding.runtimeSummary.state)}
                     </Badge>
                     <Badge variant="outline">
-                      {binding.runtimeSummary.unreadDeliveryCount} unread
+                      {binding.runtimeSummary.unreadDeliveryCount} sem leitura
                     </Badge>
                     <Badge variant="outline">
-                      {binding.runtimeSummary.pendingConversationCount} pending
-                      conversations
+                      {binding.runtimeSummary.pendingConversationCount}{" "}
+                      Conversações pendentes
                     </Badge>
                   </div>
                 ) : null}
                 <div className="mt-3 grid gap-2 text-sm text-muted-foreground">
                   <div>
-                    Runtime path: {binding.runtimePath || "Default detection"}
+                    Caminho de execução:{" "}
+                    {binding.runtimePath || "Detecção por defeito"}
                   </div>
                   <div>
-                    Local root: {binding.localRootPath || "Not configured"}
+                    Raiz local: {binding.localRootPath || "Não configurado"}
                   </div>
                   {binding.runtimeSummary?.sessionId ? (
-                    <div>Session ID: {binding.runtimeSummary.sessionId}</div>
+                    <div>
+                      Identificação da sessão:{" "}
+                      {binding.runtimeSummary.sessionId}
+                    </div>
                   ) : null}
                   {binding.runtimeSummary?.statusText ? (
                     <div>Status: {binding.runtimeSummary.statusText}</div>
                   ) : null}
                   {binding.runtimeSummary?.capabilities ? (
                     <div>
-                      Capabilities:{" "}
+                      Capacidades:{" "}
                       {[
                         binding.runtimeSummary.capabilities
                           .supportsRequestUserInput
@@ -363,18 +375,18 @@ export default function RemoteAgentMachineDetailPage() {
                           : null,
                       ]
                         .filter(Boolean)
-                        .join(", ") || "none reported"}
+                        .join(", ") || "Nenhum relatório"}
                     </div>
                   ) : null}
                   {binding.runtimeSummary?.lastError ? (
-                    <div>Error: {binding.runtimeSummary.lastError}</div>
+                    <div>Erro: {binding.runtimeSummary.lastError}</div>
                   ) : null}
                 </div>
               </Link>
             ))
           ) : (
             <div className="rounded-[24px] border border-dashed border-border px-4 py-10 text-center text-sm text-muted-foreground">
-              Nothing is bound to this machine yet.
+              Ainda nada está ligado a esta máquina.
             </div>
           )}
         </CardContent>

@@ -52,14 +52,16 @@ interface ModelItemDialogProps {
 const SERVER_TOOLS = [
   {
     key: MODEL_SERVER_TOOL.WEB_SEARCH,
-    label: "Web Search",
-    description: "Allow the model to search the web for real-time information",
+    label: "Pesquisa na web",
+    description:
+      "Permitir que o modelo busque na web por informações em tempo real",
     icon: Globe,
   },
   {
     key: MODEL_SERVER_TOOL.WEB_FETCH,
-    label: "Web Fetch",
-    description: "Allow the model to fetch and read full web page content",
+    label: "Leitura de páginas web",
+    description:
+      "Permitir que o modelo obtenha e leia o conteúdo completo da página web",
     icon: FileText,
   },
 ] as const
@@ -67,26 +69,26 @@ const SERVER_TOOLS = [
 const MULTIMODAL_TYPES = [
   {
     key: "image",
-    label: "Images",
-    description: "Send images (JPEG, PNG, GIF, WebP) to the model",
+    label: "Imagens",
+    description: "Enviar imagens (JPEG, PNG, GIF, WebP) para o modelo",
     icon: Image,
   },
   {
     key: "audio",
-    label: "Audio",
-    description: "Send audio files (MP3, WAV, etc.) to the model",
+    label: "Áudio",
+    description: "Enviar arquivos de áudio (MP3, WAV, etc.) para o modelo",
     icon: Mic,
   },
   {
     key: "video",
-    label: "Video",
-    description: "Send video files to the model",
+    label: "Vídeo",
+    description: "Enviar arquivos de vídeo para o modelo",
     icon: Video,
   },
   {
     key: "document",
-    label: "Documents",
-    description: "Send PDF and document files to the model",
+    label: "Documentos",
+    description: "Enviar arquivos PDF e documentos para o modelo",
     icon: FileIcon,
   },
 ]
@@ -95,7 +97,7 @@ const VENDOR_OPTIONS = listModelVendorDefinitions()
 const DEFAULT_VENDOR = VENDOR_OPTIONS[0]?.vendor || "anthropic"
 const API_STYLE_OPTIONS = [
   { value: MODEL_API_STYLE.CHAT, label: "Chat Completions" },
-  { value: MODEL_API_STYLE.RESPONSES, label: "Responses API" },
+  { value: MODEL_API_STYLE.RESPONSES, label: "API Responses" },
 ] as const
 
 export default function ModelItemDialog({
@@ -138,10 +140,10 @@ export default function ModelItemDialog({
         typeof parsed !== "object" ||
         Array.isArray(parsed)
       )
-        return "Provider options must be a JSON object."
+        return "As opções de fornecedor devem ser um objeto JSON."
       return ""
     } catch {
-      return "Provider options must be valid JSON."
+      return "As opções de fornecedor devem ser JSON válidas."
     }
   })()
   const modelDatalistId = `model-options-${vendor}`.replace(
@@ -323,28 +325,30 @@ export default function ModelItemDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="border-gray-200 bg-white ring-1 ring-gray-200 sm:max-w-lg dark:border-white/10 dark:bg-gray-900 dark:ring-white/10">
         <DialogHeader>
-          <DialogTitle>{item ? "Edit Model" : "Add Model"}</DialogTitle>
+          <DialogTitle>
+            {item ? "Modificar Modelo" : "Adicionar Modelo"}
+          </DialogTitle>
           <DialogDescription>
             {item
-              ? "Update model configuration (creates new config version)"
-              : "Add a new model to this group"}
+              ? "Atualizar configuração do modelo (cria uma nova versão de configuração)"
+              : "Adicionar um novo modelo a este grupo"}
           </DialogDescription>
         </DialogHeader>
 
         <div className="max-h-[60vh] space-y-4 overflow-y-auto py-2">
           <div className="space-y-2">
-            <Label>Display Name</Label>
+            <Label>Nome de exibição</Label>
             <Input
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
-              placeholder="e.g. Claude Sonnet"
+              placeholder="Por exemplo, Claude Sonnet"
               className="border-gray-200 bg-gray-50 focus:border-blue-500/40 dark:border-white/10 dark:bg-white/5"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Vendor</Label>
+              <Label>Vendedor</Label>
               <select
                 value={vendor}
                 onChange={(e) => {
@@ -364,7 +368,7 @@ export default function ModelItemDialog({
               </select>
             </div>
             <div className="space-y-2">
-              <Label>Provider Kind</Label>
+              <Label>Fornecedor de bondade</Label>
               <Input
                 value={providerKind}
                 readOnly
@@ -375,7 +379,7 @@ export default function ModelItemDialog({
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Model Name</Label>
+              <Label>Nome do modelo</Label>
               <Input
                 value={modelName}
                 onChange={(e) => setModelName(e.target.value)}
@@ -385,7 +389,7 @@ export default function ModelItemDialog({
               />
               {knownModels.length > 0 ? (
                 <p className="text-xs text-muted-foreground">
-                  Suggested models:{" "}
+                  Modelos sugeridos:{" "}
                   {knownModels
                     .slice(0, 6)
                     .map((model) => model.modelName)
@@ -409,18 +413,20 @@ export default function ModelItemDialog({
           </div>
 
           <div className="space-y-2">
-            <Label>API Key</Label>
+            <Label>Chave de API</Label>
             <Input
               value={apiKey}
               onChange={(e) => setApiKey(e.target.value)}
               type="password"
-              placeholder={item ? "(leave blank to keep current)" : "sk-..."}
+              placeholder={
+                item ? "(deixe em branco para manter-se atual)" : "sk-..."
+              }
               className="border-gray-200 bg-gray-50 focus:border-blue-500/40 dark:border-white/10 dark:bg-white/5"
             />
           </div>
 
           <div className="space-y-2">
-            <Label>Base URL</Label>
+            <Label>URL de base</Label>
             <Input
               value={baseUrl}
               onChange={(e) => setBaseUrl(e.target.value)}
@@ -433,7 +439,7 @@ export default function ModelItemDialog({
 
           <div className="grid grid-cols-3 gap-4">
             <div className="space-y-2">
-              <Label>Max Output Tokens</Label>
+              <Label>Tokens de saída máxima</Label>
               <Input
                 value={maxOutputTokens}
                 onChange={(e) => setMaxOutputTokens(e.target.value)}
@@ -443,12 +449,12 @@ export default function ModelItemDialog({
               />
               {maxTokensLimit ? (
                 <p className="text-xs text-muted-foreground">
-                  This model supports up to {maxTokensLimit} output tokens.
+                  Este modelo suporta até {maxTokensLimit} Tokens de saída.
                 </p>
               ) : null}
             </div>
             <div className="space-y-2">
-              <Label>Priority</Label>
+              <Label>Prioridade</Label>
               <Input
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
@@ -456,11 +462,11 @@ export default function ModelItemDialog({
                 className="border-gray-200 bg-gray-50 focus:border-blue-500/40 dark:border-white/10 dark:bg-white/5"
               />
               <p className="text-xs text-muted-foreground">
-                Lower = higher priority
+                Baixo = maior prioridade
               </p>
             </div>
             <div className="space-y-2">
-              <Label>Weight</Label>
+              <Label>Peso</Label>
               <Input
                 value={weight}
                 onChange={(e) => setWeight(e.target.value)}
@@ -475,7 +481,7 @@ export default function ModelItemDialog({
           {/* API Style (OpenAI providerKind only) */}
           {providerKind === "openai" ? (
             <div className="space-y-2 pt-1">
-              <Label className="text-sm">API Style</Label>
+              <Label className="text-sm">Estilo de API</Label>
               <select
                 value={apiStyle}
                 onChange={(e) =>
@@ -494,7 +500,8 @@ export default function ModelItemDialog({
                 ))}
               </select>
               <p className="text-xs text-muted-foreground/60">
-                Wire format used when calling this OpenAI-style endpoint.
+                O formato de fio utilizado ao ligar este endpoint de estilo
+                OpenAI.
               </p>
             </div>
           ) : null}
@@ -502,7 +509,7 @@ export default function ModelItemDialog({
           {/* Server Tools */}
           {vendorSupportsServerTools(vendor) ? (
             <div className="space-y-3 pt-1">
-              <Label className="text-sm">Server Tools</Label>
+              <Label className="text-sm">Ferramentas de servidor</Label>
               <div className="space-y-2">
                 {SERVER_TOOLS.map((tool) => {
                   const Icon = tool.icon
@@ -540,7 +547,7 @@ export default function ModelItemDialog({
                           </span>
                           {checked ? (
                             <span className="rounded-full border border-blue-500/20 bg-blue-500/10 px-1.5 py-0.5 text-[10px] text-blue-400">
-                              Enabled
+                              Ativado
                             </span>
                           ) : null}
                         </div>
@@ -576,15 +583,15 @@ export default function ModelItemDialog({
                 })}
               </div>
               <p className="text-xs text-muted-foreground/60">
-                These tools run on the selected vendor&apos;s servers when
-                supported.
+                Estas ferramentas são executadas nos servidores do fornecedor
+                selecionado quando suportadas.
               </p>
             </div>
           ) : null}
 
           {/* Multimodal Capabilities */}
           <div className="space-y-3 pt-1">
-            <Label className="text-sm">Multimodal Capabilities</Label>
+            <Label className="text-sm">Capacidades multimodal</Label>
             <div className="space-y-2">
               {MULTIMODAL_TYPES.map((type) => {
                 const Icon = type.icon
@@ -622,7 +629,7 @@ export default function ModelItemDialog({
                         </span>
                         {checked ? (
                           <span className="rounded-full border border-violet-500/20 bg-violet-500/10 px-1.5 py-0.5 text-[10px] text-violet-400">
-                            Enabled
+                            Ativado
                           </span>
                         ) : null}
                       </div>
@@ -658,9 +665,8 @@ export default function ModelItemDialog({
               })}
             </div>
             <p className="text-xs text-muted-foreground/60">
-              Enable multimodal input types that this model supports.
-              Attachments of unsupported types will be sent as text
-              descriptions.
+              Ative os tipos de conteúdo que o modelo aceita. Anexos
+              incompatíveis serão enviados como descrições em texto.
             </p>
           </div>
 
@@ -675,10 +681,11 @@ export default function ModelItemDialog({
               />
               <div className="min-w-0 flex-1">
                 <span className="text-sm font-medium text-foreground">
-                  Cross-turn tool history
+                  História das ferramentas de rotação cruzada
                 </span>
                 <p className="mt-0.5 text-xs text-muted-foreground/80">
-                  Replay prior tool calls/results across turns for this model.
+                  Reproduzir as chamadas/resultados anteriores da ferramenta em
+                  curvas para este modelo.
                 </p>
               </div>
             </label>
@@ -686,20 +693,23 @@ export default function ModelItemDialog({
 
           {/* Advanced: provider options */}
           <div className="space-y-2 pt-1">
-            <Label className="text-sm">Advanced Provider Options (JSON)</Label>
+            <Label className="text-sm">
+              Opções avançadas de fornecedor (JSON)
+            </Label>
             <textarea
               value={providerOptionsText}
               onChange={(e) => setProviderOptionsText(e.target.value)}
               rows={4}
               spellCheck={false}
-              placeholder='{ "reasoning_effort": "high" }'
+              placeholder='"Alto"'
               className="w-full rounded-md border border-gray-200 bg-gray-50 px-3 py-2 font-mono text-xs text-foreground outline-none focus:border-blue-500/40 dark:border-white/10 dark:bg-white/5"
             />
             {providerOptionsError ? (
               <p className="text-xs text-red-500">{providerOptionsError}</p>
             ) : (
               <p className="text-xs text-muted-foreground/60">
-                Opaque, vendor-specific options passed through to the provider.
+                Opções opacas e específicas do fornecedor passadas para o
+                fornecedor.
               </p>
             )}
           </div>
@@ -711,14 +721,14 @@ export default function ModelItemDialog({
             onClick={() => onOpenChange(false)}
             className="border-gray-200 dark:border-white/10"
           >
-            Cancel
+            Cancelar
           </Button>
           <Button
             onClick={handleSave}
             disabled={saving || !isValid}
             className="bg-primary hover:bg-primary/80"
           >
-            {saving ? "Saving..." : item ? "Update" : "Add Model"}
+            {saving ? "Saving..." : item ? "Atualização" : "Adicionar Modelo"}
           </Button>
         </DialogFooter>
       </DialogContent>

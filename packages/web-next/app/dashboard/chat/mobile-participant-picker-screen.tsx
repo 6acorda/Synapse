@@ -59,7 +59,7 @@ export function MobileParticipantPickerScreen({
   initialSearch = "",
   selectionMode = "single",
   selectionBehavior = "confirm",
-  searchPlaceholder = "Search participants",
+  searchPlaceholder = "Pesquisar participantes",
   confirmLabel,
   confirmPendingLabel,
   onBack,
@@ -235,8 +235,8 @@ export function MobileParticipantPickerScreen({
                 <AtSign className="size-5" />
               </div>
               {deferredSearch.trim()
-                ? "No participants matched your search."
-                : "No mentionable participants are available in this conversation."}
+                ? "Nenhum participante correspondido à sua pesquisa."
+                : "Nenhum participante mencionável está disponível nesta conversa."}
             </div>
           ) : null}
         </div>

@@ -16,27 +16,29 @@ import { cn } from "@/lib/utils"
 import { MobileSection, MobileSectionHeader } from "./mobile-landing-primitives"
 
 const tabs = [
-  { id: "env", icon: UsersRound, label: "环境" },
-  { id: "roles", icon: LockKeyhole, label: "权限" },
-  { id: "audit", icon: ScrollText, label: "审计" },
+  { id: "env", icon: UsersRound, label: "Ambiente" },
+  { id: "roles", icon: LockKeyhole, label: "Permissões" },
+  { id: "audit", icon: ScrollText, label: "Auditoria" },
 ] as const
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
 const roleRows = [
   {
-    role: "平台管理员",
-    summary: "管理成员、模型组与平台配置",
+    role: "Administrador de plataforma",
+    summary:
+      "Gerenciar membros, grupos de modelos e configurações da plataforma",
     tone: "bg-slate-950 text-white",
   },
   {
-    role: "工作区管理员",
-    summary: "安装插件、分配角色、配置资源",
+    role: "Administrador de espaço de trabalho",
+    summary: "Instalar plugins, atribuir papéis e configurar recursos",
     tone: "bg-sky-100 text-sky-950",
   },
   {
-    role: "成员",
-    summary: "发起任务、查看结果、使用授权能力",
+    role: "Membros",
+    summary:
+      "Iniciar tarefas, visualizar resultados e usar capacidades autorizadas",
     tone: "bg-slate-100 text-slate-700",
   },
 ] as const
@@ -44,18 +46,19 @@ const roleRows = [
 const auditItems = [
   {
     time: "09:42",
-    action: "Browser Operator 装入团队环境",
-    detail: "由工作区管理员发起",
+    action: "Operador do Navegador: instalar ambiente da equipe",
+    detail: "Iniciado pelo administrador do workspace",
   },
   {
     time: "09:45",
-    action: "Risk Analyst 获得 SQL Access",
-    detail: "权限范围限制为只读查询",
+    action: "Analista de Riscos: obter acesso ao SQL",
+    detail: "O escopo de permissão é limitado a consultas apenas leitura",
   },
   {
     time: "09:52",
-    action: "凌晨巡检触发并写入共享记忆",
-    detail: "事件链路完整记录",
+    action:
+      "Tarefa de inspeção noturna acionada e escrita na memória compartilhada",
+    detail: "O fluxo de eventos está completamente registrado",
   },
 ] as const
 
@@ -68,8 +71,8 @@ export function MobileLandingGovernance() {
       className="bg-[linear-gradient(180deg,rgba(247,250,255,0.55),rgba(255,255,255,0.96))]"
     >
       <MobileSectionHeader
-        title="管理数字团队，像管理真实团队一样清楚"
-        subtitle="个人 / 团队并行 · 权限可见 · 关键动作可追溯"
+        title="Gerencie sua equipe digital com clareza, como geriria uma equipe real"
+        subtitle="Pessoal e equipe em paralelo · Permissões visíveis · Ações críticas rastreáveis"
       />
 
       <div className="mx-auto mt-7 flex max-w-md rounded-full border border-white/72 bg-white/72 p-1 backdrop-blur">
@@ -118,15 +121,19 @@ export function MobileLandingGovernance() {
                   </div>
                   <div>
                     <div className="text-[13px] font-semibold text-slate-950">
-                      个人环境
+                      Ambiente pessoal
                     </div>
                     <div className="text-[11px] text-slate-500">
-                      给自己配工具，也可以共享
+                      Configure ferramentas para si mesmo ou compartilhe-as
                     </div>
                   </div>
                 </div>
                 <div className="mt-3 flex flex-wrap gap-1.5">
-                  {["个人工具", "个人记忆", "本地设备"].map((label) => (
+                  {[
+                    "Ferramentas pessoais",
+                    "Memória pessoal",
+                    "Dispositivo local",
+                  ].map((label) => (
                     <span
                       key={label}
                       className="rounded-full border border-slate-200 bg-white px-2 py-1 text-[11px] text-slate-600"
@@ -158,15 +165,20 @@ export function MobileLandingGovernance() {
                   </div>
                   <div>
                     <div className="text-[13px] font-semibold text-slate-950">
-                      团队环境
+                      Ambiente de equipe
                     </div>
                     <div className="text-[11px] text-slate-500">
-                      统一配置公共能力，供多人复用
+                      Configuração unificada de capacidades públicas para
+                      reutilização por múltiplos usuários
                     </div>
                   </div>
                 </div>
                 <div className="mt-3 flex flex-wrap gap-1.5">
-                  {["团队工具", "共享角色", "统一权限"].map((label) => (
+                  {[
+                    "Ferramentas da equipe",
+                    "Papéis compartilhados",
+                    "Permissões unificadas",
+                  ].map((label) => (
                     <span
                       key={label}
                       className="rounded-full border border-sky-200/70 bg-white px-2 py-1 text-[11px] text-slate-600"
@@ -208,7 +220,7 @@ export function MobileLandingGovernance() {
                     <span
                       className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] leading-none ${row.tone}`}
                     >
-                      生效中
+                      Em execução
                     </span>
                   </div>
                 </m.div>

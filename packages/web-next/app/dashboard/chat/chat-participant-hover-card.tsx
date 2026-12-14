@@ -46,20 +46,20 @@ function getCompactNote(
   }
   if (member.participantType === CONVERSATION_PARTICIPANT_TYPE.EXTERNAL) {
     if (member.linkedWorkspaceMemberName) {
-      return `Linked to ${member.linkedWorkspaceMemberName}`
+      return `Vinculado a ${member.linkedWorkspaceMemberName}`
     }
     if (member.externalUserKey) {
       return member.externalUserKey
     }
-    return "No workspace link"
+    return "Sem link de espaço de trabalho"
   }
   if (member.transportKind) {
-    return `Reachable via ${formatTransportKindLabel(
+    return `Disponível via ${formatTransportKindLabel(
       member.transportKind,
       metadata
     )}`
   }
-  return "Workspace user"
+  return "Usuário do espaço de trabalho"
 }
 
 interface ChatParticipantHoverCardProps {
@@ -146,7 +146,7 @@ export default function ChatParticipantHoverCard({
           </div>
 
           <div className="rounded-2xl border border-border/70 bg-muted/20 p-3">
-            <CompactDetail label="Info" value={compactNote} />
+            <CompactDetail label="Informações" value={compactNote} />
             {member.participantType ===
               CONVERSATION_PARTICIPANT_TYPE.EXTERNAL &&
             member.externalUserKey ? (
@@ -165,7 +165,7 @@ export default function ChatParticipantHoverCard({
                 className="rounded-full"
                 onClick={() => router.push(contactHref)}
               >
-                Open in contacts
+                Abrir nos contatos
                 <ArrowUpRight data-icon="inline-end" />
               </Button>
             </div>

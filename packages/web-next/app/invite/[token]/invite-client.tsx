@@ -30,7 +30,9 @@ export default function InviteClient({ token }: { token: string }) {
     api
       .getInviteInfo(token)
       .then((data) => setInvite(data))
-      .catch((err: any) => setError(err.message || "Invalid or expired invite"))
+      .catch((err: any) =>
+        setError(err.message || "Convite inválido ou expirado")
+      )
       .finally(() => setLoadingInvite(false))
   }, [token])
 
@@ -44,7 +46,7 @@ export default function InviteClient({ token }: { token: string }) {
         router.push("/dashboard")
       }
     } catch (err: any) {
-      setError(err.message || "Failed to join workspace")
+      setError(err.message || "Não conseguiu aderir ao espaço de trabalho")
     } finally {
       setJoining(false)
     }
@@ -70,21 +72,21 @@ export default function InviteClient({ token }: { token: string }) {
 
           {loadingInvite ? (
             <>
-              <CardTitle>Loading invite...</CardTitle>
+              <CardTitle>Carregando convite...</CardTitle>
               <CardDescription>
                 <span className="mt-2 inline-block h-4 w-4 animate-spin rounded-full border-2 border-primary border-t-transparent" />
               </CardDescription>
             </>
           ) : error && !invite ? (
             <>
-              <CardTitle>Invalid Invite</CardTitle>
+              <CardTitle>Convite inválido</CardTitle>
               <CardDescription>{error}</CardDescription>
             </>
           ) : invite ? (
             <>
-              <CardTitle>Join {invite.workspaceName}</CardTitle>
+              <CardTitle>Junte-se {invite.workspaceName}</CardTitle>
               <CardDescription>
-                You&apos;ve been invited to join as{" "}
+                Você foi convidado a juntar-se como{" "}
                 <span className="font-medium text-foreground">
                   {invite.trustLevel}
                 </span>
@@ -103,13 +105,13 @@ export default function InviteClient({ token }: { token: string }) {
           {loadingInvite ? null : !invite ? (
             <div className="text-center">
               <Button asChild variant="outline">
-                <Link href="/login">Go to Login</Link>
+                <Link href="/login">Vá para o login</Link>
               </Button>
             </div>
           ) : user ? (
             <div className="space-y-3">
               <p className="text-center text-sm text-muted-foreground">
-                Signed in as{" "}
+                Assinado como{" "}
                 <span className="font-medium text-foreground">{user.name}</span>
               </p>
               <Button
@@ -117,19 +119,19 @@ export default function InviteClient({ token }: { token: string }) {
                 disabled={joining}
                 className="w-full"
               >
-                {joining ? "Joining..." : `Join ${invite.workspaceName}`}
+                {joining ? "Joining..." : `Junte-se a ${invite.workspaceName}`}
               </Button>
             </div>
           ) : (
             <div className="space-y-3">
               <Button asChild className="w-full">
                 <Link href={`/login?redirect=${encodedRedirect}`}>
-                  Sign in to join
+                  Inscrever-se para participar
                 </Link>
               </Button>
               <Button asChild variant="outline" className="w-full">
                 <Link href={`/register?redirect=${encodedRedirect}`}>
-                  Create account
+                  Criar uma conta
                 </Link>
               </Button>
             </div>

@@ -94,7 +94,9 @@ export default function HomeTabScreen() {
       setError(null)
     } catch (nextError) {
       setError(
-        nextError instanceof Error ? nextError.message : "加载首页失败。"
+        nextError instanceof Error
+          ? nextError.message
+          : "Falha ao carregar a página inicial."
       )
     } finally {
       setLoading(false)
@@ -116,7 +118,9 @@ export default function HomeTabScreen() {
     const trimmed = content.trim()
     if (!workspaceId || !selectedActor || !trimmed) return
     if (status !== "ready" || !clientInstanceId) {
-      setError("聊天连接尚未完成，请稍后再试。")
+      setError(
+        "A conexão da conversa ainda não foi concluída, tente novamente mais tarde."
+      )
       return
     }
 
@@ -141,7 +145,9 @@ export default function HomeTabScreen() {
       }
     } catch (nextError) {
       setError(
-        nextError instanceof Error ? nextError.message : "创建会话失败。"
+        nextError instanceof Error
+          ? nextError.message
+          : "Falha ao criar conversa."
       )
     } finally {
       setSubmitting(false)
@@ -152,7 +158,7 @@ export default function HomeTabScreen() {
     return (
       <ScreenView>
         <View style={styles.stateWrap}>
-          <LoadingBlock label="正在进入工作区创建流程..." />
+          <LoadingBlock label="Entrando no fluxo de criação do espaço de trabalho..." />
         </View>
       </ScreenView>
     )
@@ -200,12 +206,12 @@ export default function HomeTabScreen() {
         >
           {loading ? (
             <SectionBlock>
-              <LoadingBlock label="正在加载首页..." />
+              <LoadingBlock label="Carregando página inicial..." />
             </SectionBlock>
           ) : (
             <>
               <SectionBlock style={styles.quickComposerBlock}>
-                <SectionTitleRow title="快捷发起" />
+                <SectionTitleRow title="Iniciar rapidamente" />
                 <HomeQuickComposer
                   actor={selectedActor}
                   sending={submitting}
@@ -219,7 +225,7 @@ export default function HomeTabScreen() {
                 />
                 {actors.length === 0 ? (
                   <Text style={styles.emptyHint}>
-                    当前工作区还没有可用角色。
+                    Nenhum papel disponível neste espaço de trabalho.
                   </Text>
                 ) : null}
                 {error ? <Text style={styles.error}>{error}</Text> : null}
@@ -227,10 +233,10 @@ export default function HomeTabScreen() {
 
               <SectionBlock>
                 <SectionTitleRow
-                  title="最近会话"
+                  title="Conversas recentes"
                   action={
                     <Pressable onPress={() => router.replace("/chats")}>
-                      <Text style={styles.linkText}>查看全部</Text>
+                      <Text style={styles.linkText}>Ver tudo</Text>
                     </Pressable>
                   }
                 />
@@ -247,8 +253,8 @@ export default function HomeTabScreen() {
                 ) : (
                   <EmptyState
                     icon="message-square"
-                    title="还没有会话"
-                    description="先通过上面的输入框发起第一条消息。"
+                    title="Nenhuma conversa ainda"
+                    description="Envie a primeira mensagem usando o campo de entrada acima."
                   />
                 )}
               </SectionBlock>

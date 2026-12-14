@@ -17,9 +17,9 @@
       "supportsTablet": false,
       "bundleIdentifier": "com.synapse.mobile",
       "infoPlist": {
-        "NSCameraUsageDescription": "Synapse uses the camera to scan QR codes and capture photos or videos in chat.",
-        "NSMicrophoneUsageDescription": "Synapse uses the microphone to record voice messages and video audio.",
-        "NSPhotoLibraryUsageDescription": "Synapse accesses your photo library so you can send images and videos in chat."
+        "NSCameraUsageDescription": "O Synapse usa a câmera para ler códigos QR e tirar fotos ou gravar vídeos nas conversas.",
+        "NSMicrophoneUsageDescription": "O Synapse usa o microfone para gravar mensagens de voz e o áudio dos vídeos.",
+        "NSPhotoLibraryUsageDescription": "O Synapse acessa sua biblioteca de fotos para que você possa enviar imagens e vídeos nas conversas."
       }
     },
     "android": {
@@ -45,15 +45,15 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow Synapse to use your camera to scan login QR codes and capture media."
+          "cameraPermission": "Permita que o Synapse use a câmera para ler códigos QR de acesso e tirar fotos ou gravar vídeos."
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "Allow Synapse to access your photo library so you can share images and videos.",
-          "cameraPermission": "Allow Synapse to use your camera to capture photos and videos in chat.",
-          "microphonePermission": "Allow Synapse to record audio for voice messages and videos."
+          "photosPermission": "Permita que o Synapse acesse sua biblioteca de fotos para compartilhar imagens e vídeos.",
+          "cameraPermission": "Permita que o Synapse use a câmera para tirar fotos e gravar vídeos nas conversas.",
+          "microphonePermission": "Permita que o Synapse grave áudio para mensagens de voz e vídeos."
         }
       ],
       "expo-audio",

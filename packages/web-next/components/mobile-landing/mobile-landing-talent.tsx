@@ -20,73 +20,74 @@ type Role = {
 const roles: Role[] = [
   {
     name: "Mira",
-    role: "研究侦察员",
+    role: "Investigador",
     initials: "MI",
-    summary: "把模糊问题拆成有依据的研究结论",
+    summary: "Desmonte perguntas vagas em conclusões de pesquisa fundamentadas",
     tone: "bg-sky-100 text-sky-950",
     accent: "from-sky-100/70 via-sky-50/40 to-white",
   },
   {
     name: "Orian",
-    role: "推进协调员",
+    role: "Coordenador de coordenação",
     initials: "OR",
-    summary: "把目标拆成 owner、节点和 blocker",
+    summary: "Divida objetivos em dono, nós e bloqueadores",
     tone: "bg-amber-100 text-amber-950",
     accent: "from-amber-100/70 via-amber-50/40 to-white",
   },
   {
     name: "Lyra",
-    role: "内容主笔",
+    role: "Redator principal",
     initials: "LY",
-    summary: "按你的语气快速起草对外文案",
+    summary: "Rascunhar rapidamente textos externos no seu tom",
     tone: "bg-cyan-100 text-cyan-950",
     accent: "from-cyan-100/70 via-cyan-50/40 to-white",
   },
   {
     name: "Kite",
-    role: "数据分析师",
+    role: "Analista de dados",
     initials: "KI",
-    summary: "把指标波动翻译成可执行判断",
+    summary: "Traduza flutuações de métricas em juízos executáveis",
     tone: "bg-orange-100 text-orange-950",
     accent: "from-orange-100/70 via-orange-50/40 to-white",
   },
   {
     name: "Soren",
-    role: "风险审阅官",
+    role: "Revisor de riscos",
     initials: "SO",
-    summary: "沿你的标准补齐风险和边界提醒",
+    summary: "Completar avisos de risco e limites conforme seus padrões",
     tone: "bg-emerald-100 text-emerald-950",
     accent: "from-emerald-100/70 via-emerald-50/40 to-white",
   },
   {
     name: "Ivy",
-    role: "项目 PMO",
+    role: "PMO do projeto",
     initials: "IV",
-    summary: "跟住状态、延期和责任人",
+    summary: "Monitorar status, prazos e responsáveis",
     tone: "bg-violet-100 text-violet-950",
     accent: "from-violet-100/70 via-violet-50/40 to-white",
   },
   {
     name: "Aria",
-    role: "品牌编辑",
+    role: "Editor de marca",
     initials: "AR",
-    summary: "学会你的品牌语气与表达禁区",
+    summary: "Aprender o tom da sua marca e as áreas proibidas de expressão",
     tone: "bg-rose-100 text-rose-950",
     accent: "from-rose-100/70 via-rose-50/40 to-white",
   },
   {
     name: "Vega",
-    role: "产品分析师",
+    role: "Analista de produto",
     initials: "VE",
-    summary: "从行为信号里找出产品拐点",
+    summary:
+      "Identifique pontos virais do produto a partir de sinais comportamentais",
     tone: "bg-sky-100 text-sky-950",
     accent: "from-sky-100/70 via-sky-50/40 to-white",
   },
   {
     name: "Eden",
-    role: "CEO 助理",
+    role: "Assistente do CEO",
     initials: "ED",
-    summary: "跟住优先级、会议和关键待办",
+    summary: "Acompanhe prioridades, reuniões e tarefas-chave",
     tone: "bg-violet-100 text-violet-950",
     accent: "from-violet-100/70 via-violet-50/40 to-white",
   },
@@ -131,8 +132,8 @@ export function MobileLandingTalent() {
   return (
     <MobileSection id="roles">
       <MobileSectionHeader
-        title="按岗位搭团队，而不是堆一排 Bot"
-        subtitle="研究、写作、运营、客服等角色直接上岗，也支持自定义岗位"
+        title="Monte equipes por função, não empilhando uma fila de Bots"
+        subtitle="Papelagens como pesquisa, escrita, operações ou atendimento ao cliente podem assumir imediatamente, também suporta cargos personalizados"
       />
 
       <div className="relative -mx-5 mt-7">
@@ -183,7 +184,7 @@ export function MobileLandingTalent() {
                   </p>
                   <div className="mt-4 flex items-center justify-between text-[11px] text-slate-500">
                     <span className="rounded-full border border-white/70 bg-white/80 px-2 py-0.5 backdrop-blur">
-                      可加入工作区
+                      Possível adição ao espaço de trabalho
                     </span>
                     <span className="font-medium tracking-wider text-slate-400">
                       0{idx + 1} / 0{roles.length}
@@ -202,7 +203,7 @@ export function MobileLandingTalent() {
             <button
               key={role.name}
               type="button"
-              aria-label={`查看 ${role.name}`}
+              aria-label={`Ver ${role.name}`}
               onClick={() => scrollTo(idx)}
               className={cn(
                 "h-1.5 rounded-full transition-all",

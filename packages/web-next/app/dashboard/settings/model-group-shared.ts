@@ -22,12 +22,12 @@ export const MODEL_GROUP_ROUTING_OPTIONS: Array<{
 }> = [
   {
     value: MODEL_GROUP_ROUTING_STRATEGY.PRIORITY_FAILOVER,
-    label: "Priority Failover",
+    label: "Falha de prioridade",
     desc: "Use highest-priority model, fall back on failure",
   },
   {
     value: MODEL_GROUP_ROUTING_STRATEGY.WEIGHTED_RANDOM,
-    label: "Weighted Random",
+    label: "Peso aleatório",
     desc: "Randomly select by weight distribution",
   },
 ]
@@ -65,19 +65,19 @@ export function getModelGroupScopeMeta(scope: ModelGroupScope) {
   switch (scope) {
     case MODEL_GROUP_OWNER_TYPE.PLATFORM:
       return {
-        label: "Platform",
+        label: "Plataforma",
         icon: Globe2,
         badgeClassName: "bg-blue-500/10 text-blue-400 border-blue-500/20",
       }
     case MODEL_GROUP_OWNER_TYPE.WORKSPACE_MEMBER:
       return {
-        label: "Member",
+        label: "Membro",
         icon: UserRound,
         badgeClassName: "bg-violet-500/10 text-violet-400 border-violet-500/20",
       }
     default:
       return {
-        label: "Workspace",
+        label: "Espaço de trabalho",
         icon: Building2,
         badgeClassName:
           "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",

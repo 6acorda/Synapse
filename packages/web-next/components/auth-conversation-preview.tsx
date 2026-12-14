@@ -109,7 +109,7 @@ export function AuthConversationPreview() {
             Synapse
           </div>
           <h2 className="mt-3 max-w-xs text-3xl font-semibold tracking-tight text-white">
-            One chat. Real work.
+            Uma conversa, trabalho a sério.
           </h2>
         </div>
 
@@ -120,10 +120,10 @@ export function AuthConversationPreview() {
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div>
                   <div className="text-sm font-semibold text-white">
-                    Launch Review
+                    Revisão do lançamento
                   </div>
                   <div className="mt-1 text-[11px] text-slate-300">
-                    One conversation, multiple actors
+                    Uma conversa, vários atores.
                   </div>
                 </div>
                 <AvatarGroup>

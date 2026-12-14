@@ -27,19 +27,19 @@ export function MobilePlusMenu({
   const actions: MobilePlusMenuAction[] = [
     {
       key: "group",
-      label: "发起群聊",
+      label: "Criar grupo",
       icon: "users",
       onPress: onStartGroup,
     },
     {
       key: "friend",
-      label: "添加好友",
+      label: "Adicionar amigos",
       icon: "user-plus",
       onPress: onAddFriend,
     },
     {
       key: "scan",
-      label: "扫一扫",
+      label: "Escanear com a câmera",
       icon: "camera",
       onPress: onScan,
     },
@@ -54,7 +54,7 @@ export function MobilePlusMenu({
     <>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="打开快捷操作"
+        accessibilityLabel="Abrir ações rápidas"
         onPress={() => setOpen(true)}
         style={({ pressed }) => [
           styles.trigger,

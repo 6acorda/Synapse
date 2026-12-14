@@ -5,13 +5,8 @@ import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 import { PLUGIN_BRAND_ICONS } from "@/components/plugin-brand-icons"
 
-export function getLocale(defaultLocale?: string) {
-  if (typeof navigator !== "undefined") {
-    return (
-      navigator.languages?.[0] || navigator.language || defaultLocale || "en"
-    )
-  }
-  return defaultLocale || "en"
+export function getLocale() {
+  return "pt-BR"
 }
 
 export function translate(
@@ -32,10 +27,10 @@ export function translate(
 }
 
 export const attachmentScopeLabels: Record<string, string> = {
-  workspace: "Workspace",
-  conversation: "Conversation",
-  actor: "Actor",
-  workspace_member: "Workspace Member",
+  workspace: "Espaço de trabalho",
+  conversation: "Conversa",
+  actor: "Agente",
+  workspace_member: "Membro do espaço de trabalho",
 }
 
 export const attachmentScopeColors: Record<string, string> = {
@@ -47,8 +42,8 @@ export const attachmentScopeColors: Record<string, string> = {
 }
 
 export const transportLabels: Record<string, string> = {
-  http: "Remote MCP",
-  builtin: "Built-in",
+  http: "MCP remoto",
+  builtin: "Integrado",
   stdio: "Local",
 }
 
@@ -69,7 +64,7 @@ const lifecycleSummaryByScope: Record<string, string> = {
 export function getPluginInstallationTitle(
   _installation: PluginInstallationSummaryShape
 ) {
-  return "Plugin configuration"
+  return "Configuração do plugin"
 }
 
 export function getPluginInstallationDetails(
@@ -127,7 +122,7 @@ export function PluginIcon({
       {verified ? (
         <div className="absolute -right-1 -bottom-1 rounded-full bg-background p-0.5 shadow-sm ring-1 ring-border/80">
           <BadgeCheck className="size-4 fill-sky-500 text-sky-500" />
-          <span className="sr-only">Verified official plugin</span>
+          <span className="sr-only">Plugin oficial verificado</span>
         </div>
       ) : null}
     </div>

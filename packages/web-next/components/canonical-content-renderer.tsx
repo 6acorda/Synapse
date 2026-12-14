@@ -38,7 +38,7 @@ function FilePreview({ file }: { file: FileRefBlock }) {
             </div>
             <div className="text-xs text-muted-foreground">{file.mimeType}</div>
           </div>
-          <Badge variant="outline">image</Badge>
+          <Badge variant="outline">imagem</Badge>
         </div>
       </a>
     )
@@ -65,7 +65,7 @@ function FilePreview({ file }: { file: FileRefBlock }) {
             </div>
             <div className="text-xs text-muted-foreground">{file.mimeType}</div>
           </div>
-          <Badge variant="outline">video</Badge>
+          <Badge variant="outline">Vídeo</Badge>
         </div>
       </div>
     )
@@ -84,7 +84,7 @@ function FilePreview({ file }: { file: FileRefBlock }) {
             </div>
             <div className="text-xs text-muted-foreground">{file.mimeType}</div>
           </div>
-          <Badge variant="outline">audio</Badge>
+          <Badge variant="outline">áudio</Badge>
         </div>
         {fileUrl ? <audio controls src={fileUrl} className="w-full" /> : null}
       </div>
@@ -107,7 +107,7 @@ function FilePreview({ file }: { file: FileRefBlock }) {
         </div>
         <div className="text-xs text-muted-foreground">{file.mimeType}</div>
       </div>
-      <Badge variant="outline">document</Badge>
+      <Badge variant="outline">Documento</Badge>
     </a>
   )
 }
@@ -151,7 +151,9 @@ export function CanonicalContentRenderer({
             className="rounded-3xl border border-border bg-background/70 px-4 py-3 text-sm leading-7 whitespace-pre-wrap text-foreground/85"
           >
             {block.text || (
-              <span className="text-muted-foreground">Empty text block</span>
+              <span className="text-muted-foreground">
+                Bloco de texto vazio
+              </span>
             )}
           </div>
         ) : block.type === "mention" ? (

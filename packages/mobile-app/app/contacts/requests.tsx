@@ -49,7 +49,9 @@ export default function ContactRequestsScreen() {
       setError(null)
     } catch (nextError) {
       setError(
-        nextError instanceof Error ? nextError.message : "申请加载失败。"
+        nextError instanceof Error
+          ? nextError.message
+          : "Falha ao carregar o pedido."
       )
     } finally {
       setLoading(false)
@@ -107,19 +109,19 @@ export default function ContactRequestsScreen() {
         <Pressable onPress={() => router.back()} style={styles.headerButton}>
           <Feather name="chevron-left" size={20} color={theme.colors.text} />
         </Pressable>
-        <Text style={styles.headerTitle}>好友申请</Text>
+        <Text style={styles.headerTitle}>Pedido de amizade</Text>
         <View style={styles.headerSpacer} />
       </View>
 
       {loading ? (
         <SectionBlock>
-          <LoadingBlock label="正在加载申请..." />
+          <LoadingBlock label="Carregando pedidos..." />
         </SectionBlock>
       ) : error ? (
         <SectionBlock>
           <EmptyState
             icon="alert-circle"
-            title="申请加载失败"
+            title="Falha ao carregar os pedidos"
             description={error}
           />
         </SectionBlock>
@@ -127,9 +129,9 @@ export default function ContactRequestsScreen() {
         <>
           <SectionBlock>
             <SectionTitleRow
-              title="待处理好友申请"
+              title="Pedidos de amizade pendentes"
               action={
-                <Text style={styles.countText}>{friendIncoming.length} 条</Text>
+                <Text style={styles.countText}>{friendIncoming.length}</Text>
               }
             />
             {friendIncoming.length > 0 ? (
@@ -146,24 +148,28 @@ export default function ContactRequestsScreen() {
                     />
                     <View style={styles.rowBody}>
                       <Text style={styles.rowTitle}>
-                        {request.requester?.name || "未命名用户"}
+                        {request.requester?.name || "Usuário sem nome"}
                       </Text>
                       <Text style={styles.rowSubtitle}>
                         {request.targetType === CONTACT_TARGET_TYPE.ACTOR
-                          ? `申请添加 Actor：${request.targetActor?.displayName || "未知 Actor"}`
-                          : `申请添加好友 · ${request.requester?.workspace.name || ""}`}
+                          ? `Pedido para adicionar agente: ${request.targetActor?.displayName || "Agente desconhecido"}`
+                          : `Solicitar adicionar amigo · ${request.requester?.workspace.name || ""}`}
                       </Text>
                     </View>
                     <View style={styles.actionColumn}>
                       <Button
-                        label={submittingId === request.id ? "处理中" : "批准"}
+                        label={
+                          submittingId === request.id
+                            ? "Em processamento"
+                            : "Aprovar"
+                        }
                         disabled={submittingId === request.id}
                         onPress={() =>
                           void handleResolveFriend(request.id, "approve")
                         }
                       />
                       <Button
-                        label="拒绝"
+                        label="Rejeitar"
                         variant="ghost"
                         disabled={submittingId === request.id}
                         onPress={() =>
@@ -177,17 +183,17 @@ export default function ContactRequestsScreen() {
             ) : (
               <EmptyState
                 icon="inbox"
-                title="没有待处理好友申请"
-                description="新的好友申请会出现在这里。"
+                title="Nenhum pedido de amizade pendente"
+                description="Novos pedidos de amizade aparecerão aqui."
               />
             )}
           </SectionBlock>
 
           <SectionBlock>
             <SectionTitleRow
-              title="待处理 Actor 访问申请"
+              title="Pedidos de acesso ao Agente pendentes"
               action={
-                <Text style={styles.countText}>{actorIncoming.length} 条</Text>
+                <Text style={styles.countText}>{actorIncoming.length}</Text>
               }
             />
             {actorIncoming.length > 0 ? (
@@ -200,22 +206,27 @@ export default function ContactRequestsScreen() {
                     />
                     <View style={styles.rowBody}>
                       <Text style={styles.rowTitle}>
-                        {request.actor?.displayName || "未知 Actor"}
+                        {request.actor?.displayName || "Agente desconhecido"}
                       </Text>
                       <Text style={styles.rowSubtitle}>
-                        {request.requester?.name || "某位用户"} 想发起私聊
+                        {request.requester?.name || "Um usuário"} Quero iniciar
+                        uma conversa privada
                       </Text>
                     </View>
                     <View style={styles.actionColumn}>
                       <Button
-                        label={submittingId === request.id ? "处理中" : "批准"}
+                        label={
+                          submittingId === request.id
+                            ? "Em processamento"
+                            : "Aprovar"
+                        }
                         disabled={submittingId === request.id}
                         onPress={() =>
                           void handleResolveActorAccess(request.id, "approve")
                         }
                       />
                       <Button
-                        label="拒绝"
+                        label="Rejeitar"
                         variant="ghost"
                         disabled={submittingId === request.id}
                         onPress={() =>
@@ -229,18 +240,18 @@ export default function ContactRequestsScreen() {
             ) : (
               <EmptyState
                 icon="cpu"
-                title="没有待处理 Actor 访问申请"
-                description="当 Actor 需要人工批准时，请求会出现在这里。"
+                title="Nenhum pedido de acesso ao Agente pendente"
+                description="Quando um Agente precisar de aprovação manual, o pedido aparecerá aqui."
               />
             )}
           </SectionBlock>
 
           <SectionBlock>
             <SectionTitleRow
-              title="我发出的申请"
+              title="Meus pedidos enviados"
               action={
                 <Text style={styles.countText}>
-                  {friendOutgoing.length + actorOutgoing.length} 条
+                  {friendOutgoing.length + actorOutgoing.length}
                 </Text>
               }
             />
@@ -250,28 +261,32 @@ export default function ContactRequestsScreen() {
                   <View key={request.id} style={styles.outgoingRow}>
                     <Text style={styles.rowTitle}>
                       {request.targetType === CONTACT_TARGET_TYPE.ACTOR
-                        ? request.targetActor?.displayName || "未知 Actor"
+                        ? request.targetActor?.displayName ||
+                          "Agente desconhecido"
                         : request.targetMember?.name ||
                           request.targetMember?.email ||
-                          "未知成员"}
+                          "Membros desconhecidos"}
                     </Text>
-                    <Pill label="好友申请中" tone="accent" />
+                    <Pill
+                      label="Pedido de amizade em andamento"
+                      tone="accent"
+                    />
                   </View>
                 ))}
                 {actorOutgoing.map((request) => (
                   <View key={request.id} style={styles.outgoingRow}>
                     <Text style={styles.rowTitle}>
-                      {request.actor?.displayName || "未知 Actor"}
+                      {request.actor?.displayName || "Agente desconhecido"}
                     </Text>
-                    <Pill label="访问申请中" tone="accent" />
+                    <Pill label="Pedido de acesso em andamento" tone="accent" />
                   </View>
                 ))}
               </View>
             ) : (
               <EmptyState
                 icon="clock"
-                title="没有待回执的申请"
-                description="你发出的好友申请或 Actor 访问申请会显示在这里。"
+                title="Nenhum pedido pendente para resposta"
+                description="Seus pedidos de amizade ou de acesso ao Actor aparecerão aqui."
               />
             )}
           </SectionBlock>

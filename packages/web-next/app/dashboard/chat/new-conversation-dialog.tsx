@@ -76,11 +76,11 @@ function groupByRole(actors: Actor[]): { role: string; actors: Actor[] }[] {
 function roleLabel(role: string): string {
   switch (role) {
     case "secretary":
-      return "Secretary"
+      return "Secretário"
     case "specialist":
-      return "Specialist"
+      return "Especialista"
     case "manager":
-      return "Manager"
+      return "Gerente"
     default:
       return role.charAt(0).toUpperCase() + role.slice(1)
   }
@@ -201,7 +201,7 @@ export default function NewConversationDialog({
                 <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400" />
                 <input
                   type="text"
-                  placeholder="Search actors..."
+                  placeholder="Pesquisar agentes..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   className="block w-full rounded-md bg-white py-1.5 pr-3 pl-9 text-sm text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-ring dark:bg-white/5 dark:text-white dark:outline-white/10 dark:placeholder:text-gray-500 dark:focus:outline-ring"
@@ -264,7 +264,7 @@ export default function NewConversationDialog({
               ))}
               {filtered.length === 0 ? (
                 <div className="px-5 py-8 text-center text-sm text-gray-400 dark:text-gray-500">
-                  No actors found
+                  Nenhum agente encontrado
                 </div>
               ) : null}
             </div>
@@ -275,12 +275,12 @@ export default function NewConversationDialog({
             {/* Header */}
             <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4 dark:border-white/5">
               <h2 className="text-base font-semibold text-gray-900 dark:text-white">
-                New Conversation
+                Nova Conversa
               </h2>
               <span className="text-sm text-gray-500 dark:text-gray-400">
                 {selectedIds.size > 0
-                  ? `${selectedIds.size} selected`
-                  : "Select actors"}
+                  ? `${selectedIds.size} selecionado`
+                  : "Selecionar agentes"}
               </span>
             </div>
 
@@ -292,7 +292,7 @@ export default function NewConversationDialog({
                     <Bot className="h-8 w-8 text-gray-300 dark:text-gray-600" />
                   </div>
                   <p className="text-sm text-gray-400 dark:text-gray-500">
-                    Select actors from the left
+                    Selecionar agentes da esquerda
                   </p>
                 </div>
               ) : (
@@ -333,7 +333,7 @@ export default function NewConversationDialog({
                 onClick={() => onOpenChange(false)}
                 className="rounded-md"
               >
-                Cancel
+                Cancelar
               </Button>
               <Button
                 type="button"
@@ -341,7 +341,7 @@ export default function NewConversationDialog({
                 disabled={selectedIds.size === 0 || loading}
                 className="rounded-md"
               >
-                Create
+                Criar
               </Button>
             </div>
           </div>

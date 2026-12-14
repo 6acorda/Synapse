@@ -184,13 +184,8 @@ function normalizeSupportedReuseScopes(value: unknown): PluginReuseScope[] {
   return supported.length > 0 ? supported : [...REUSE_SCOPES]
 }
 
-function getLocale(defaultLocale?: string) {
-  if (typeof navigator !== "undefined") {
-    return (
-      navigator.languages?.[0] || navigator.language || defaultLocale || "en"
-    )
-  }
-  return defaultLocale || "en"
+function getLocale() {
+  return "pt-BR"
 }
 
 function translate(
@@ -381,9 +376,9 @@ function deriveInstallFlow(
           {
             id: "configure",
             kind: PLUGIN_INSTALL_STEP_KIND.FORM,
-            titleI18n: { [locale]: "Configure plugin" },
+            titleI18n: { [locale]: "Configurar plugin" },
             descriptionI18n: {
-              [locale]: "Provide the required configuration for this plugin.",
+              [locale]: "Preencha as configurações obrigatórias deste plugin.",
             },
             scope: PLUGIN_INSTALL_STEP_SCOPE.PLUGIN,
             fields: configFields.map((field) => field.key),
@@ -399,8 +394,10 @@ function deriveInstallFlow(
     {
       id: "reuse-scope",
       kind: PLUGIN_INSTALL_STEP_KIND.REUSE_SCOPE,
-      titleI18n: { [locale]: "Choose lifecycle" },
-      descriptionI18n: { [locale]: "Decide how runtimes are reused." },
+      titleI18n: { [locale]: "Escolher o ciclo de vida" },
+      descriptionI18n: {
+        [locale]: "Defina como os ambientes de execução serão reutilizados.",
+      },
       scope: PLUGIN_INSTALL_STEP_SCOPE.PLUGIN,
       fields: [],
     },
@@ -481,12 +478,12 @@ function getAuthPendingMessage(authState: AuthFieldState) {
     return metadata.description
   }
   if (authState.phase === PLUGIN_AUTH_SESSION_PHASE.PENDING_CONFIRM) {
-    return "Authorization scanned. Confirm it in the provider app."
+    return "Código escaneado. Confirme a autorização no app do provedor."
   }
   if (authState.challenge?.kind === PLUGIN_AUTH_CHALLENGE_KIND.QR_CODE) {
-    return "Scan the QR code to authorize this account."
+    return "Escaneie o código QR para autorizar esta conta."
   }
-  return "Waiting for authorization..."
+  return "Aguardando autorização…"
 }
 
 function AuthQrCodeImage({ value, label }: { value: string; label: string }) {
@@ -522,7 +519,7 @@ function AuthQrCodeImage({ value, label }: { value: string; label: string }) {
   if (!imageUrl) {
     return (
       <div className="flex h-40 w-40 items-center justify-center rounded-md border border-gray-200 bg-white p-2 text-xs text-muted-foreground dark:border-white/10">
-        Generating QR code...
+        Gerenar código QR...
       </div>
     )
   }
@@ -531,7 +528,7 @@ function AuthQrCodeImage({ value, label }: { value: string; label: string }) {
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={imageUrl}
-      alt={`${label} QR code`}
+      alt={`Código QR ${label}`}
       className="h-40 w-40 rounded-md border border-gray-200 bg-white object-contain p-2 dark:border-white/10"
       loading="lazy"
       decoding="async"
@@ -617,15 +614,12 @@ export default function InstallDialog({
   lifecyclePreviewScopeType,
   defaultLifecycleScope,
   createDefaultWorkspaceAccess = false,
-  closeLabel = "Cancel",
+  closeLabel = "Cancelar",
 }: Props) {
   const { workspaceId } = useWorkspace()
   const { installPlugin, updateInstallation } = usePluginStore()
 
-  const locale = useMemo(
-    () => getLocale(plugin.defaultLocale),
-    [plugin.defaultLocale]
-  )
+  const locale = getLocale()
   const integrationProvider = useMemo(
     () => getIntegrationProvider(plugin),
     [plugin]
@@ -714,10 +708,13 @@ export default function InstallDialog({
         kind: PLUGIN_INSTALL_STEP_KIND.INTEGRATION_EVENTS,
         titleI18n: {
           en: `Create ${integrationProvider === "github" ? "GitHub" : "GitLab"} Event Sources`,
+          "pt-BR": `Criar fontes de eventos do ${integrationProvider === "github" ? "GitHub" : "GitLab"}`,
           "zh-CN": `创建 ${integrationProvider === "github" ? "GitHub" : "GitLab"} 事件源`,
         },
         descriptionI18n: {
           en: "Optionally create durable automation event sources backed by the platform webhook API.",
+          "pt-BR":
+            "Crie fontes de eventos de automação opcionais pela API de webhooks da plataforma.",
           "zh-CN": "按需创建通过平台官方 webhook API 接入的自动化事件源。",
         },
         scope: PLUGIN_INSTALL_STEP_SCOPE.PLUGIN,
@@ -734,10 +731,10 @@ export default function InstallDialog({
       {
         id: "access",
         kind: "access",
-        titleI18n: { [locale]: "Access" },
+        titleI18n: { [locale]: "Acesso" },
         descriptionI18n: {
           [locale]:
-            "Grant this installation to the users, actors, and conversations that should be able to use it.",
+            "Conceda acesso a esta instalação aos usuários, agentes e conversas que poderão usá-la.",
         },
         scope: PLUGIN_INSTALL_STEP_SCOPE.PLUGIN,
         fields: [],
@@ -1224,7 +1221,7 @@ export default function InstallDialog({
     }
 
     if (!currentInstallation?.id) {
-      toast.error("Save the installation before creating event sources.")
+      toast.error("Salvar a instalação antes de criar fontes de eventos.")
       return
     }
 
@@ -1235,13 +1232,13 @@ export default function InstallDialog({
 
     if (!integrationTargetId.trim()) {
       toast.error(
-        `Enter the ${integrationTargetLabel(integrationProvider).toLowerCase()} to watch.`
+        `Entre no ${integrationTargetLabel(integrationProvider).toLowerCase()} para assistir.`
       )
       return
     }
 
     if (selectedIntegrationSourceKeys.length === 0) {
-      toast.error("Select at least one event source.")
+      toast.error("Selecione pelo menos uma fonte de eventos.")
       return
     }
 
@@ -1256,12 +1253,12 @@ export default function InstallDialog({
         sourceKeys: selectedIntegrationSourceKeys,
       })
       toast.success(
-        `${integrationProvider === "github" ? "GitHub" : "GitLab"} event sources created.`
+        `Fontes de eventos criadas: ${integrationProvider === "github" ? "GitHub" : "GitLab"}.`
       )
       await continueAfterIntegrationStep()
     } catch (error: any) {
       toast.error(
-        error?.message || "Failed to create integration event sources."
+        error?.message || "Não conseguiu criar fontes de eventos de integração."
       )
     } finally {
       setCreatingIntegrationSources(false)
@@ -1280,7 +1277,7 @@ export default function InstallDialog({
   const renderStepNavigator = () => (
     <div className="space-y-3">
       <div className="text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase">
-        Step {currentStepIndex + 1} of {installSteps.length}
+        Passo {currentStepIndex + 1} de {installSteps.length}
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -1353,7 +1350,7 @@ export default function InstallDialog({
               currentStep.action.buttonLabelI18n,
               locale,
               plugin.defaultLocale || "en"
-            ) || "Authorize"}
+            ) || "Autorização"}
           </Button>
         </div>
       )
@@ -1374,7 +1371,7 @@ export default function InstallDialog({
               currentStep.action.buttonLabelI18n,
               locale,
               plugin.defaultLocale || "en"
-            ) || "Open link"}
+            ) || "Linque aberto"}
             <ExternalLink className="h-3.5 w-3.5" />
           </a>
         </div>
@@ -1620,7 +1617,7 @@ export default function InstallDialog({
             locale,
             plugin.defaultLocale || "en"
           ) || binding.key
-        : field.authBindingKey || "binding"
+        : field.authBindingKey || "pareamento"
       const challengeMetadata = getAuthChallengeMetadata(authState)
       const feishuScopeStatus = getFeishuAppScopeStatus(authState)
       const canInspectFeishuScopes =
@@ -1636,7 +1633,7 @@ export default function InstallDialog({
       const challengeExpiresAt = authState?.challenge?.expiresAt
       const challengeTitle = challengeMetadata.title || label
       const challengeActionLabel =
-        challengeMetadata.actionLabel || "Open authorization page"
+        challengeMetadata.actionLabel || "Abrir página de autorização"
       return (
         <div
           key={field.key}
@@ -1671,10 +1668,10 @@ export default function InstallDialog({
                   {authInspecting[field.key] === true ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Refreshing
+                      Refrescante
                     </>
                   ) : (
-                    "Refresh app scopes"
+                    "Escópios de atualização da aplicação"
                   )}
                 </Button>
               ) : null}
@@ -1686,8 +1683,8 @@ export default function InstallDialog({
               >
                 {authState?.status === PLUGIN_AUTH_SESSION_STATUS.COMPLETED ||
                 authState?.status === PLUGIN_AUTH_SESSION_STATUS.CONSUMED
-                  ? "Reconnect"
-                  : "Connect"}
+                  ? "Reconectar"
+                  : "Conectar"}
               </Button>
             </div>
           </div>
@@ -1710,7 +1707,7 @@ export default function InstallDialog({
                           <p>{getAuthPendingMessage(authState)}</p>
                           {challengeMetadata.userCode ? (
                             <p className="text-xs text-muted-foreground">
-                              User code:{" "}
+                              Código do usuário:{" "}
                               <span className="font-mono text-foreground">
                                 {challengeMetadata.userCode}
                               </span>
@@ -1727,8 +1724,11 @@ export default function InstallDialog({
                           </a>
                           {challengeExpiresAt ? (
                             <p className="text-xs text-muted-foreground">
-                              Expires at{" "}
-                              {new Date(challengeExpiresAt).toLocaleString()}.
+                              Expira em{" "}
+                              {new Date(challengeExpiresAt).toLocaleString(
+                                "pt-BR"
+                              )}
+                              .
                             </p>
                           ) : null}
                         </div>
@@ -1740,21 +1740,21 @@ export default function InstallDialog({
               {authState.status === PLUGIN_AUTH_SESSION_STATUS.COMPLETED ||
               authState.status === PLUGIN_AUTH_SESSION_STATUS.CONSUMED ? (
                 <span>
-                  Connected
+                  Conexão
                   {authState.accountDisplayName
-                    ? ` as ${authState.accountDisplayName}`
+                    ? ` como ${authState.accountDisplayName}`
                     : ""}
                   .
                 </span>
               ) : null}
               {authState.status === PLUGIN_AUTH_SESSION_STATUS.FAILED ? (
                 <span className="text-red-500">
-                  {authState.errorMessage || "Authorization failed."}
+                  {authState.errorMessage || "A autorização falhou."}
                 </span>
               ) : null}
               {authState.status === PLUGIN_AUTH_SESSION_STATUS.EXPIRED ? (
                 <span className="text-red-500">
-                  Authorization session expired. Start again.
+                  A sessão de autorização expirou.
                 </span>
               ) : null}
               {feishuScopeStatus ? (
@@ -1770,10 +1770,10 @@ export default function InstallDialog({
                   <div className="space-y-1">
                     <p className="font-medium text-current">
                       {feishuScopeStatus.status === "ready"
-                        ? "App scopes are ready"
+                        ? "Escopos do aplicativo configurados"
                         : feishuScopeStatus.status === "missing_app_scopes"
-                          ? "More app scopes still need review"
-                          : "App scope status is unavailable"}
+                          ? "Mais aplicações ainda precisam de revisão"
+                          : "O estado do âmbito de aplicação não está disponível"}
                     </p>
                     {feishuScopeStatus.message ? (
                       <p className="text-current/80">
@@ -1782,8 +1782,10 @@ export default function InstallDialog({
                     ) : null}
                     {feishuScopeStatus.checkedAt ? (
                       <p className="text-xs text-current/70">
-                        Checked at{" "}
-                        {new Date(feishuScopeStatus.checkedAt).toLocaleString()}
+                        Verificado em{" "}
+                        {new Date(feishuScopeStatus.checkedAt).toLocaleString(
+                          "pt-BR"
+                        )}
                         .
                       </p>
                     ) : null}
@@ -1791,7 +1793,7 @@ export default function InstallDialog({
                   {feishuScopeStatus.missingFeatures.length > 0 ? (
                     <div className="space-y-2">
                       <p className="font-medium text-current">
-                        Missing feature scopes
+                        Disposições faltantes
                       </p>
                       <div className="space-y-2">
                         {feishuScopeStatus.missingFeatures.map((feature) => (
@@ -1800,9 +1802,11 @@ export default function InstallDialog({
                             className="rounded-md bg-black/5 px-3 py-2 dark:bg-white/5"
                           >
                             <p className="font-medium text-current">
-                              {feature.title || feature.key || "Feature"}
+                              {feature.title ||
+                                feature.key ||
+                                "Características"}
                               {feature.mayRequireAppReview
-                                ? " · may require review"
+                                ? " · pode exigir revisão"
                                 : ""}
                             </p>
                             <p className="text-xs text-current/80">
@@ -1827,13 +1831,13 @@ export default function InstallDialog({
                         rel="noreferrer"
                         className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-500 dark:text-blue-300 dark:hover:text-blue-200"
                       >
-                        Open Feishu scope console
+                        Abre a consola de visão Feishu
                         <ExternalLink className="h-3.5 w-3.5" />
                       </a>
                     ) : null}
                     {feishuScopeStatus.enabledScopes.length > 0 ? (
                       <span className="text-xs text-current/70">
-                        Enabled user scopes:{" "}
+                        Escópios de usuário habilitados:{" "}
                         {feishuScopeStatus.enabledScopes.length}
                       </span>
                     ) : null}
@@ -1940,7 +1944,7 @@ export default function InstallDialog({
                 currentStep.helpTextI18n,
                 locale,
                 plugin.defaultLocale || "en"
-              ) || "Open setup guide"}
+              ) || "Guia de configuração aberta"}
               <ExternalLink className="h-3 w-3" />
             </a>
           ) : null}
@@ -1983,14 +1987,13 @@ export default function InstallDialog({
                   htmlFor="create-integration-event-sources"
                   className="text-sm font-medium text-gray-900 dark:text-white"
                 >
-                  Create{" "}
-                  {integrationProvider === "github" ? "GitHub" : "GitLab"} event
-                  sources now
+                  Criar {integrationProvider === "github" ? "GitHub" : "GitLab"}{" "}
+                  Fontes de eventos agora
                 </label>
                 <p className="text-sm text-muted-foreground">
-                  Synapse will reuse this installation&apos;s token to register
-                  platform webhooks through the official API. The MCP server
-                  remains separate from event ingestion.
+                  O Synapse reutiliza o token desta instalação para registrar
+                  webhooks pela API oficial da plataforma. O servidor MCP opera
+                  separadamente do recebimento de eventos.
                 </p>
               </div>
             </div>
@@ -2018,8 +2021,8 @@ export default function InstallDialog({
                   />
                   <p className="text-sm text-muted-foreground">
                     {integrationProvider === "github"
-                      ? "Use the repository path, for example `owner/repo`."
-                      : "Use the project path, for example `group/project`."}
+                      ? "Use o caminho do repositório, por exemplo `owner/repo`."
+                      : "Use o caminho do projeto, por exemplo `group/project`."}
                   </p>
                 </div>
                 <div className="space-y-1">
@@ -2027,7 +2030,7 @@ export default function InstallDialog({
                     htmlFor="integration-target-label"
                     className="block text-sm/6 font-medium text-gray-900 dark:text-white"
                   >
-                    Display label
+                    Rótulo de exibição
                   </Label>
                   <Input
                     id="integration-target-label"
@@ -2035,14 +2038,14 @@ export default function InstallDialog({
                     onChange={(event) =>
                       setIntegrationTargetLabelValue(event.target.value)
                     }
-                    placeholder="Optional custom label"
+                    placeholder="Rótulo personalizado opcional"
                   />
                 </div>
               </div>
 
               <div className="space-y-3">
                 <div className="text-sm font-medium text-gray-900 dark:text-white">
-                  Event definitions
+                  Definições de evento
                 </div>
                 <div className="space-y-3">
                   {integrationEventDefinitionOptions.map((definition) => {
@@ -2095,8 +2098,9 @@ export default function InstallDialog({
             </>
           ) : (
             <div className="rounded-[24px] border border-dashed border-border px-4 py-6 text-sm text-muted-foreground">
-              Skip this step if you only want MCP tools for now. You can add
-              event sources later from the Event Sources page.
+              Salte esta etapa se quiser apenas ferramentas MCP por enquanto.
+              Você pode adicionar fontes de eventos mais tarde na página de
+              fontes de eventos.
             </div>
           )}
         </div>
@@ -2119,7 +2123,7 @@ export default function InstallDialog({
   const renderStepFooter = () => (
     <div className="flex items-center justify-between gap-2">
       <Button variant="outline" onClick={onClose}>
-        {currentStep?.kind === "access" ? "Close" : closeLabel}
+        {currentStep?.kind === "access" ? "Fechar" : closeLabel}
       </Button>
       <div className="flex items-center gap-2">
         <Button
@@ -2127,11 +2131,11 @@ export default function InstallDialog({
           onClick={previousStep}
           disabled={currentStepIndex === 0 || saving}
         >
-          Back
+          Voltar
         </Button>
         {currentStep?.kind === "access" ? (
           <Button onClick={finalizeFlow} disabled={saving}>
-            Done
+            Concluir
           </Button>
         ) : currentStep?.kind ===
           PLUGIN_INSTALL_STEP_KIND.INTEGRATION_EVENTS ? (
@@ -2140,18 +2144,18 @@ export default function InstallDialog({
             disabled={saving || creatingIntegrationSources}
           >
             {creatingIntegrationSources
-              ? "Creating event sources..."
+              ? "Criando fontes de eventos..."
               : setupIntegrationSources
                 ? accessStepIndex >= 0
-                  ? "Create Event Sources & Continue"
-                  : "Create Event Sources"
+                  ? "Criar fontes de eventos e continuar"
+                  : "Criar fontes de eventos"
                 : accessStepIndex >= 0
-                  ? "Continue to Access"
-                  : "Finish"}
+                  ? "Continuar a acessar"
+                  : "Terminar"}
           </Button>
         ) : currentStepIndex < lastSetupStepIndex ? (
           <Button onClick={nextStep} disabled={saving}>
-            Next
+            Avançar
           </Button>
         ) : (
           <Button
@@ -2170,15 +2174,15 @@ export default function InstallDialog({
                 : "Installing..."
               : integrationStepIndex >= 0
                 ? currentInstallation || initialInstallation
-                  ? "Save & Continue"
-                  : "Install & Continue"
+                  ? "Salvar e Continuar"
+                  : "Instalação e Continuação"
                 : presentation === "page" && accessStepIndex >= 0
                   ? currentInstallation || initialInstallation
-                    ? "Save & Continue to Access"
-                    : "Install & Continue to Access"
+                    ? "Salvar e continuar acessando"
+                    : "Instalar e Continuar acessando"
                   : currentInstallation || initialInstallation
-                    ? "Save Setup"
-                    : "Install"}
+                    ? "Salvar Configuração"
+                    : "Instalar"}
           </Button>
         )}
       </div>
@@ -2218,7 +2222,8 @@ export default function InstallDialog({
                   plugin.descriptionI18n,
                   locale,
                   plugin.defaultLocale || "en"
-                ) || "Install this plugin by following its guided setup flow."}
+                ) ||
+                  "Instale este plugin seguindo seu fluxo de configuração guiado."}
               </p>
             </div>
           </div>

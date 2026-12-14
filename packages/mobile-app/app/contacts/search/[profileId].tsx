@@ -24,13 +24,13 @@ type SearchState =
 function statusLabel(state: SearchState) {
   switch (state) {
     case IDENTITY_SEARCH_MATCH_STATE.SAME_WORKSPACE_MEMBER:
-      return "同 workspace 用户"
+      return "Usuário do mesmo workspace"
     case IDENTITY_SEARCH_MATCH_STATE.FRIEND:
-      return "已是好友"
+      return "Já são amigos"
     case IDENTITY_SEARCH_MATCH_STATE.PENDING_REQUEST:
-      return "好友申请待处理"
+      return "Solicitação de amizade pendente"
     default:
-      return "可发起好友申请"
+      return "Pode solicitar amizade"
   }
 }
 
@@ -75,15 +75,17 @@ export default function SearchContactDetailScreen() {
 
       setMessage(
         result.outcome === "friend_request_created"
-          ? "好友申请已发出。"
+          ? "Solicitação de amizade enviada."
           : result.outcome === "friend_request_pending"
-            ? "好友申请正在等待处理。"
+            ? "Solicitação de amizade aguardando processamento."
             : result.outcome === "friend_active"
-              ? "已经是好友了。"
-              : "操作已提交。"
+              ? "Já são amigos."
+              : "Ação enviada."
       )
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "发起好友申请失败。")
+      setMessage(
+        error instanceof Error ? error.message : "Falha ao solicitar amizade."
+      )
     } finally {
       setSubmitting(false)
     }
@@ -96,7 +98,7 @@ export default function SearchContactDetailScreen() {
           <Feather name="chevron-left" size={20} color={theme.colors.text} />
         </Pressable>
         <Text numberOfLines={1} style={styles.headerTitle}>
-          联系人详情
+          Detalhes do contato
         </Text>
         <View style={styles.headerSpacer} />
       </View>
@@ -104,25 +106,27 @@ export default function SearchContactDetailScreen() {
       <SectionBlock>
         <View style={styles.heroRow}>
           <Avatar
-            name={params.title || "用户"}
+            name={params.title || "Usuário"}
             uri={params.avatarUrl}
             size={68}
             icon="user"
           />
           <View style={styles.heroBody}>
-            <Text style={styles.heroTitle}>{params.title || "未命名用户"}</Text>
+            <Text style={styles.heroTitle}>
+              {params.title || "Usuário sem nome"}
+            </Text>
             <Text style={styles.heroSubtitle}>
-              {params.subtitle || params.workspaceName || "外部用户"}
+              {params.subtitle || params.workspaceName || "Usuário externo"}
             </Text>
           </View>
         </View>
         <Button
           label={
             state === IDENTITY_SEARCH_MATCH_STATE.PENDING_REQUEST
-              ? "等待处理"
+              ? "Aguardando processamento"
               : submitting
-                ? "提交中..."
-                : "加好友"
+                ? "Enviando..."
+                : "Adicionar amigo"
           }
           icon="user-plus"
           onPress={() => void handleRequestFriend()}
@@ -134,21 +138,21 @@ export default function SearchContactDetailScreen() {
       </SectionBlock>
 
       <SectionBlock>
-        <SectionTitleRow title="基础信息" />
+        <SectionTitleRow title="Informações básicas" />
         <View style={styles.metaCard}>
           <View style={styles.metaRow}>
-            <Text style={styles.metaLabel}>状态</Text>
+            <Text style={styles.metaLabel}>Status</Text>
             <Text style={styles.metaValue}>{statusLabel(state)}</Text>
           </View>
           <View style={styles.metaRow}>
-            <Text style={styles.metaLabel}>来源工作区</Text>
+            <Text style={styles.metaLabel}>Espaço de trabalho de origem</Text>
             <Text style={styles.metaValue}>
-              {params.workspaceName || "未知工作区"}
+              {params.workspaceName || "Espaço de trabalho desconhecido"}
             </Text>
           </View>
           {params.workspaceSlug ? (
             <View style={styles.metaRow}>
-              <Text style={styles.metaLabel}>Workspace ID</Text>
+              <Text style={styles.metaLabel}>ID do espaço de trabalho</Text>
               <Text style={styles.metaValue}>{params.workspaceSlug}</Text>
             </View>
           ) : null}

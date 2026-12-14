@@ -147,7 +147,7 @@ function OrgTreeNode({ actor, depth = 0, onAddChild }: OrgTreeNodeProps) {
                   variant="ghost"
                   size="icon"
                   className="h-7 w-7 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-emerald-400"
-                  title="Chat with this actor"
+                  title="Conversar com este agente"
                 >
                   <MessageSquare className="h-3.5 w-3.5" />
                 </Button>
@@ -211,10 +211,10 @@ export default function OrgTree({ actors, onAddChild }: OrgTreeProps) {
           <Users className="h-10 w-10 text-muted-foreground/50" />
         </div>
         <h3 className="mb-2 text-lg font-semibold text-foreground">
-          No Actors Yet
+          Ainda não há atores
         </h3>
         <p className="text-sm text-muted-foreground">
-          Your digital workforce will appear here once created.
+          A sua força de trabalho digital aparecerá aqui uma vez criada.
         </p>
       </div>
     )

@@ -117,7 +117,7 @@ export const attachmentScopeOptionDefs: ScopeOptionDef<AttachmentScopePreviewTyp
   [
     {
       value: "workspace",
-      label: "Workspace Owner",
+      label: "Proprietário do espaço de trabalho",
       shortLabel: "Workspace",
       hint: "Belongs to the workspace",
       icon: Briefcase,
@@ -126,7 +126,7 @@ export const attachmentScopeOptionDefs: ScopeOptionDef<AttachmentScopePreviewTyp
     },
     {
       value: "conversation",
-      label: "Conversation Owner",
+      label: "Proprietário da conversa",
       shortLabel: "Conversation",
       hint: "Belongs to one conversation",
       icon: MessageSquareText,
@@ -135,7 +135,7 @@ export const attachmentScopeOptionDefs: ScopeOptionDef<AttachmentScopePreviewTyp
     },
     {
       value: "actor",
-      label: "Actor Owner",
+      label: "Proprietário do agente",
       shortLabel: "Actor",
       hint: "Belongs to one actor",
       icon: Bot,
@@ -144,7 +144,7 @@ export const attachmentScopeOptionDefs: ScopeOptionDef<AttachmentScopePreviewTyp
     },
     {
       value: "workspace_member",
-      label: "Workspace Member Owner",
+      label: "Proprietário do membro do espaço de trabalho",
       shortLabel: "Workspace Member",
       hint: "Belongs to one workspace user",
       icon: UserRound,
@@ -156,7 +156,7 @@ export const attachmentScopeOptionDefs: ScopeOptionDef<AttachmentScopePreviewTyp
 const accessTypeOptionDefs: ScopeOptionDef<AccessTargetType>[] = [
   {
     value: "workspace",
-    label: "Workspace Access",
+    label: "Acesso ao espaço de trabalho",
     shortLabel: "Workspace",
     hint: "Anyone in this workspace can use this installation",
     icon: Briefcase,
@@ -165,7 +165,7 @@ const accessTypeOptionDefs: ScopeOptionDef<AccessTargetType>[] = [
   },
   {
     value: "conversation",
-    label: "Conversation Access",
+    label: "Acesso à conversa",
     shortLabel: "Conversation",
     hint: "Only one conversation can use this installation, across every workspace participating in it",
     icon: MessageSquareText,
@@ -174,7 +174,7 @@ const accessTypeOptionDefs: ScopeOptionDef<AccessTargetType>[] = [
   },
   {
     value: "actor",
-    label: "Actor Access",
+    label: "Acesso ao agente",
     shortLabel: "Actor",
     hint: "Only one actor can use this installation",
     icon: Bot,
@@ -183,7 +183,7 @@ const accessTypeOptionDefs: ScopeOptionDef<AccessTargetType>[] = [
   },
   {
     value: "actor_conversation",
-    label: "Actor in Conversation Access",
+    label: "Agente em acesso à conversa",
     shortLabel: "Actor in Conversation",
     hint: "Only one actor can use this installation in one conversation",
     icon: Layers3,
@@ -195,7 +195,7 @@ const accessTypeOptionDefs: ScopeOptionDef<AccessTargetType>[] = [
 const reuseOptionDefs: ReuseOptionDef[] = [
   {
     value: "turn",
-    label: "Turn",
+    label: "Turno",
     hint: "A fresh runtime for every call",
     icon: Activity,
     tone: "border-slate-200 bg-slate-50 text-slate-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-200",
@@ -204,7 +204,7 @@ const reuseOptionDefs: ReuseOptionDef[] = [
   },
   {
     value: "session",
-    label: "Session",
+    label: "Sessão",
     hint: "Reuse for one actor in one conversation",
     icon: Layers3,
     tone: "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-200",
@@ -213,7 +213,7 @@ const reuseOptionDefs: ReuseOptionDef[] = [
   },
   {
     value: "workspace",
-    label: "Workspace",
+    label: "Espaço de trabalho",
     hint: "One shared runtime for the workspace",
     icon: Briefcase,
     tone: "border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-500/20 dark:bg-sky-500/10 dark:text-sky-200",
@@ -222,7 +222,7 @@ const reuseOptionDefs: ReuseOptionDef[] = [
   },
   {
     value: "conversation",
-    label: "Conversation",
+    label: "Conversa",
     hint: "One runtime per conversation",
     icon: MessageSquareText,
     tone: "border-orange-200 bg-orange-50 text-orange-700 dark:border-orange-500/20 dark:bg-orange-500/10 dark:text-orange-200",
@@ -231,7 +231,7 @@ const reuseOptionDefs: ReuseOptionDef[] = [
   },
   {
     value: "actor",
-    label: "Actor",
+    label: "Agente",
     hint: "One runtime per actor",
     icon: Repeat2,
     tone: "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-200",
@@ -261,14 +261,14 @@ export function getAllowedReuseScopes(
 export function getConversationDisplayName(
   conversation: AccessVisualConversation | null | undefined
 ) {
-  if (!conversation) return "Untitled conversation"
+  if (!conversation) return "Conversa sem título"
   if (conversation.name && conversation.name.trim()) return conversation.name
   if (conversation.title && conversation.title.trim()) return conversation.title
   const participantNames = (conversation.participants || [])
     .map((participant) => participant.name)
     .filter(Boolean)
   if (participantNames.length > 0) return participantNames.join(", ")
-  return "Untitled conversation"
+  return "Conversa sem título"
 }
 
 function getScopeOption(scope: AttachmentScopePreviewType) {
@@ -423,7 +423,7 @@ function pickSelectedActorName(
     if (selected?.displayName) return selected.displayName
   }
   if (actors[0]?.displayName) return actors[0].displayName
-  return "Secretary"
+  return "Secretário"
 }
 
 function pickSecondaryActorName(
@@ -653,8 +653,8 @@ function ScopeConversationCard({
     ? currentUserName
     : conversation.users[0]
   const promptText = conversation.includesCurrentUser
-    ? `@${primaryActorName} 帮我同步一下这个群的最新进展`
-    : `@${primaryActorName} 帮我继续处理这个群里的待办`
+    ? `@${primaryActorName} me atualize sobre o andamento do grupo`
+    : `@${primaryActorName} continue cuidando das pendências deste grupo`
 
   return (
     <div className="overflow-hidden rounded-[26px] border border-gray-200 bg-white shadow-sm dark:border-white/10 dark:bg-gray-900">
@@ -701,7 +701,7 @@ function ScopeConversationCard({
               : "border-gray-200 bg-white text-gray-500 dark:border-white/10 dark:bg-white/5 dark:text-gray-400"
           )}
         >
-          {available ? "可用" : "不可用"}
+          {available ? "Disponível" : "Indisponível"}
         </div>
       </div>
 
@@ -712,19 +712,19 @@ function ScopeConversationCard({
         <div className="text-[10px] font-medium tracking-[0.18em] text-gray-400 uppercase dark:text-gray-500">
           {conversation.includesCurrentUser
             ? conversation.singleRealUser
-              ? `${currentUserName} 是群内唯一真实用户`
-              : `${currentUserName} 在群内，但还有其他真实用户`
-            : `${currentUserName} 不在群内`}
+              ? `${currentUserName} é o único usuário real no grupo`
+              : `${currentUserName} está no grupo, mas há outros usuários reais`
+            : `${currentUserName} não está no grupo`}
         </div>
         <MiniUserBubble text={`${promptSpeaker}: ${promptText}`} />
         <MiniActorBubble
           actorName={primaryActorName}
-          text={`${primaryActorName} 会在这里读取工具、连接或技能。`}
+          text={`${primaryActorName} irá ler ferramentas, conexões ou habilidades aqui.`}
           active={available ? primaryActorActive : false}
         />
         <MiniActorBubble
           actorName={secondaryActorName}
-          text={`${secondaryActorName} 代表另一个 Actor，看它是否也能使用。`}
+          text={`${secondaryActorName} representa outro Agente, veja se ele também pode usar.`}
           active={available ? secondaryActorActive : false}
         />
       </div>
@@ -775,32 +775,32 @@ export function AccessAttachmentScopeStep({
     switch (value) {
       case "workspace":
         return {
-          title: "Workspace owner",
+          title: "Proprietário do espaço de trabalho",
           description:
-            "The installation belongs to the workspace and is managed at the workspace level.",
+            "A instalação pertence ao espaço de trabalho e é gerenciada no nível do espaço de trabalho.",
           fields: null,
         }
       case "workspace_member":
         return {
-          title: "Workspace user owner",
+          title: "Proprietário do usuário do espaço de trabalho",
           description:
-            "The installation belongs to one workspace user and is kept personal to that identity.",
+            "A instalação pertence a um único usuário do espaço de trabalho e permanece pessoal para essa identidade.",
           fields: null,
         }
       case "conversation":
         return {
-          title: "Conversation owner",
+          title: "Proprietário da conversa",
           description:
-            "Pick the single conversation that this installation should belong to.",
+            "Escolha a única conversa a que esta instalação deve pertencer.",
           fields: (
             <Field>
-              <FieldLabel>Conversation</FieldLabel>
+              <FieldLabel>Conversa</FieldLabel>
               <Select
                 value={selectedConversationId}
                 onValueChange={onConversationChange}
               >
                 <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Select a conversation" />
+                  <SelectValue placeholder="Selecionar uma conversa" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
@@ -813,22 +813,22 @@ export function AccessAttachmentScopeStep({
                 </SelectContent>
               </Select>
               <FieldDescription>
-                Current selection: {selectedConversationName}
+                Seleção atual: {selectedConversationName}
               </FieldDescription>
             </Field>
           ),
         }
       case "actor":
         return {
-          title: "Actor owner",
+          title: "Proprietário do agente",
           description:
-            "Pick the single actor that should own and manage this installation.",
+            "Escolha o único agente que deve possuir e gerenciar esta instalação.",
           fields: (
             <Field>
-              <FieldLabel>Actor</FieldLabel>
+              <FieldLabel>Agente</FieldLabel>
               <Select value={selectedActorId} onValueChange={onActorChange}>
                 <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Select an actor" />
+                  <SelectValue placeholder="Selecionar um agente" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
@@ -841,16 +841,16 @@ export function AccessAttachmentScopeStep({
                 </SelectContent>
               </Select>
               <FieldDescription>
-                Current selection: {selectedActorName}
+                Seleção atual: {selectedActorName}
               </FieldDescription>
             </Field>
           ),
         }
       default:
         return {
-          title: "Owner",
+          title: "Proprietário",
           description:
-            activeScope?.hint || "Choose where this installation belongs.",
+            activeScope?.hint || "Escolha onde esta instalação pertence.",
           fields: null,
         }
     }
@@ -901,7 +901,8 @@ export function AccessAttachmentScopeStep({
               detailContent.fields
             ) : (
               <div className="rounded-2xl border border-dashed border-border bg-background p-4 text-sm text-muted-foreground">
-                No extra selection is needed for this owner type.
+                Não é necessária seleção adicional para este tipo de
+                proprietário.
               </div>
             )}
           </div>
@@ -1017,7 +1018,7 @@ export function WorkspaceResourceGrantScopeStep({
       {value === "actor" || value === "actor_conversation" ? (
         <div className="space-y-2">
           <Label className="text-xs tracking-[0.16em] text-muted-foreground uppercase">
-            Authorized actor
+            Agente autorizado
           </Label>
           <div className="flex flex-wrap gap-2">
             {actors.length > 0 ? (
@@ -1034,7 +1035,8 @@ export function WorkspaceResourceGrantScopeStep({
               ))
             ) : (
               <div className="text-xs text-muted-foreground">
-                The preview uses a fake actor until your workspace has actors.
+                A prévia usa um agente falso até que seu espaço de trabalho
+                tenha agentes reais.
               </div>
             )}
           </div>
@@ -1044,7 +1046,7 @@ export function WorkspaceResourceGrantScopeStep({
       {value === "conversation" || value === "actor_conversation" ? (
         <div className="space-y-2">
           <Label className="text-xs tracking-[0.16em] text-muted-foreground uppercase">
-            Authorized conversation
+            Conversa autorizada
           </Label>
           <div className="flex flex-wrap gap-2">
             {conversationChoices.length > 0 ? (
@@ -1065,8 +1067,8 @@ export function WorkspaceResourceGrantScopeStep({
               ))
             ) : (
               <div className="text-xs text-muted-foreground">
-                The preview uses fake conversations until your workspace has
-                real ones.
+                A prévia usa conversas falsas até que seu espaço de trabalho
+                tenha conversas reais.
               </div>
             )}
           </div>
@@ -1077,11 +1079,11 @@ export function WorkspaceResourceGrantScopeStep({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="text-sm font-semibold text-foreground">
-              Access preview
+              Acessar prévia
             </div>
             <div className="mt-1 text-xs text-muted-foreground">
-              This only explains which contexts can use the installation.
-              Ownership stays where it is.
+              Isso explica apenas quais contextos podem usar a instalação. A
+              propriedade permanece onde está.
             </div>
           </div>
           <Badge variant="outline" className={activeScope.tone}>
@@ -1157,7 +1159,10 @@ export function AccessReuseScopeStep({
   const instanceForCall = (call: FakeLifecycleCall) => {
     switch (value) {
       case "workspace":
-        return { key: "workspace", label: "Workspace runtime" }
+        return {
+          key: "workspace",
+          label: "Ambiente de execução do espaço de trabalho",
+        }
       case "conversation":
         return {
           key: `conversation:${call.conversationId}`,
@@ -1174,7 +1179,7 @@ export function AccessReuseScopeStep({
       default:
         return {
           key: `turn:${call.id}`,
-          label: `Turn ${call.id.split("-")[1]}`,
+          label: `Ligar ${call.id.split("-")[1]}`,
         }
     }
   }
@@ -1249,13 +1254,13 @@ export function AccessReuseScopeStep({
   return (
     <div className="space-y-5">
       <Field>
-        <FieldLabel>Lifecycle</FieldLabel>
+        <FieldLabel>Ciclo de vida</FieldLabel>
         <Select
           value={value}
           onValueChange={(nextValue) => onChange(nextValue as ReuseScope)}
         >
           <SelectTrigger className="w-full">
-            <SelectValue placeholder="Select a lifecycle" />
+            <SelectValue placeholder="Selecionar um ciclo de vida" />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
@@ -1271,7 +1276,7 @@ export function AccessReuseScopeStep({
 
       <div className="rounded-[28px] border border-gray-200 bg-gradient-to-br from-white via-gray-50 to-white p-5 shadow-sm dark:border-white/10 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="text-sm font-semibold text-foreground">Preview</div>
+          <div className="text-sm font-semibold text-foreground">Prévia</div>
           <Badge variant="outline" className={instanceTone}>
             {selectedReuseOption.label}
           </Badge>
@@ -1324,9 +1329,9 @@ export function AccessReuseScopeStep({
                   >
                     {conversation.includesCurrentUser
                       ? conversation.singleRealUser
-                        ? "你是唯一真实用户"
-                        : "你和其他真实用户都在"
-                      : "只有其他真实用户"}
+                        ? "Você é o único usuário real"
+                        : "Você e os outros usuários reais estão lá"
+                      : "Apenas outros usuários reais"}
                   </div>
                 </div>
               </div>

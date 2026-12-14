@@ -15,24 +15,35 @@ import {
 } from "@/components/landing-motion"
 import { Card, CardContent } from "@/components/ui/card"
 
-const personalEnvironment = ["个人工具", "个人记忆", "本地设备"] as const
+const personalEnvironment = [
+  "Ferramentas pessoais",
+  "Memória pessoal",
+  "Dispositivo local",
+] as const
 
-const teamEnvironment = ["团队工具", "共享角色", "统一权限"] as const
+const teamEnvironment = [
+  "Ferramentas da equipe",
+  "Papéis compartilhados",
+  "Permissões unificadas",
+] as const
 
 const roleRows = [
   {
-    role: "平台管理员",
-    summary: "管理成员、模型组和平台级配置。",
+    role: "Administrador de plataforma",
+    summary:
+      "Gerencie membros, grupos de modelos e configurações de nível de plataforma.",
     tone: "bg-slate-950 text-white",
   },
   {
-    role: "工作区管理员",
-    summary: "安装插件、分配角色、配置设备和资源。",
+    role: "Administrador de espaço de trabalho",
+    summary:
+      "Instale plugins, atribua papéis e configure dispositivos e recursos.",
     tone: "bg-sky-100 text-sky-950",
   },
   {
-    role: "成员",
-    summary: "发起任务、查看结果、使用被授权能力。",
+    role: "Membros",
+    summary:
+      "Inicie tarefas, visualize resultados e use capacidades autorizadas.",
     tone: "bg-slate-100 text-slate-700",
   },
 ] as const
@@ -40,23 +51,25 @@ const roleRows = [
 const auditItems = [
   {
     time: "09:42",
-    action: "Browser Operator 装入团队环境",
-    detail: "由工作区管理员发起。",
+    action: "Operador do Navegador: instalar ambiente da equipe",
+    detail: "Iniciado por um administrador do workspace.",
   },
   {
     time: "09:45",
-    action: "Risk Analyst 获得 SQL Access",
-    detail: "权限范围限制为只读查询。",
+    action: "Analista de Riscos: obter acesso ao SQL",
+    detail: "O escopo de permissões é limitado a consultas apenas leitura.",
   },
   {
     time: "09:47",
-    action: "Celine 在个人环境启用 Docs Connector",
-    detail: "仅个人可见，不影响团队环境。",
+    action: "Celine: ativar o Docs Connector no ambiente pessoal",
+    detail:
+      "Visível apenas para o usuário individual, sem impacto no ambiente da equipe.",
   },
   {
     time: "09:52",
-    action: "凌晨巡检任务触发并写入共享记忆",
-    detail: "事件链路完整记录。",
+    action:
+      "Tarefa de inspeção noturna acionada e escrita na memória compartilhada",
+    detail: "A cadeia de eventos está registrada completamente.",
   },
 ] as const
 
@@ -72,10 +85,12 @@ export function LandingTeamGovernanceSection() {
       <div className="landing-priority-frame relative mx-auto flex max-w-7xl flex-col px-6 lg:px-8">
         <LandingReveal className="landing-priority-copy mx-auto max-w-3xl text-center">
           <h2 className="font-display text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-            管理数字团队，也该像管理真实团队一样清楚
+            Gerencie uma equipe digital e saiba gerenciar como uma equipe real
           </h2>
           <p className="mt-4 text-base leading-7 text-slate-600 sm:text-lg">
-            个人环境和团队环境并行，角色权限、资源归属和关键动作都能看清、回收、追溯
+            Ambientes pessoais e de equipe em paralelo; papéis, permissões,
+            atribuição de recursos e ações-chave podem ser visualizados,
+            recuperados e rastreados
           </p>
         </LandingReveal>
 
@@ -97,10 +112,12 @@ export function LandingTeamGovernanceSection() {
                     </div>
                     <div>
                       <div className="text-sm font-semibold text-slate-950">
-                        个人和团队并行
+                        Pessoal e equipe em paralelo
                       </div>
                       <div className="mt-1 text-[11px] text-slate-500">
-                        个人可以保留自己的工具和记忆，团队也能统一配置公共能力
+                        O pessoal pode manter suas próprias ferramentas e
+                        memórias, enquanto a equipe pode configurar capacidades
+                        públicas unificadas
                       </div>
                     </div>
                   </div>
@@ -118,10 +135,11 @@ export function LandingTeamGovernanceSection() {
                           </div>
                           <div>
                             <div className="text-sm font-semibold text-slate-950">
-                              个人环境
+                              Ambiente pessoal
                             </div>
                             <div className="mt-1 text-[11px] text-slate-500">
-                              给自己配工具，也可以选择共享给团队
+                              Configure ferramentas para si mesmo ou compartilhe
+                              com a equipe
                             </div>
                           </div>
                         </div>
@@ -145,7 +163,7 @@ export function LandingTeamGovernanceSection() {
                           <ArrowRightLeft className="size-4" />
                         </div>
                         <div className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] leading-none text-slate-500">
-                          可共享
+                          Compartilhável
                         </div>
                       </div>
                     </LandingStaggerItem>
@@ -158,10 +176,11 @@ export function LandingTeamGovernanceSection() {
                           </div>
                           <div>
                             <div className="text-sm font-semibold text-slate-950">
-                              团队环境
+                              Ambiente de equipe
                             </div>
                             <div className="mt-1 text-[11px] text-slate-500">
-                              统一配置公共能力，供多人复用
+                              Configuração unificada de capacidades públicas
+                              para reutilização por múltiplos usuários
                             </div>
                           </div>
                         </div>
@@ -192,10 +211,11 @@ export function LandingTeamGovernanceSection() {
                     </div>
                     <div>
                       <div className="text-sm font-semibold text-slate-950">
-                        权限分层
+                        Camadas de permissão
                       </div>
                       <div className="mt-1 text-[11px] text-slate-500">
-                        谁能装、谁能用、谁能改，一眼看清
+                        Quem pode instalar, quem pode usar e quem pode alterar
+                        fica claro em uma vista
                       </div>
                     </div>
                   </div>
@@ -222,7 +242,7 @@ export function LandingTeamGovernanceSection() {
                           <div
                             className={`rounded-full px-2.5 py-1 text-[11px] leading-none ${item.tone}`}
                           >
-                            生效中
+                            Em execução
                           </div>
                         </div>
                       </LandingStaggerItem>
@@ -241,10 +261,11 @@ export function LandingTeamGovernanceSection() {
                     </div>
                     <div>
                       <div className="text-sm font-semibold text-slate-950">
-                        审计留痕
+                        Auditoria com registro
                       </div>
                       <div className="mt-1 text-[11px] text-slate-500">
-                        关键动作和环境变化都有记录
+                        Todas as ações críticas e mudanças no ambiente são
+                        registradas
                       </div>
                     </div>
                   </div>

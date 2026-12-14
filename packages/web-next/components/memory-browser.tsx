@@ -135,7 +135,7 @@ export default function MemoryBrowser() {
     useWorkspace()
   const { user } = useAuthStore()
   const effectiveCurrentWorkspaceMemberId = currentWorkspaceMemberId || ""
-  const currentWorkspaceMemberLabel = user?.name || user?.email || "Me"
+  const currentWorkspaceMemberLabel = user?.name || user?.email || "Perfil"
 
   const [creatingFromFiles, setCreatingFromFiles] = useState(false)
   const queryClient = useQueryClient()
@@ -216,7 +216,7 @@ export default function MemoryBrowser() {
   async function refreshData() {
     if (!workspaceId) return
     await browserQuery.refetch()
-    toast.success("Memories refreshed")
+    toast.success("Memórias renovadas")
   }
 
   const folders = useMemo(
@@ -352,7 +352,9 @@ export default function MemoryBrowser() {
 
   function beginFileCreate(files: File[] | FileList | null) {
     if (!activeFolder?.createPreset) {
-      toast.error("Open a concrete memory path before creating from files.")
+      toast.error(
+        "Abra um caminho de memória concreto antes de criar a partir de arquivos."
+      )
       return
     }
 
@@ -381,7 +383,7 @@ export default function MemoryBrowser() {
         workspaceId
       )
       if (!payload) {
-        toast.error("Target folder is missing required context")
+        toast.error("Módulo de destino está faltando contexto necessário")
         return
       }
       const result = (await api.moveMemory(
@@ -399,7 +401,7 @@ export default function MemoryBrowser() {
         patchMemories((current) =>
           current.filter((memory) => memory.id !== movingMemory.id)
         )
-        toast.success("Memory moved (out of view)")
+        toast.success("Memória movida (fora de vista)")
         return
       }
       const savedMemory = projectMemory((result?.memory || result) as any)
@@ -408,11 +410,11 @@ export default function MemoryBrowser() {
           memory.id === movingMemory.id ? savedMemory : memory
         )
       )
-      toast.success("Memory path updated")
+      toast.success("Percurso de memória atualizado")
     } catch (error) {
       clientLog.error("Failed to move memory:", error)
       toast.error(
-        error instanceof Error ? error.message : "Failed to move memory"
+        error instanceof Error ? error.message : "Não consegui mover a memória"
       )
       throw error
     }
@@ -463,7 +465,7 @@ export default function MemoryBrowser() {
       toast.error(
         error instanceof Error
           ? error.message
-          : "Failed to create memory from files"
+          : "Não conseguiu criar memória a partir de arquivos"
       )
     } finally {
       setCreatingFromFiles(false)
@@ -560,8 +562,8 @@ export default function MemoryBrowser() {
             </div>
             {activeFolder ? (
               <div className="text-sm text-muted-foreground">
-                {describeFolderVisibility(activeFolder)} Move a memory to
-                another path to change who can read it.
+                {describeFolderVisibility(activeFolder)} Mover uma memória para
+                outro caminho para mudar quem pode lê-la.
               </div>
             ) : null}
           </div>
@@ -580,12 +582,12 @@ export default function MemoryBrowser() {
                 }
               >
                 <SelectTrigger className="w-[180px]">
-                  <SelectValue placeholder="Type" />
+                  <SelectValue placeholder="Tipo" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All</SelectItem>
-                  <SelectItem value="conversation">Conversation</SelectItem>
-                  <SelectItem value="actor">Actor</SelectItem>
+                  <SelectItem value="all">Todos</SelectItem>
+                  <SelectItem value="conversation">Conversa</SelectItem>
+                  <SelectItem value="actor">Agente</SelectItem>
                 </SelectContent>
               </Select>
             ) : null}
@@ -601,7 +603,7 @@ export default function MemoryBrowser() {
                 data-icon="inline-start"
                 className={cn(refreshing && "animate-spin")}
               />
-              Refresh
+              Atualizar
             </Button>
 
             <div className="relative w-40 sm:w-52 lg:w-72">
@@ -616,7 +618,7 @@ export default function MemoryBrowser() {
                     { scroll: false }
                   )
                 }
-                placeholder="Search in this path"
+                placeholder="Procura por este caminho"
                 className="pl-10"
               />
             </div>
@@ -626,14 +628,14 @@ export default function MemoryBrowser() {
                 <DropdownMenuTrigger asChild>
                   <Button type="button" size="sm">
                     <FilePlus2 data-icon="inline-start" />
-                    New Memory
+                    Nova Memória
                     <ChevronDown />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-48">
                   <DropdownMenuItem onSelect={() => router.push(createHref)}>
                     <FilePlus2 />
-                    Blank Memory
+                    Memória em branco
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     onSelect={() => {
@@ -641,7 +643,7 @@ export default function MemoryBrowser() {
                     }}
                   >
                     <Upload />
-                    From File
+                    Do arquivo
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -655,18 +657,18 @@ export default function MemoryBrowser() {
           <div className="flex flex-col">
             {loading ? (
               <div className="px-5 py-10 text-sm text-muted-foreground">
-                Loading memories...
+                Carregar memórias...
               </div>
             ) : items.folderItems.length === 0 &&
               items.memoryItems.length === 0 ? (
               <div className="px-5 py-10 text-center">
                 <div className="text-base font-medium text-foreground">
-                  This path is empty
+                  Este caminho está vazio.
                 </div>
                 <div className="mt-2 text-sm text-muted-foreground">
                   {createHref
-                    ? "Create a memory here. Its visibility will follow this path."
-                    : "Navigate into a concrete path to start creating memories."}
+                    ? "Crie uma memória aqui, e a sua visibilidade seguirá este caminho."
+                    : "Navegar em um caminho concreto para começar a criar memórias."}
                 </div>
               </div>
             ) : (
@@ -734,9 +736,9 @@ export default function MemoryBrowser() {
                         <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                           <Badge variant="outline">{memory.category}</Badge>
                           <span>
-                            {new Date(memory.updatedAt).toLocaleString()}
+                            {new Date(memory.updatedAt).toLocaleString("pt-BR")}
                           </span>
-                          <span>{memory.contentBlocks.length} blocks</span>
+                          <span>{memory.contentBlocks.length} Blocos</span>
                         </div>
                       </div>
                     </button>
@@ -748,7 +750,7 @@ export default function MemoryBrowser() {
                       onClick={() => setMovingMemory(memory)}
                     >
                       <ArrowRightLeft data-icon="inline-start" />
-                      Change Path
+                      Mudança de caminho
                     </Button>
                   </div>
                 ))}
@@ -767,12 +769,12 @@ export default function MemoryBrowser() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>
-              Create memory from file
+              Criar memória a partir de arquivo
               {pendingFileCreate?.files.length === 1 ? "" : "s"}?
             </DialogTitle>
             <DialogDescription>
               {pendingFileCreate
-                ? `Upload ${pendingFileCreate.files.length} file${pendingFileCreate.files.length === 1 ? "" : "s"} into ${pendingFileCreate.folderLabel}. Anyone who can read that path will be able to read the new mem${pendingFileCreate.files.length === 1 ? "ory" : "ories"}.`
+                ? `Carregar o arquivo ${pendingFileCreate.files.length} ${pendingFileCreate.files.length === 1 ? "" : "s"} para ${pendingFileCreate.folderLabel} . Qualquer um que possa ler esse caminho será capaz de ler o novo mem ${pendingFileCreate.files.length === 1 ? "ory" : "ories"} .`
                 : ""}
             </DialogDescription>
           </DialogHeader>
@@ -787,7 +789,7 @@ export default function MemoryBrowser() {
                 ))}
                 {pendingFileCreate.files.length > 6 ? (
                   <div className="text-muted-foreground">
-                    +{pendingFileCreate.files.length - 6} more
+                    +{pendingFileCreate.files.length - 6} mais
                   </div>
                 ) : null}
               </div>
@@ -801,14 +803,14 @@ export default function MemoryBrowser() {
               onClick={() => setPendingFileCreate(null)}
               disabled={creatingFromFiles}
             >
-              Cancel
+              Cancelar
             </Button>
             <Button
               type="button"
               onClick={() => void confirmCreateFromFiles()}
               disabled={creatingFromFiles}
             >
-              {creatingFromFiles ? "Uploading..." : "Create"}
+              {creatingFromFiles ? "Uploading..." : "Criar"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -820,10 +822,10 @@ export default function MemoryBrowser() {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Memory created</DialogTitle>
+            <DialogTitle>Memória criada</DialogTitle>
             <DialogDescription>
               {createdFromFiles
-                ? `Created ${createdFromFiles.count} memor${createdFromFiles.count === 1 ? "y" : "ies"} from file upload.`
+                ? `Criado ${createdFromFiles.count} memor ${createdFromFiles.count === 1 ? "y" : "ies"} a partir do upload de arquivo.`
                 : ""}
             </DialogDescription>
           </DialogHeader>
@@ -840,7 +842,7 @@ export default function MemoryBrowser() {
               variant="outline"
               onClick={() => setCreatedFromFiles(null)}
             >
-              Done
+              Concluir
             </Button>
             {createdFromFiles?.latestMemoryId ? (
               <Button
@@ -851,7 +853,7 @@ export default function MemoryBrowser() {
                   router.push(target)
                 }}
               >
-                Edit
+                Edição
               </Button>
             ) : null}
           </DialogFooter>
@@ -865,11 +867,11 @@ export default function MemoryBrowser() {
         value={movingMemoryFolderId}
         title={
           movingMemory
-            ? `Change path for ${summarizeMemory(movingMemory)}`
-            : "Change memory path"
+            ? `Mudança de rota para ${summarizeMemory(movingMemory)}`
+            : "Alterar o caminho da memória"
         }
-        description="Browse the path tree and choose the new visibility range for this memory."
-        confirmLabel="Move to this path"
+        description="Explore a árvore do caminho e escolha a nova faixa de visibilidade para esta memória."
+        confirmLabel="Mova-te para este caminho"
         disallowFolderIds={
           movingMemoryFolderId ? [movingMemoryFolderId] : undefined
         }

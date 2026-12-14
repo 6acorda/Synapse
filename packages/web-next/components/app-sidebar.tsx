@@ -64,34 +64,34 @@ import { createLogger } from "@/lib/client-logger"
 const clientLog = createLogger("web.components.app-sidebar")
 
 const mainItems = [
-  { href: "/dashboard", label: "Home", icon: House },
-  { href: "/dashboard/chat", label: "Chat", icon: MessageSquare },
-  { href: "/dashboard/contacts", label: "Contacts", icon: ContactRound },
+  { href: "/dashboard", label: "Início", icon: House },
+  { href: "/dashboard/chat", label: "Conversa", icon: MessageSquare },
+  { href: "/dashboard/contacts", label: "Contatos", icon: ContactRound },
   {
     href: "/dashboard/remote-agents",
-    label: "Remote Agents",
+    label: "Agentes remotos",
     icon: SquareTerminal,
   },
 ]
 
 const knowledgeItems = [
-  { href: "/dashboard/memories", label: "Memories", icon: Brain },
-  { href: "/dashboard/skills", label: "Skills", icon: ScrollText },
+  { href: "/dashboard/memories", label: "Memórias", icon: Brain },
+  { href: "/dashboard/skills", label: "Habilidades", icon: ScrollText },
   { href: "/dashboard/plugins", label: "Plugins", icon: Puzzle },
 ]
 
 const automationItems = [
-  { href: "/dashboard/event-sources", label: "Event Sources", icon: Bell },
-  { href: "/dashboard/triggers", label: "Triggers", icon: Clock3 },
+  { href: "/dashboard/event-sources", label: "Fontes de Eventos", icon: Bell },
+  { href: "/dashboard/triggers", label: "Trigas", icon: Clock3 },
 ]
 
 const modelItems = [
-  { href: "/settings/models", label: "Groups", icon: Cpu },
-  { href: "/settings/models/actors", label: "Actors", icon: Bot },
+  { href: "/settings/models", label: "Grupos", icon: Cpu },
+  { href: "/settings/models/actors", label: "Agentes", icon: Bot },
 ]
 
 const accessItems = [
-  { href: "/dashboard/access", label: "Access", icon: ShieldCheck },
+  { href: "/dashboard/access", label: "Acesso", icon: ShieldCheck },
 ]
 
 const emptyWorkspaceNavigation = {
@@ -240,7 +240,7 @@ function NavUser({
   async function handleAvatarFile(file: File | null) {
     if (!file) return
     if (!workspaceId) {
-      toast.error("Open a workspace before uploading an avatar")
+      toast.error("Abra um espaço de trabalho antes de carregar um avatar")
       return
     }
     setAvatarUploading(true)
@@ -248,11 +248,11 @@ function NavUser({
       const uploaded = await api.uploadFile(workspaceId, file)
       const updated = await api.updateMe({ avatarFileId: uploaded.id })
       setUser(updated?.user || updated)
-      toast.success("Avatar updated")
+      toast.success("Avatar atualizado")
     } catch (error) {
       clientLog.error("Failed to update user avatar:", error)
       toast.error(
-        error instanceof Error ? error.message : "Avatar upload failed"
+        error instanceof Error ? error.message : "Avatar upload falhou"
       )
     } finally {
       setAvatarUploading(false)
@@ -282,7 +282,7 @@ function NavUser({
               <Avatar className="size-8 rounded-lg">
                 <AvatarImage
                   src={avatarSrc || undefined}
-                  alt={user?.name || "User"}
+                  alt={user?.name || "Utilizador"}
                 />
                 <AvatarFallback className="rounded-lg bg-sidebar-primary text-xs text-sidebar-primary-foreground">
                   {initials}
@@ -290,10 +290,10 @@ function NavUser({
               </Avatar>
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-medium">
-                  {user?.name || "User"}
+                  {user?.name || "Utilizador"}
                 </span>
                 <span className="truncate text-xs text-muted-foreground">
-                  {user?.email || "No email"}
+                  {user?.email || "Sem e-mail"}
                 </span>
               </div>
               <ChevronsUpDown className="ml-auto size-4" />
@@ -310,7 +310,7 @@ function NavUser({
                 <Avatar className="size-8 rounded-lg">
                   <AvatarImage
                     src={avatarSrc || undefined}
-                    alt={user?.name || "User"}
+                    alt={user?.name || "Utilizador"}
                   />
                   <AvatarFallback className="rounded-lg bg-sidebar-primary text-xs text-sidebar-primary-foreground">
                     {initials}
@@ -318,10 +318,10 @@ function NavUser({
                 </Avatar>
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-medium">
-                    {user?.name || "User"}
+                    {user?.name || "Utilizador"}
                   </span>
                   <span className="truncate text-xs text-muted-foreground">
-                    {user?.email || "No email"}
+                    {user?.email || "Sem e-mail"}
                   </span>
                 </div>
               </div>
@@ -340,7 +340,7 @@ function NavUser({
                 }
               >
                 {mounted && theme === "dark" ? <Sun /> : <Moon />}
-                {mounted && theme === "dark" ? "Light mode" : "Dark mode"}
+                {mounted && theme === "dark" ? "Modo de luz" : "Modo escuro"}
               </DropdownMenuItem>
               <DropdownMenuItem
                 onSelect={(event) => {
@@ -354,13 +354,13 @@ function NavUser({
                 ) : (
                   <ImagePlus />
                 )}
-                {avatarUploading ? "Uploading avatar..." : "Change avatar"}
+                {avatarUploading ? "Carregar avatar..." : "Mudança de avatar"}
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={onLogout}>
               <LogOut />
-              Log out
+              Registo de saída
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -479,7 +479,7 @@ export function AppSidebar({
         <TeamSwitcher
           teams={teams}
           activeTeamId={workspaceId ?? undefined}
-          label="Workspaces"
+          label="Espaços de trabalho"
           onTeamSelect={(team) => setWorkspaceId(team.id)}
           onAddTeam={() => router.push("/welcome")}
         />
@@ -492,22 +492,22 @@ export function AppSidebar({
           unreadCount={unreadCount}
         />
         <NavSection
-          label="Workspace"
+          label="Espaço de trabalho"
           items={knowledgeItems}
           pathname={pathname}
         />
         <NavSection
-          label="Automation"
+          label="Automatização"
           items={visibleAutomationItems}
           pathname={pathname}
         />
         <NavSection
-          label="Models"
+          label="Modelos"
           items={visibleModelItems}
           pathname={pathname}
         />
         <NavSection
-          label="Access"
+          label="Acesso"
           items={visibleAccessItems}
           pathname={pathname}
         />

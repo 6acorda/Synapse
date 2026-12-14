@@ -18,12 +18,12 @@ export default function GlobalError({
   }, [error])
 
   return (
-    <html>
+    <html lang="pt-BR">
       <body>
         <div style={{ padding: 24, fontFamily: "system-ui, sans-serif" }}>
-          <h2>出错了 / Something went wrong</h2>
-          <p>请重试，或刷新页面。/ Please try again or reload.</p>
-          <button onClick={() => reset()}>重试 / Try again</button>
+          <h2>Algo deu errado</h2>
+          <p>Tente novamente ou atualize a página.</p>
+          <button onClick={() => reset()}>Tentar novamente</button>
         </div>
       </body>
     </html>

@@ -11,10 +11,13 @@ export default function NotFoundScreen() {
       <View style={styles.wrap}>
         <EmptyState
           icon="compass"
-          title="页面不存在"
-          description="这个移动端路由还没有内容，或者链接已经失效。"
+          title="Página não encontrada"
+          description="Esta página ainda não está disponível ou o link expirou."
         />
-        <Button label="回到首页" onPress={() => router.replace("/")} />
+        <Button
+          label="Voltar à página inicial"
+          onPress={() => router.replace("/")}
+        />
       </View>
     </ScreenView>
   )

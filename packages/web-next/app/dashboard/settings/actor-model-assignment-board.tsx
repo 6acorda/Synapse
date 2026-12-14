@@ -119,11 +119,11 @@ function actorRoleTone(role: string) {
 function groupScopeLabel(group: { scope?: string; ownerType?: string }) {
   switch (group.scope || group.ownerType) {
     case "platform":
-      return "Platform"
+      return "Plataforma"
     case "workspace_member":
-      return "Member"
+      return "Membro"
     default:
-      return "Workspace"
+      return "Espaço de trabalho"
   }
 }
 
@@ -468,7 +468,7 @@ export default function ActorModelAssignmentBoard() {
             <Input
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search actors..."
+              placeholder="Pesquisar agentes..."
               className="pl-9"
             />
           </div>
@@ -522,10 +522,10 @@ export default function ActorModelAssignmentBoard() {
                 <Bot className="size-10 text-muted-foreground/60" />
                 <div>
                   <div className="font-medium text-foreground">
-                    No actors found
+                    Nenhum agente encontrado
                   </div>
                   <div className="text-sm text-muted-foreground">
-                    Create actors before assigning model groups.
+                    Criar atores antes de atribuir grupos modelo.
                   </div>
                 </div>
               </CardContent>
@@ -552,15 +552,15 @@ export default function ActorModelAssignmentBoard() {
                     </Badge>
                   </div>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    Drag visible groups into the left column. Changes save
-                    automatically.
+                    Arraste os grupos visíveis para a coluna esquerda. As
+                    alterações são guardadas automaticamente.
                   </p>
                 </div>
 
                 <div className="flex items-center gap-2">
                   <Button variant="outline" onClick={() => void handleReload()}>
                     <RefreshCw data-icon="inline-start" />
-                    Reload
+                    Recarregamento
                   </Button>
                   {saving ? (
                     <div className="text-sm text-muted-foreground">
@@ -572,10 +572,11 @@ export default function ActorModelAssignmentBoard() {
             ) : (
               <div>
                 <h1 className="text-xl font-semibold text-foreground">
-                  Actor Assignment
+                  Atribuição de Agente
                 </h1>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Select an actor from the left to manage its model chain.
+                  Selecione um ator da esquerda para gerenciar sua cadeia de
+                  modelos.
                 </p>
               </div>
             )}
@@ -591,9 +592,10 @@ export default function ActorModelAssignmentBoard() {
               <div className="grid gap-4 xl:grid-cols-2">
                 <Card>
                   <CardHeader>
-                    <CardTitle>Assigned Order</CardTitle>
+                    <CardTitle>Ordem atribuída</CardTitle>
                     <CardDescription>
-                      Top to bottom is the failover order used for this actor.
+                      De cima para baixo é a ordem de falhas usadas para este
+                      ator.
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="flex flex-col gap-2">
@@ -640,10 +642,11 @@ export default function ActorModelAssignmentBoard() {
                         className="rounded-2xl border border-dashed border-border px-4 py-12 text-center"
                       >
                         <div className="font-medium text-foreground">
-                          No assigned groups
+                          Nenhum grupo atribuído
                         </div>
                         <div className="mt-1 text-sm text-muted-foreground">
-                          Drag visible groups here to build the actor chain.
+                          Arrastar grupos visíveis aqui para construir a cadeia
+                          de atores.
                         </div>
                       </div>
                     )}
@@ -652,9 +655,9 @@ export default function ActorModelAssignmentBoard() {
 
                 <Card>
                   <CardHeader>
-                    <CardTitle>Visible Groups</CardTitle>
+                    <CardTitle>Grupos visíveis</CardTitle>
                     <CardDescription>
-                      Drag any visible group into the assigned column.
+                      Arrastar qualquer grupo visível para a coluna atribuída.
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="flex flex-col gap-3">
@@ -714,10 +717,10 @@ export default function ActorModelAssignmentBoard() {
                     ) : (
                       <div className="rounded-2xl border border-dashed border-border px-4 py-12 text-center">
                         <div className="font-medium text-foreground">
-                          No more visible groups
+                          Não há mais grupos visíveis
                         </div>
                         <div className="mt-1 text-sm text-muted-foreground">
-                          Everything currently visible is already assigned.
+                          Tudo o que é atualmente visível já foi atribuído.
                         </div>
                       </div>
                     )}
@@ -727,9 +730,10 @@ export default function ActorModelAssignmentBoard() {
             ) : (
               <Card className="max-w-xl">
                 <CardHeader>
-                  <CardTitle>Select an actor</CardTitle>
+                  <CardTitle>Selecionar um agente</CardTitle>
                   <CardDescription>
-                    Choose an actor on the left to edit its assignment board.
+                    Escolha um ator à esquerda para editar o quadro de
+                    atribuições.
                   </CardDescription>
                 </CardHeader>
               </Card>

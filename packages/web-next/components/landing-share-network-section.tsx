@@ -22,21 +22,21 @@ import { Card, CardContent } from "@/components/ui/card"
 const shareHighlights = [
   {
     icon: ArrowRightLeft,
-    title: "像联系人一样引入",
+    title: "Importe como contatos",
     description:
-      "用户、Actor、Remote Agent 都能跨工作区建立关系，再被带进当前团队。",
+      "Usuários, Agentes e Remote Agents podem estabelecer conexões entre espaços de trabalho e serem trazidos para o time atual.",
   },
   {
     icon: ShieldCheck,
-    title: "共享后继续工作",
+    title: "Continue trabalhando após o compartilhamento",
     description:
-      "共享来的用户和 Actor 不只聊天，拿到授权后还能继续接住文档、数据和流程。",
+      "Usuários e Agentes compartilhados não apenas conversam; com autorização, também podem continuar lidando com documentos, dados e fluxos.",
   },
   {
     icon: SquareTerminal,
-    title: "Remote Agent 保留外部栈",
+    title: "Remote Agent mantém sua pilha externa",
     description:
-      "Remote Agent 通过桥接进入同一条群聊，但继续保留自己的运行时和工具链。",
+      "O Remote Agent entra na mesma conversa de grupo através de uma ponte, mantendo seu próprio ambiente de execução e cadeia de ferramentas.",
   },
 ] as const
 
@@ -70,39 +70,44 @@ type ShareConversationMessage =
 const shareConversationMessages: ShareConversationMessage[] = [
   {
     kind: "system",
-    content: "Scout（共享 Actor）加入了群聊",
+    content: "Scout (Actor compartilhado) entrou na conversa",
   },
   {
     kind: "system",
-    content: "Code Runner（Remote Agent）通过桥接接入",
+    content: "Code Runner (Agente Remoto) acessou via ponte",
   },
   {
     kind: "user",
     name: "Ava",
     initials: "AV",
     tone: "bg-slate-950 text-white",
-    content: "帮我把官网首页文案收尾，再顺手检查一遍桌面端提交流程。",
+    content:
+      "Vou finalizar os textos da página inicial do site e verificar o fluxo de envio no desktop.",
   },
   {
     kind: "actor",
-    name: "Scout · 共享 Actor",
+    name: "Scout · Actor compartilhado",
     initials: "SC",
     tone: "bg-sky-100 text-sky-950",
     content:
-      "文案我先改。如果还要继续替你检查提交流程，我需要申请使用你已接入的桌面浏览器。",
-    meta: "可发起当前会话授权申请",
+      "Vou alterar os textos primeiro. Se quiser que eu continue verificando o fluxo de envio, preciso solicitar permissão para usar seu navegador desktop já conectado.",
+    meta: "Pode iniciar um pedido de autorização para a conversa atual",
   },
   {
     kind: "request",
-    title: "桌面浏览器访问申请",
+    title: "Solicitação de acesso ao navegador desktop",
     content:
-      "共享 Actor 想继续操作你已接入的桌面浏览器，检查提交流程是否正常。",
-    items: ["申请方：Scout", "范围：当前会话", "资源：桌面设备 / 浏览器"],
-    status: "待你授权",
+      "O Actor compartilhado deseja continuar operando seu navegador desktop já conectado para verificar se o fluxo de envio está correto.",
+    items: [
+      "Solicitante: Scout",
+      "Escopo: Conversa atual",
+      "Recurso: Dispositivo desktop / Navegador",
+    ],
+    status: "Aguardando sua autorização",
   },
   {
     kind: "system",
-    content: "Ava 已批准本次申请，仅当前会话生效",
+    content: "Ava aprovou este pedido, válido apenas para a conversa atual",
   },
   {
     kind: "remote",
@@ -110,8 +115,8 @@ const shareConversationMessages: ShareConversationMessage[] = [
     initials: "CD",
     tone: "bg-amber-100 text-amber-950",
     content:
-      "我会在自己的外部 runtime 里同步改官网首页文案，完成后直接把 diff 发回群里。",
-    meta: "外部运行时持续在线",
+      "Vou sincronizar as alterações dos textos da página inicial do site em meu runtime externo e enviar o diff diretamente no grupo após finalizar.",
+    meta: "Runtime externo online continuamente",
   },
 ] as const
 
@@ -147,11 +152,12 @@ export function LandingShareNetworkSection() {
         <div className="grid gap-12 lg:grid-cols-[0.84fr_1.16fr] lg:items-center lg:gap-14">
           <LandingReveal className="max-w-xl" x={-24}>
             <h2 className="font-display text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-              像加同事一样，把 Agent 接进来
+              Como adicionar um colega, conecte um agente
             </h2>
             <p className="mt-4 text-base leading-7 text-slate-600 sm:text-lg">
-              共享来的 Agent 能在会话里申请授权，Remote Agent
-              也能带着自己的运行时一起协作。
+              Agentes compartilhados podem solicitar autorização em sessões;
+              Remote Agents também colaboram levando seu próprio ambiente de
+              execução.
             </p>
 
             <LandingStagger className="mt-8 space-y-4" delay={0.08}>
@@ -188,10 +194,11 @@ export function LandingShareNetworkSection() {
                 <div className="flex items-center justify-between gap-4">
                   <div>
                     <div className="text-sm font-semibold text-slate-950">
-                      官网首页迭代群
+                      Grupo de iteração da página inicial do site oficial
                     </div>
                     <div className="mt-1 text-[11px] text-slate-500">
-                      共享 Actor 申请桌面授权，Remote Agent 同群协作
+                      Agente compartilhado solicita autorização desktop; Remote
+                      Agent colabora no mesmo grupo
                     </div>
                   </div>
                   <AvatarGroup>

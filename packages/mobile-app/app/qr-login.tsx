@@ -18,7 +18,10 @@ import { useSession } from "@/providers/session-provider"
 import { theme } from "@/theme/tokens"
 
 function getErrorMessage(error: unknown) {
-  return getAuthErrorMessage(error, "无法读取二维码登录请求。")
+  return getAuthErrorMessage(
+    error,
+    "Não foi possível ler o pedido de login via QR code."
+  )
 }
 
 type DeviceStatus = "claiming" | "pending" | "approved" | "denied" | "error"
@@ -35,7 +38,7 @@ export default function QrLoginScreen() {
 
   useEffect(() => {
     if (!userCode) {
-      setError("缺少设备登录验证码。")
+      setError("Falta o código de verificação para login no dispositivo.")
       setStatus("error")
       return
     }
@@ -115,20 +118,23 @@ export default function QrLoginScreen() {
   return (
     <ScreenScroll bottomPadding={32}>
       <SectionHeader
-        eyebrow="Verification"
-        title="确认 Web 登录"
-        subtitle="确认这次桌面端登录请求是否由你本人发起。请核对验证码与电脑屏幕上显示的一致。"
+        eyebrow="Verificação"
+        title="Confirmar login Web"
+        subtitle="Confirme se este pedido de login do desktop foi iniciado por você mesmo. Verifique se o código está consistente com a tela do computador."
       />
 
       {status === "claiming" ? (
         <Card>
-          <LoadingBlock label="正在读取登录请求..." />
+          <LoadingBlock label="Lendo o pedido de login..." />
         </Card>
       ) : status === "error" ? (
         <EmptyState
           icon="shield-off"
-          title="无法确认这个登录"
-          description={error || "设备登录请求不存在或已经失效。"}
+          title="Não foi possível confirmar este login"
+          description={
+            error ||
+            "O pedido de login do dispositivo não existe ou já expirou."
+          }
         />
       ) : (
         <Card style={styles.confirmCard}>
@@ -149,33 +155,33 @@ export default function QrLoginScreen() {
             <View style={styles.headlineText}>
               <Text style={styles.title}>
                 {status === "pending"
-                  ? "桌面端正在等待你的确认"
+                  ? "O desktop está aguardando sua confirmação"
                   : status === "approved"
-                    ? "这次 Web 登录已批准"
-                    : "这次 Web 登录已拒绝"}
+                    ? "Este login Web foi aprovado"
+                    : "Este login Web foi recusado"}
               </Text>
               <Text style={styles.subtitle}>
                 {status === "pending"
-                  ? "请核对下方验证码与电脑上显示的一致，再批准登录。"
-                  : "如果这是你本人操作，现在可以回到电脑继续使用。"}
+                  ? "Verifique se o código abaixo é consistente com o exibido no computador, e então confirme o login."
+                  : "Se for você mesmo que está operando, agora pode voltar ao computador para continuar usando."}
               </Text>
             </View>
           </View>
 
           <View style={styles.metaGrid}>
-            <MetaRow label="验证码" value={userCode ?? "-"} />
+            <MetaRow label="Código de verificação" value={userCode ?? "-"} />
             <MetaRow
-              label="当前账号"
-              value={user?.name || user?.email || "当前账号"}
+              label="Conta atual"
+              value={user?.name || user?.email || "Conta atual"}
             />
             <MetaRow
-              label="状态"
+              label="Status"
               value={
                 status === "pending"
-                  ? "待确认"
+                  ? "Pendente para confirmação"
                   : status === "approved"
-                    ? "已批准"
-                    : "已拒绝"
+                    ? "Aprovado"
+                    : "Rejeitado"
               }
             />
           </View>
@@ -185,13 +191,15 @@ export default function QrLoginScreen() {
           {status === "pending" ? (
             <View style={styles.actions}>
               <Button
-                label={action === "approve" ? "批准中..." : "批准登录"}
+                label={action === "approve" ? "Aprovando..." : "Aprovar login"}
                 icon="shield"
                 onPress={() => void handleApprove()}
                 disabled={action !== null}
               />
               <Button
-                label={action === "deny" ? "拒绝中..." : "拒绝此次登录"}
+                label={
+                  action === "deny" ? "Rejeitando..." : "Rejeitar este login"
+                }
                 variant="ghost"
                 icon="x"
                 onPress={() => void handleReject()}

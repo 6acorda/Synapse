@@ -10,48 +10,54 @@ import { Card, CardContent } from "@/components/ui/card"
 const pluginHighlights = [
   {
     icon: ShieldCheck,
-    title: "官方维护",
-    description: "内置和官方维护能力直接可用，不必再自己先搭一层集成。",
+    title: "Mantido oficialmente",
+    description:
+      "Capacidades nativas e mantidas oficialmente estão prontas para uso sem necessidade de criar uma camada de integração adicional",
   },
   {
     icon: PlugZap,
-    title: "装到工作区",
-    description: "插件先进入工作区，再按角色、会话或团队范围发放给合适的人。",
+    title: "Instalar no espaço de trabalho",
+    description:
+      "Os plugins entram no espaço de trabalho primeiro, depois são distribuídos às pessoas adequadas conforme função, sessão ou escopo da equipe",
   },
   {
     icon: LockKeyhole,
-    title: "统一授权",
-    description: "谁能装、谁能用、在哪些范围生效，都能在同一处管理。",
+    title: "Permissão unificada",
+    description:
+      "Quem pode instalar, quem pode usar e em quais escopos é válido podem ser gerenciados em um único local",
   },
 ] as const
 
 const pluginCards = [
   {
     name: "Zhipu Toolkit",
-    summary: "网页搜索、文档读取、OCR 和信息采集",
-    meta: "官方维护",
-    action: "安装到工作区",
+    summary: "Busca na web, leitura de documentos, OCR e coleta de informações",
+    meta: "Mantido oficialmente",
+    action: "Instalar no espaço de trabalho",
     accent: "bg-sky-100 text-sky-900",
   },
   {
     name: "Browser Operator",
-    summary: "让数字员工直接操作浏览器，完成真实页面里的执行任务。",
-    meta: "官方维护",
-    action: "授权给角色",
+    summary:
+      "Permita que os agentes digitais operem o navegador diretamente, executando tarefas em páginas reais.",
+    meta: "Mantido oficialmente",
+    action: "Autorizar para o papel",
     accent: "bg-emerald-100 text-emerald-900",
   },
   {
     name: "Docs Connector",
-    summary: "把文档、知识库和附件接进同一条工作链里。",
-    meta: "工作区常用",
-    action: "安装并授权",
+    summary:
+      "Conecte documentos, bases de conhecimento e anexos na mesma cadeia de trabalho.",
+    meta: "Frequentes no espaço de trabalho",
+    action: "Instalar e autorizar",
     accent: "bg-amber-100 text-amber-900",
   },
   {
     name: "SQL Access",
-    summary: "让分析和运营角色按权限读取结构化数据。",
-    meta: "受控访问",
-    action: "配置访问范围",
+    summary:
+      "Permita que as funções Análise e Operações leiam dados estruturados com permissão.",
+    meta: "Acesso controlado",
+    action: "Configurar o escopo de acesso",
     accent: "bg-violet-100 text-violet-900",
   },
 ] as const
@@ -67,10 +73,14 @@ export function LandingPluginMarketSection() {
         <div className="grid gap-12 lg:grid-cols-[0.84fr_1.16fr] lg:items-center lg:gap-14">
           <LandingReveal className="max-w-xl" x={-24}>
             <h2 className="font-display text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-              插件先进入工作区，再交给角色去用
+              Os plugins entram primeiro no espaço de trabalho, depois são
+              entregues aos agentes para uso.
             </h2>
             <p className="mt-4 text-base leading-7 text-slate-600 sm:text-lg">
-              搜索、安装、分配、授权都在同一个后台完成。插件先成为工作区资源，再交给合适的角色和会话去调用
+              Busca, instalação, atribuição e autorização são concluídas em um
+              único painel administrativo. Os plugins tornam-se recursos do
+              espaço de trabalho antes de serem chamados por agentes ou sessões
+              adequadas.
             </p>
 
             <LandingStagger className="mt-8 space-y-4" delay={0.08}>
@@ -107,15 +117,16 @@ export function LandingPluginMarketSection() {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="text-sm font-semibold text-slate-950">
-                      官方插件市场
+                      Mercado oficial de plugins
                     </div>
                     <div className="mt-1 text-[11px] text-slate-500">
-                      先安装到工作区，再按规则分配给数字团队
+                      Instale primeiro no espaço de trabalho, depois distribua
+                      para a equipe digital conforme regras.
                     </div>
                   </div>
                   <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-500">
                     <Search className="size-4" />
-                    搜索官方插件
+                    Busque plugins oficiais
                   </div>
                 </div>
               </div>
@@ -127,16 +138,16 @@ export function LandingPluginMarketSection() {
                   y={14}
                 >
                   <span className="rounded-full border border-slate-200 bg-white px-3 py-1">
-                    研究
+                    Pesquisa
                   </span>
                   <span className="rounded-full border border-slate-200 bg-white px-3 py-1">
-                    浏览器
+                    Navegador
                   </span>
                   <span className="rounded-full border border-slate-200 bg-white px-3 py-1">
-                    文档
+                    Documentação
                   </span>
                   <span className="rounded-full border border-slate-200 bg-white px-3 py-1">
-                    数据
+                    Dados
                   </span>
                 </LandingReveal>
 

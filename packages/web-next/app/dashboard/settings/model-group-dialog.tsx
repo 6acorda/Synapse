@@ -128,19 +128,19 @@ export default function ModelGroupDialog({
       <DialogContent className="border-gray-200 bg-white ring-1 ring-gray-200 sm:max-w-md dark:border-white/10 dark:bg-gray-900 dark:ring-white/10">
         <DialogHeader>
           <DialogTitle>
-            {group ? "Edit Model Group" : "Create Model Group"}
+            {group ? "Editar Grupo de Modelo" : "Criar um grupo modelo"}
           </DialogTitle>
           <DialogDescription>
             {group
-              ? "Update group configuration"
-              : "Create a new model group to manage AI routing"}
+              ? "Atualizar a configuração do grupo"
+              : "Criar um novo grupo de modelos para gerenciar roteamento de IA"}
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4 py-2">
           {!group && (availableScopes?.length || 0) > 1 ? (
             <div className="space-y-2">
-              <Label>Scope</Label>
+              <Label>Ámbito de aplicação</Label>
               <select
                 value={selectedScope}
                 onChange={(event) =>
@@ -151,10 +151,10 @@ export default function ModelGroupDialog({
                 {availableScopes?.map((option) => (
                   <option key={option} value={option}>
                     {option === MODEL_GROUP_OWNER_TYPE.WORKSPACE
-                      ? "Workspace"
+                      ? "Espaço de trabalho"
                       : option === MODEL_GROUP_OWNER_TYPE.PLATFORM
-                        ? "Platform"
-                        : "Member"}
+                        ? "Plataforma"
+                        : "Membro"}
                   </option>
                 ))}
               </select>
@@ -162,27 +162,27 @@ export default function ModelGroupDialog({
           ) : null}
 
           <div className="space-y-2">
-            <Label>Name</Label>
+            <Label>Nome</Label>
             <Input
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Primary Models"
+              placeholder="Por exemplo, Modelos primários"
               className="border-gray-200 bg-gray-50 focus:border-blue-500/40 dark:border-white/10 dark:bg-white/5"
             />
           </div>
 
           <div className="space-y-2">
-            <Label>Description</Label>
+            <Label>Descrição</Label>
             <Input
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Optional description"
+              placeholder="Descrição opcional"
               className="border-gray-200 bg-gray-50 focus:border-blue-500/40 dark:border-white/10 dark:bg-white/5"
             />
           </div>
 
           <div className="space-y-2">
-            <Label>Routing Strategy</Label>
+            <Label>Estratégia de roteamento</Label>
             <div className="grid gap-2">
               {MODEL_GROUP_ROUTING_OPTIONS.map((s) => (
                 <label
@@ -219,7 +219,9 @@ export default function ModelGroupDialog({
               onChange={(e) => setIsDefault(e.target.checked)}
               className="accent-primary"
             />
-            <span className="text-sm">Set as default group for this scope</span>
+            <span className="text-sm">
+              Definido como grupo padrão para este escopo
+            </span>
           </label>
         </div>
 
@@ -229,14 +231,14 @@ export default function ModelGroupDialog({
             onClick={() => onOpenChange(false)}
             className="border-gray-200 dark:border-white/10"
           >
-            Cancel
+            Cancelar
           </Button>
           <Button
             onClick={handleSave}
             disabled={saving || !name.trim()}
             className="bg-primary hover:bg-primary/80"
           >
-            {saving ? "Saving..." : group ? "Update" : "Create"}
+            {saving ? "Saving..." : group ? "Atualização" : "Criar"}
           </Button>
         </DialogFooter>
       </DialogContent>

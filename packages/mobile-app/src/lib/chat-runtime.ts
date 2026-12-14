@@ -490,7 +490,9 @@ export class ChatRuntime {
             ...getConversationMetaOrDefault(snapshotValue, conversationId),
             loadingLatest: false,
             latestLoadError:
-              error instanceof Error ? error.message : "加载聊天记录失败。",
+              error instanceof Error
+                ? error.message
+                : "Falha ao carregar o histórico de conversas.",
           },
         },
       }))
@@ -900,7 +902,10 @@ export class ChatRuntime {
 
       this.replaceState({
         ...this.state,
-        error: error instanceof Error ? error.message : "消息同步初始化失败。",
+        error:
+          error instanceof Error
+            ? error.message
+            : "Falha ao inicializar a sincronização de mensagens.",
       })
     }
   }
@@ -1445,7 +1450,7 @@ export class ChatRuntime {
                 // preserves the original failure time across retries (catch path).
                 firstFailedAt: queuedEntry.firstFailedAt ?? nowIsoInstant(),
                 lastErrorMessage:
-                  error instanceof Error ? error.message : "发送失败",
+                  error instanceof Error ? error.message : "Envio falhou",
               },
             },
           }

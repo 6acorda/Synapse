@@ -38,19 +38,19 @@ function buildSearchDetailParams(match: IdentitySearchMatchView) {
 function requestStateLabel(match: IdentitySearchMatchView) {
   switch (match.state) {
     case IDENTITY_SEARCH_MATCH_STATE.SAME_WORKSPACE_MEMBER:
-      return "同工作区成员"
+      return "Membro do mesmo workspace"
     case IDENTITY_SEARCH_MATCH_STATE.FRIEND:
     case IDENTITY_SEARCH_MATCH_STATE.EXISTING:
-      return "已建立关系"
+      return "Relação estabelecida"
     case IDENTITY_SEARCH_MATCH_STATE.PENDING_REQUEST:
     case IDENTITY_SEARCH_MATCH_STATE.PENDING_APPROVAL:
-      return "等待处理"
+      return "Aguardando processamento"
     case IDENTITY_SEARCH_MATCH_STATE.APPROVAL_REQUIRED:
-      return "需要批准"
+      return "Precisa de aprovação"
     case IDENTITY_SEARCH_MATCH_STATE.AVAILABLE:
-      return "可直接发起"
+      return "Pode iniciar uma conversa"
     default:
-      return "可发起连接"
+      return "Pode iniciar conexão"
   }
 }
 
@@ -97,7 +97,7 @@ export default function DiscoverContactsScreen() {
         setError(
           nextError instanceof Error
             ? nextError.message
-            : "远端联系人发现失败。"
+            : "Falha ao encontrar contato remoto."
         )
       } finally {
         if (!cancelled) {
@@ -156,10 +156,14 @@ export default function DiscoverContactsScreen() {
             : item
         )
       )
-      setMessage("连接请求已提交，等待对方处理。")
+      setMessage(
+        "Solicitação de conexão enviada, aguardando processamento pelo outro."
+      )
     } catch (nextError) {
       setError(
-        nextError instanceof Error ? nextError.message : "发起连接失败。"
+        nextError instanceof Error
+          ? nextError.message
+          : "Falha ao iniciar conexão."
       )
     } finally {
       setSubmittingProfileId(null)
@@ -173,21 +177,24 @@ export default function DiscoverContactsScreen() {
           <Feather name="chevron-left" size={20} color={theme.colors.text} />
         </Pressable>
         <Text numberOfLines={1} style={styles.headerTitle}>
-          远端发现
+          Descoberta remota
         </Text>
         <View style={styles.headerSpacer} />
       </View>
 
       <SectionBlock>
         <Text style={styles.tipText}>
-          搜索别的工作区里的成员或角色，然后直接发起关系请求；已经建立关系的对象会直接带你进入联系人详情。
+          Pesquise membros ou funções em outros espaços de trabalho e inicie um
+          pedido de relacionamento diretamente; objetos com relacionamento
+          estabelecido serão redirecionados diretamente para os detalhes do
+          contato.
         </Text>
         <View style={styles.searchShell}>
           <Feather name="search" size={16} color={theme.colors.textSoft} />
           <TextInput
             value={search}
             onChangeText={setSearch}
-            placeholder="搜索工作区、成员名、邮箱或角色名"
+            placeholder="Pesquisar espaço de trabalho, nome do membro, e-mail ou nome da função"
             placeholderTextColor={theme.colors.textSoft}
             style={styles.searchInput}
           />
@@ -197,13 +204,13 @@ export default function DiscoverContactsScreen() {
 
       {loading ? (
         <SectionBlock>
-          <LoadingBlock label="正在搜索远端联系人..." />
+          <LoadingBlock label="Buscando contatos remotos..." />
         </SectionBlock>
       ) : error ? (
         <SectionBlock>
           <EmptyState
             icon="alert-circle"
-            title="远端联系人发现失败"
+            title="Falha ao encontrar contato remoto"
             description={error}
           />
         </SectionBlock>
@@ -211,16 +218,16 @@ export default function DiscoverContactsScreen() {
         <SectionBlock>
           <EmptyState
             icon="compass"
-            title="没有发现结果"
-            description="换个关键词试试，或者确认对方开启了身份搜索。"
+            title="Nenhum resultado encontrado"
+            description="Tente outro termo ou verifique se o contato ativou a pesquisa de identidade."
           />
         </SectionBlock>
       ) : (
         <>
           <SectionBlock>
             <SectionTitleRow
-              title="远端角色"
-              action={<Text style={styles.countText}>{actors.length} 个</Text>}
+              title="Função remota"
+              action={<Text style={styles.countText}>{actors.length}</Text>}
             />
             {actors.length > 0 ? (
               <View style={styles.listShell}>
@@ -253,15 +260,15 @@ export default function DiscoverContactsScreen() {
                       <Button
                         label={
                           actor.contact
-                            ? "查看详情"
+                            ? "Ver detalhes"
                             : submittingProfileId === actor.profileId
-                              ? "处理中..."
+                              ? "Em processamento..."
                               : actor.state ===
                                     IDENTITY_SEARCH_MATCH_STATE.PENDING_REQUEST ||
                                   actor.state ===
                                     IDENTITY_SEARCH_MATCH_STATE.PENDING_APPROVAL
-                                ? "等待处理"
-                                : "发起连接"
+                                ? "Aguardando processamento"
+                                : "Iniciar conexão"
                         }
                         variant={actor.contact ? "secondary" : "primary"}
                         onPress={() => void handleRequest(actor)}
@@ -281,16 +288,16 @@ export default function DiscoverContactsScreen() {
             ) : (
               <EmptyState
                 icon="cpu"
-                title="没有匹配到远端角色"
-                description="可以尝试搜索角色名称、职能或工作区名称。"
+                title="Nenhum agente remoto correspondente encontrado"
+                description="Você pode tentar pesquisar pelo nome do agente, função ou nome do espaço de trabalho."
               />
             )}
           </SectionBlock>
 
           <SectionBlock>
             <SectionTitleRow
-              title="远端成员"
-              action={<Text style={styles.countText}>{members.length} 个</Text>}
+              title="Membros remotos"
+              action={<Text style={styles.countText}>{members.length}</Text>}
             />
             {members.length > 0 ? (
               <View style={styles.listShell}>
@@ -298,7 +305,7 @@ export default function DiscoverContactsScreen() {
                   <View key={member.profileId} style={styles.discoveryCard}>
                     <View style={styles.discoveryHeader}>
                       <Avatar
-                        name={member.title || "远端成员"}
+                        name={member.title || "Membros remotos"}
                         uri={member.avatarUrl || undefined}
                         icon="user"
                         size={46}
@@ -306,12 +313,13 @@ export default function DiscoverContactsScreen() {
                       <View style={styles.discoveryBody}>
                         <View style={styles.discoveryTitleLine}>
                           <Text style={styles.rowTitle}>
-                            {member.title || "未命名成员"}
+                            {member.title || "Membro sem nome"}
                           </Text>
                           <Pill label={member.workspace.name} tone="accent" />
                         </View>
                         <Text style={styles.rowSubtitle}>
-                          {member.subtitle || "暂无补充信息"}
+                          {member.subtitle ||
+                            "Sem informações adicionais disponíveis"}
                         </Text>
                         <Text style={styles.rowCopy}>
                           {requestStateLabel(member)}
@@ -322,15 +330,15 @@ export default function DiscoverContactsScreen() {
                       <Button
                         label={
                           member.contact
-                            ? "查看详情"
+                            ? "Ver detalhes"
                             : submittingProfileId === member.profileId
-                              ? "处理中..."
+                              ? "Em processamento..."
                               : member.state ===
                                     IDENTITY_SEARCH_MATCH_STATE.PENDING_REQUEST ||
                                   member.state ===
                                     IDENTITY_SEARCH_MATCH_STATE.PENDING_APPROVAL
-                                ? "等待处理"
-                                : "发起连接"
+                                ? "Aguardando processamento"
+                                : "Iniciar conexão"
                         }
                         variant={member.contact ? "secondary" : "primary"}
                         onPress={() => void handleRequest(member)}
@@ -350,8 +358,8 @@ export default function DiscoverContactsScreen() {
             ) : (
               <EmptyState
                 icon="users"
-                title="没有匹配到远端成员"
-                description="可以尝试搜索姓名、邮箱或工作区名称。"
+                title="Nenhum membro remoto correspondente encontrado"
+                description="Você pode tentar pesquisar por nome, e-mail ou nome do espaço de trabalho."
               />
             )}
           </SectionBlock>

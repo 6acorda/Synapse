@@ -79,28 +79,30 @@ type ModelItemFormState = {
 const SERVER_TOOLS = [
   {
     key: MODEL_SERVER_TOOL.WEB_SEARCH,
-    label: "Web Search",
-    description: "Allow the model to search the web for real-time information",
+    label: "Pesquisa na web",
+    description:
+      "Permitir que o modelo busque na web por informações em tempo real",
   },
   {
     key: MODEL_SERVER_TOOL.WEB_FETCH,
-    label: "Web Fetch",
-    description: "Allow the model to fetch and read full web page content",
+    label: "Leitura de páginas web",
+    description:
+      "Permitir que o modelo obtenha e leia o conteúdo completo da página web",
   },
 ]
 
 const MULTIMODAL_TYPES = [
-  { key: "image", label: "Images" },
-  { key: "audio", label: "Audio" },
-  { key: "video", label: "Video" },
-  { key: "document", label: "Documents" },
+  { key: "image", label: "Imagens" },
+  { key: "audio", label: "Áudio" },
+  { key: "video", label: "Vídeo" },
+  { key: "document", label: "Documentos" },
 ]
 
 const VENDOR_OPTIONS = listModelVendorDefinitions()
 const DEFAULT_VENDOR = VENDOR_OPTIONS[0]?.vendor || "anthropic"
 const API_STYLE_OPTIONS = [
   { value: MODEL_API_STYLE.CHAT, label: "Chat Completions" },
-  { value: MODEL_API_STYLE.RESPONSES, label: "Responses API" },
+  { value: MODEL_API_STYLE.RESPONSES, label: "API Responses" },
 ] as const
 
 function createFormState(item?: ModelItem | null): ModelItemFormState {
@@ -259,16 +261,18 @@ function ConfigListItem({
             {item.providerKind ? (
               <Badge variant="outline">{item.providerKind}</Badge>
             ) : null}
-            {!item.isEnabled ? <Badge variant="outline">Disabled</Badge> : null}
+            {!item.isEnabled ? (
+              <Badge variant="outline">Desativado</Badge>
+            ) : null}
           </div>
           <div className="mt-1 truncate text-sm text-muted-foreground">
-            {item.modelName || "No model configured"}
+            {item.modelName || "Nenhum modelo configurado"}
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-            <span>Priority {item.priority}</span>
-            <span>Weight {item.weight}</span>
+            <span>Prioridade {item.priority}</span>
+            <span>Peso {item.weight}</span>
             {item.maxOutputTokens ? (
-              <span>{item.maxOutputTokens} tokens</span>
+              <span>{item.maxOutputTokens} Tokens</span>
             ) : null}
           </div>
         </div>
@@ -318,10 +322,10 @@ export default function ModelGroupBrowser({
         typeof parsed !== "object" ||
         Array.isArray(parsed)
       )
-        return "Provider options must be a JSON object."
+        return "As opções de fornecedor devem ser um objeto JSON."
       return ""
     } catch {
-      return "Provider options must be valid JSON."
+      return "As opções de fornecedor devem ser JSON válidas."
     }
   })()
   const modelDatalistId = `browser-model-options-${itemDraft.vendor}`.replace(
@@ -431,16 +435,16 @@ export default function ModelGroupBrowser({
 
   const emptyLabel =
     scope === MODEL_GROUP_OWNER_TYPE.PLATFORM
-      ? "No platform model groups configured"
+      ? "Nenhum grupo de modelo da plataforma configurado"
       : scope === MODEL_GROUP_OWNER_TYPE.WORKSPACE_MEMBER
-        ? "No member model groups configured"
-        : "No workspace model groups configured"
+        ? "Nenhum grupo de modelo de membro configurado"
+        : "Nenhum grupo de modelo do espaço de trabalho configurado"
 
   const editorTitle = currentItem
     ? currentItem.displayName
     : selectedGroup
-      ? "New Model Config"
-      : "Select a model group"
+      ? "Nova Configuração de Modelo"
+      : "Selecionar um grupo modelo"
 
   function handleNewItem() {
     setSelectedItemId(null)
@@ -603,10 +607,10 @@ export default function ModelGroupBrowser({
           <div className="mb-3 flex items-start justify-between gap-3">
             <div>
               <div className="text-sm font-medium text-foreground">
-                Model Groups
+                Grupos de Modelo
               </div>
               <div className="text-sm text-muted-foreground">
-                Select a group to inspect its configs.
+                Escolha um grupo para inspecionar os config.
               </div>
             </div>
             <Button
@@ -617,7 +621,7 @@ export default function ModelGroupBrowser({
               }}
             >
               <Plus data-icon="inline-start" />
-              New
+              Novos
             </Button>
           </div>
           <div className="relative">
@@ -625,7 +629,7 @@ export default function ModelGroupBrowser({
             <Input
               value={groupSearch}
               onChange={(event) => setGroupSearch(event.target.value)}
-              placeholder="Search groups..."
+              placeholder="Grupos de busca..."
               className="pl-9"
             />
           </div>
@@ -658,7 +662,8 @@ export default function ModelGroupBrowser({
                     {emptyLabel}
                   </div>
                   <div className="text-sm text-muted-foreground">
-                    Create a model group to start managing routing.
+                    Criar um grupo de modelos para começar a gerenciar o
+                    roteamento.
                   </div>
                 </div>
               </CardContent>
@@ -696,7 +701,7 @@ export default function ModelGroupBrowser({
                     }
                   >
                     <RefreshCw data-icon="inline-start" />
-                    Refresh
+                    Atualizar
                   </Button>
                   <Button
                     variant="outline"
@@ -706,7 +711,7 @@ export default function ModelGroupBrowser({
                       setGroupDialogOpen(true)
                     }}
                   >
-                    Edit
+                    Edição
                   </Button>
                 </div>
               </div>
@@ -717,14 +722,16 @@ export default function ModelGroupBrowser({
               ) : null}
               <Button size="sm" onClick={handleNewItem}>
                 <Plus data-icon="inline-start" />
-                New Config
+                Nova configuração
               </Button>
             </div>
           ) : (
             <div>
-              <div className="text-sm font-medium text-foreground">Configs</div>
+              <div className="text-sm font-medium text-foreground">
+                Configuras
+              </div>
               <div className="text-sm text-muted-foreground">
-                Select a model group first.
+                Selecione um grupo modelo primeiro.
               </div>
             </div>
           )}
@@ -743,10 +750,10 @@ export default function ModelGroupBrowser({
                 <Cpu className="size-10 text-muted-foreground/60" />
                 <div>
                   <div className="font-medium text-foreground">
-                    No group selected
+                    Nenhum grupo selecionado
                   </div>
                   <div className="text-sm text-muted-foreground">
-                    Pick a model group to browse its configs.
+                    Escolha um grupo modelo para navegar nas suas configuras.
                   </div>
                 </div>
               </CardContent>
@@ -768,10 +775,10 @@ export default function ModelGroupBrowser({
                 <Cpu className="size-10 text-muted-foreground/60" />
                 <div>
                   <div className="font-medium text-foreground">
-                    No configs yet
+                    Ainda não há config.
                   </div>
                   <div className="text-sm text-muted-foreground">
-                    Create the first model config for this group.
+                    Crie a primeira configuração do modelo para este grupo.
                   </div>
                 </div>
               </CardContent>
@@ -791,9 +798,9 @@ export default function ModelGroupBrowser({
                 <p className="mt-1 text-sm text-muted-foreground">
                   {selectedGroup
                     ? currentItem
-                      ? "Edit the selected config. Saving creates a new config revision."
-                      : "Configure a new model for the selected group."
-                    : "Select a group and a config from the left to start editing."}
+                      ? "Edicionar a configuração selecionada. Salvar cria uma nova revisão de configuração."
+                      : "Configurar um novo modelo para o grupo selecionado."
+                    : "Selecione um grupo e uma configuração da esquerda para começar a editar."}
                 </p>
               </div>
               {selectedGroup ? (
@@ -804,7 +811,7 @@ export default function ModelGroupBrowser({
                       onClick={() => void handleDeleteItem()}
                     >
                       <Trash2 data-icon="inline-start" />
-                      Delete
+                      Excluir
                     </Button>
                   ) : null}
                   <Button
@@ -817,7 +824,7 @@ export default function ModelGroupBrowser({
                     }
                   >
                     <Save data-icon="inline-start" />
-                    {savingItem ? "Saving..." : "Save"}
+                    {savingItem ? "Saving..." : "Salvar"}
                   </Button>
                 </div>
               ) : null}
@@ -829,15 +836,15 @@ export default function ModelGroupBrowser({
               <div className="grid gap-6 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
                 <Card>
                   <CardHeader>
-                    <CardTitle>Config</CardTitle>
+                    <CardTitle>Configuração</CardTitle>
                     <CardDescription>
-                      Provider, endpoint, model name, limits, and runtime
-                      toggles.
+                      Fornecedor, ponto final, nome do modelo, limites e
+                      interruptores de tempo de execução.
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="flex flex-col gap-4">
                     <div className="space-y-2">
-                      <Label>Display Name</Label>
+                      <Label>Nome de exibição</Label>
                       <Input
                         value={itemDraft.displayName}
                         onChange={(event) =>
@@ -846,13 +853,13 @@ export default function ModelGroupBrowser({
                             displayName: event.target.value,
                           }))
                         }
-                        placeholder="e.g. Claude Sonnet"
+                        placeholder="Por exemplo, Claude Sonnet"
                       />
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label>Vendor</Label>
+                        <Label>Vendedor</Label>
                         <select
                           value={itemDraft.vendor}
                           onChange={(event) =>
@@ -882,14 +889,14 @@ export default function ModelGroupBrowser({
                         </select>
                       </div>
                       <div className="space-y-2">
-                        <Label>Provider Kind</Label>
+                        <Label>Fornecedor de bondade</Label>
                         <Input value={providerKind} readOnly disabled />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label>Model Name</Label>
+                        <Label>Nome do modelo</Label>
                         <Input
                           value={itemDraft.modelName}
                           onChange={(event) =>
@@ -905,7 +912,7 @@ export default function ModelGroupBrowser({
                         />
                         {knownModels.length > 0 ? (
                           <p className="text-xs text-muted-foreground">
-                            Suggested models:{" "}
+                            Modelos sugeridos:{" "}
                             {knownModels
                               .slice(0, 6)
                               .map((model) => model.modelName)
@@ -934,7 +941,7 @@ export default function ModelGroupBrowser({
                     </div>
 
                     <div className="space-y-2">
-                      <Label>API Key</Label>
+                      <Label>Chave de API</Label>
                       <Input
                         type="password"
                         value={itemDraft.apiKey}
@@ -946,14 +953,14 @@ export default function ModelGroupBrowser({
                         }
                         placeholder={
                           currentItem
-                            ? "(leave blank to keep current)"
+                            ? "(deixe em branco para manter-se atual)"
                             : "sk-..."
                         }
                       />
                     </div>
 
                     <div className="space-y-2">
-                      <Label>Base URL</Label>
+                      <Label>URL de base</Label>
                       <Input
                         value={itemDraft.baseUrl}
                         onChange={(event) =>
@@ -971,7 +978,7 @@ export default function ModelGroupBrowser({
 
                     <div className="grid grid-cols-4 gap-4">
                       <div className="space-y-2">
-                        <Label>Max Output Tokens</Label>
+                        <Label>Tokens de saída máxima</Label>
                         <Input
                           type="number"
                           value={itemDraft.maxOutputTokens}
@@ -985,13 +992,13 @@ export default function ModelGroupBrowser({
                         />
                         {maxTokensLimit ? (
                           <p className="text-xs text-muted-foreground">
-                            This model supports up to {maxTokensLimit} output
-                            tokens.
+                            Este modelo suporta até {maxTokensLimit} Tokens de
+                            saída.
                           </p>
                         ) : null}
                       </div>
                       <div className="space-y-2">
-                        <Label>Priority</Label>
+                        <Label>Prioridade</Label>
                         <Input
                           type="number"
                           value={itemDraft.priority}
@@ -1004,7 +1011,7 @@ export default function ModelGroupBrowser({
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label>Weight</Label>
+                        <Label>Peso</Label>
                         <Input
                           type="number"
                           value={itemDraft.weight}
@@ -1028,8 +1035,8 @@ export default function ModelGroupBrowser({
                           }
                           className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none"
                         >
-                          <option value="enabled">Enabled</option>
-                          <option value="disabled">Disabled</option>
+                          <option value="enabled">Ativado</option>
+                          <option value="disabled">Desativado</option>
                         </select>
                       </div>
                     </div>
@@ -1040,9 +1047,10 @@ export default function ModelGroupBrowser({
                   {providerKind === "openai" ? (
                     <Card>
                       <CardHeader>
-                        <CardTitle>API Style</CardTitle>
+                        <CardTitle>Estilo de API</CardTitle>
                         <CardDescription>
-                          Wire format used for this OpenAI-style endpoint.
+                          Formatos de fio utilizados para este ponto final em
+                          estilo OpenAI.
                         </CardDescription>
                       </CardHeader>
                       <CardContent>
@@ -1072,9 +1080,10 @@ export default function ModelGroupBrowser({
                   {vendorSupportsServerTools(itemDraft.vendor) ? (
                     <Card>
                       <CardHeader>
-                        <CardTitle>Server Tools</CardTitle>
+                        <CardTitle>Ferramentas de servidor</CardTitle>
                         <CardDescription>
-                          Vendor-side tools exposed to this config.
+                          Ferramentas do lado do vendedor expostas a esta
+                          configuração.
                         </CardDescription>
                       </CardHeader>
                       <CardContent className="flex flex-col gap-3">
@@ -1121,7 +1130,8 @@ export default function ModelGroupBrowser({
                     <CardHeader>
                       <CardTitle>Multimodal</CardTitle>
                       <CardDescription>
-                        Declare which input modalities this config supports.
+                        Indicar quais são as modalidades de entrada suportadas
+                        nesta configuração.
                       </CardDescription>
                     </CardHeader>
                     <CardContent className="flex flex-col gap-3">
@@ -1160,9 +1170,10 @@ export default function ModelGroupBrowser({
 
                   <Card>
                     <CardHeader>
-                      <CardTitle>Behavior</CardTitle>
+                      <CardTitle>Comportamento</CardTitle>
                       <CardDescription>
-                        Runtime feature toggles and opaque provider options.
+                        Função de tempo de execução e opções opacas de
+                        fornecedor.
                       </CardDescription>
                     </CardHeader>
                     <CardContent className="flex flex-col gap-3">
@@ -1180,15 +1191,16 @@ export default function ModelGroupBrowser({
                         />
                         <div>
                           <div className="font-medium text-foreground">
-                            Cross-turn tool history
+                            História das ferramentas de rotação cruzada
                           </div>
                           <div className="text-sm text-muted-foreground">
-                            Replay prior tool calls/results across turns.
+                            Reproduzir as chamadas/resultados anteriores das
+                            ferramentas em curvas.
                           </div>
                         </div>
                       </label>
                       <div className="space-y-2">
-                        <Label>Advanced Provider Options (JSON)</Label>
+                        <Label>Opções avançadas de fornecedor (JSON)</Label>
                         <textarea
                           value={itemDraft.providerOptionsText}
                           onChange={(event) =>
@@ -1199,7 +1211,7 @@ export default function ModelGroupBrowser({
                           }
                           rows={4}
                           spellCheck={false}
-                          placeholder='{ "reasoning_effort": "high" }'
+                          placeholder='"Alto"'
                           className="w-full rounded-md border border-input bg-background px-3 py-2 font-mono text-xs outline-none"
                         />
                         {providerOptionsError ? (
@@ -1208,8 +1220,8 @@ export default function ModelGroupBrowser({
                           </p>
                         ) : (
                           <p className="text-xs text-muted-foreground">
-                            Opaque, vendor-specific options passed through to
-                            the provider.
+                            Opções opacas e específicas do fornecedor passadas
+                            para o fornecedor.
                           </p>
                         )}
                       </div>
@@ -1219,11 +1231,11 @@ export default function ModelGroupBrowser({
                   {selectedGroup ? (
                     <Card>
                       <CardHeader>
-                        <CardTitle>Selected Group</CardTitle>
+                        <CardTitle>Grupo selecionado</CardTitle>
                       </CardHeader>
                       <CardContent className="flex flex-col gap-3 text-sm">
                         <div className="flex items-center justify-between gap-4">
-                          <span className="text-muted-foreground">Group</span>
+                          <span className="text-muted-foreground">Grupo</span>
                           <span className="font-medium text-foreground">
                             {selectedGroup.name}
                           </span>
@@ -1231,7 +1243,7 @@ export default function ModelGroupBrowser({
                         <Separator />
                         <div className="flex items-center justify-between gap-4">
                           <span className="text-muted-foreground">
-                            Strategy
+                            Estratégia
                           </span>
                           <span className="font-medium text-foreground">
                             {getModelGroupStrategyLabel(
@@ -1241,7 +1253,9 @@ export default function ModelGroupBrowser({
                         </div>
                         <Separator />
                         <div className="flex items-center justify-between gap-4">
-                          <span className="text-muted-foreground">Configs</span>
+                          <span className="text-muted-foreground">
+                            Configuras
+                          </span>
                           <span className="font-medium text-foreground">
                             {selectedGroup.items.length}
                           </span>
@@ -1254,10 +1268,10 @@ export default function ModelGroupBrowser({
             ) : (
               <Card className="max-w-xl">
                 <CardHeader>
-                  <CardTitle>Select a model group</CardTitle>
+                  <CardTitle>Selecionar um grupo modelo</CardTitle>
                   <CardDescription>
-                    Pick a group on the left, then choose a config in the middle
-                    column to edit it here.
+                    Escolha um grupo à esquerda, então escolha uma configuração
+                    na coluna do meio para editá-lo aqui.
                   </CardDescription>
                 </CardHeader>
               </Card>

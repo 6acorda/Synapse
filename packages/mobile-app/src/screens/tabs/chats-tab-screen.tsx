@@ -31,14 +31,14 @@ export default function ChatsTabScreen() {
   const loading = status === "loading"
   const refreshing = false
   const unreadCount = totalUnreadCount
-  const headerTitle = unreadCount > 0 ? `消息(${unreadCount})` : "消息"
+  const headerTitle = unreadCount > 0 ? `Mensagem (${unreadCount})` : "Mensagem"
   const emptyDescription = useMemo(() => {
     if (!workspaceId) {
-      return "请先进入一个有效工作区。"
+      return "Por favor, entre em um espaço de trabalho válido primeiro."
     }
     return workspaceName
-      ? `${workspaceName} 里还没有任何聊天。`
-      : "还没有任何聊天。"
+      ? `Não há nenhuma conversa em ${workspaceName} ainda.`
+      : "Não há nenhuma conversa ainda."
   }, [workspaceId, workspaceName])
 
   return (
@@ -61,7 +61,7 @@ export default function ChatsTabScreen() {
         {loading ? (
           <View style={styles.stateWrap}>
             <SectionBlock>
-              <LoadingBlock label="正在加载会话..." />
+              <LoadingBlock label="Carregando conversas..." />
             </SectionBlock>
           </View>
         ) : error ? (
@@ -69,12 +69,12 @@ export default function ChatsTabScreen() {
             <SectionBlock>
               <EmptyState
                 icon="alert-circle"
-                title="会话加载失败"
+                title="Falha ao carregar conversas"
                 description={error}
                 action={
                   <View style={styles.retryAction}>
                     <Button
-                      label="重试"
+                      label="Tentar novamente"
                       icon="refresh-cw"
                       onPress={() => void refreshInbox()}
                     />
@@ -105,7 +105,7 @@ export default function ChatsTabScreen() {
                 <SectionBlock>
                   <EmptyState
                     icon="message-square"
-                    title="还没有任何聊天"
+                    title="Nenhuma conversa ainda"
                     description={emptyDescription}
                   />
                 </SectionBlock>

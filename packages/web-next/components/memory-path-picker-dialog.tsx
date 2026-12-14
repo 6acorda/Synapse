@@ -180,29 +180,29 @@ export function MemoryPathPickerDialog({
                   onClick={() => setBrowseFolderId(activeFolder.parentId!)}
                 >
                   <ArrowUp data-icon="inline-start" />
-                  Up
+                  Para cima.
                 </Button>
               ) : null}
             </div>
 
             <div className="rounded-[24px] border border-border/70 bg-muted/20 px-4 py-4">
               <div className="text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase">
-                Current path
+                Percurso atual
               </div>
               <div className="mt-2 text-sm font-medium text-foreground">
-                {activePathLabel || "Memories"}
+                {activePathLabel || "Memórias"}
               </div>
               <div className="mt-2 text-sm text-muted-foreground">
                 {activeFolder
                   ? describeFolderVisibility(activeFolder)
-                  : "Select a path to define visibility."}
+                  : "Selecionar um caminho para definir a visibilidade."}
               </div>
               <div className="mt-2 text-sm text-muted-foreground">
                 {isBlockedFolder
-                  ? "This memory is already in this path."
+                  ? "Esta memória já está neste caminho."
                   : activeFolder?.createPreset
-                    ? "Use this path if this is the visibility range you want."
-                    : "This level is only a container. Enter a child path to choose a concrete visibility range."}
+                    ? "Use este caminho se esta é a faixa de visibilidade que deseja."
+                    : "Este nível é apenas um recipiente. Introduza um caminho infantil para escolher um intervalo de visibilidade concreto."}
               </div>
             </div>
 
@@ -211,7 +211,7 @@ export function MemoryPathPickerDialog({
               <Input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search this level"
+                placeholder="Pesquisar neste nível"
                 className="pl-10"
               />
             </div>
@@ -221,8 +221,8 @@ export function MemoryPathPickerDialog({
                 {filteredChildFolders.length === 0 ? (
                   <div className="px-4 py-10 text-center text-sm text-muted-foreground">
                     {childFolders.length === 0
-                      ? "No deeper paths here."
-                      : "No paths match this search."}
+                      ? "Não há caminhos mais profundos aqui."
+                      : "Nenhum caminho corresponde a esta busca."}
                   </div>
                 ) : (
                   filteredChildFolders.map((folder) => {
@@ -261,7 +261,7 @@ export function MemoryPathPickerDialog({
               onClick={() => onOpenChange(false)}
               disabled={submitting}
             >
-              Cancel
+              Cancelar
             </Button>
             <Button
               type="button"

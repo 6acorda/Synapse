@@ -28,13 +28,13 @@ type ContactType = ContactHubEntryView["kind"]
 function directButtonLabel(entry: ContactHubEntryView) {
   switch (entry.directState.status) {
     case CONTACT_DIRECT_STATE.EXISTING:
-      return "进入已有私聊"
+      return "Entrar em conversa privada existente"
     case CONTACT_DIRECT_STATE.PENDING_APPROVAL:
-      return "等待批准"
+      return "Aguardando aprovação"
     case CONTACT_DIRECT_STATE.APPROVAL_REQUIRED:
-      return "申请访问并发起私聊"
+      return "Solicitar acesso e iniciar conversa privada"
     default:
-      return "发起私聊"
+      return "Iniciar conversa privada"
   }
 }
 
@@ -71,7 +71,7 @@ export default function ContactDetailScreen() {
         setError(
           nextError instanceof Error
             ? nextError.message
-            : "联系人详情加载失败。"
+            : "Falha ao carregar os detalhes do contato."
         )
       } finally {
         setLoading(false)
@@ -101,7 +101,9 @@ export default function ContactDetailScreen() {
       })
 
       if (result.status === DIRECT_CONVERSATION_OPEN_STATUS.PENDING_APPROVAL) {
-        setActionMessage("已提交申请，等待对方批准后才能发起私聊。")
+        setActionMessage(
+          "Solicitação enviada, precisa da aprovação do outro para iniciar a conversa."
+        )
         return
       }
 
@@ -110,7 +112,9 @@ export default function ContactDetailScreen() {
       }
     } catch (nextError) {
       setActionMessage(
-        nextError instanceof Error ? nextError.message : "发起私聊失败。"
+        nextError instanceof Error
+          ? nextError.message
+          : "Falha ao iniciar conversa privada."
       )
     } finally {
       setSubmitting(false)
@@ -124,20 +128,20 @@ export default function ContactDetailScreen() {
           <Feather name="chevron-left" size={20} color={theme.colors.text} />
         </Pressable>
         <Text numberOfLines={1} style={styles.headerTitle}>
-          联系人详情
+          Detalhes do contato
         </Text>
         <View style={styles.headerSpacer} />
       </View>
 
       {loading ? (
         <SectionBlock>
-          <LoadingBlock label="正在加载联系人详情..." />
+          <LoadingBlock label="Carregando detalhes do contato..." />
         </SectionBlock>
       ) : error ? (
         <SectionBlock>
           <EmptyState
             icon="alert-circle"
-            title="联系人详情加载失败"
+            title="Falha ao carregar os detalhes do contato"
             description={error}
           />
         </SectionBlock>
@@ -145,8 +149,8 @@ export default function ContactDetailScreen() {
         <SectionBlock>
           <EmptyState
             icon="users"
-            title="没有找到这个联系人"
-            description="这个联系人可能已经不存在，或者你当前没有访问权限。"
+            title="Este contato não foi encontrado"
+            description="Este contato pode não existir mais ou você não tem permissão de acesso."
           />
         </SectionBlock>
       ) : (
@@ -186,38 +190,40 @@ export default function ContactDetailScreen() {
           </SectionBlock>
 
           <SectionBlock>
-            <SectionTitleRow title="关系与范围" />
+            <SectionTitleRow title="Relacionamento e escopo" />
             <View style={styles.metaCard}>
               <View style={styles.metaRow}>
-                <Text style={styles.metaLabel}>类型</Text>
+                <Text style={styles.metaLabel}>Tipo</Text>
                 <Text style={styles.metaValue}>
                   {detail.contact.targetType === CONTACT_TARGET_TYPE.ACTOR
-                    ? "Actor"
+                    ? "Agente"
                     : detail.contact.targetType ===
                         CONTACT_TARGET_TYPE.REMOTE_AGENT
-                      ? "Remote agent"
-                      : "成员"}
+                      ? "Agente remoto"
+                      : "Membros"}
                 </Text>
               </View>
               <View style={styles.metaRow}>
-                <Text style={styles.metaLabel}>来源工作区</Text>
+                <Text style={styles.metaLabel}>
+                  Espaço de trabalho de origem
+                </Text>
                 <Text style={styles.metaValue}>
                   {detail.contact.workspace.name}
                 </Text>
               </View>
               <View style={styles.metaRow}>
-                <Text style={styles.metaLabel}>私聊状态</Text>
+                <Text style={styles.metaLabel}>Status de conversa privada</Text>
                 <Text style={styles.metaValue}>
                   {detail.contact.directState.status ===
                   CONTACT_DIRECT_STATE.EXISTING
-                    ? "已有单聊"
+                    ? "Já existe uma conversa privada"
                     : detail.contact.directState.status ===
                         CONTACT_DIRECT_STATE.PENDING_APPROVAL
-                      ? "等待批准"
+                      ? "Aguardando aprovação"
                       : detail.contact.directState.status ===
                           CONTACT_DIRECT_STATE.APPROVAL_REQUIRED
-                        ? "需要申请"
-                        : "可直接发起"}
+                        ? "Necessário solicitar"
+                        : "Pode iniciar uma conversa"}
                 </Text>
               </View>
             </View>
@@ -225,9 +231,9 @@ export default function ContactDetailScreen() {
 
           <SectionBlock>
             <SectionTitleRow
-              title="共同所在群聊"
+              title="Grupo compartilhado"
               action={
-                <Text style={styles.countText}>{detail.groups.length} 个</Text>
+                <Text style={styles.countText}>{detail.groups.length}</Text>
               }
             />
             {detail.groups.length > 0 ? (
@@ -258,18 +264,18 @@ export default function ContactDetailScreen() {
                       </Text>
                       <Text numberOfLines={1} style={styles.rowSubtitle}>
                         {conversation.lastMessage?.content?.trim() ||
-                          "打开群聊查看消息"}
+                          "Abra o grupo para ver as mensagens"}
                       </Text>
                     </View>
-                    <Pill label="群聊" />
+                    <Pill label="Grupo" />
                   </Pressable>
                 ))}
               </View>
             ) : (
               <EmptyState
                 icon="message-circle"
-                title="暂时没有共同群聊"
-                description="你可以直接发起私聊，或者先创建一个群聊。"
+                title="Nenhum grupo compartilhado disponível no momento"
+                description="Você pode iniciar uma conversa privada diretamente ou criar um grupo primeiro."
               />
             )}
           </SectionBlock>

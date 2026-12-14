@@ -21,9 +21,9 @@ import { Button } from "@/components/ui/button"
 import { IS_REPO_LINK_MODE, SYNAPSE_REPO_URL } from "@/lib/repo-link-mode"
 
 export const metadata: Metadata = {
-  title: "把 AI 组织成团队",
+  title: "Organize a IA em equipes",
   description:
-    "Synapse 是面向团队的 AI 协作运行时，让可共享的同事、记忆、授权、插件、本地执行与远端 Agent 在同一套中枢里协同运转。",
+    "Synapse é um ambiente de execução colaborativo de IA para equipes, permitindo que colegas compartilháveis, memórias, autorizações, plugins, execução local e agentes remotos operem em conjunto no mesmo núcleo central.",
 }
 
 export default function HomePage() {
@@ -49,43 +49,43 @@ export default function HomePage() {
                 href="#difference"
                 className="transition-colors hover:text-foreground/90"
               >
-                协作
+                Colaboração
               </Link>
               <Link
                 href="#sharing"
                 className="transition-colors hover:text-foreground/90"
               >
-                共享
+                Compartilhar
               </Link>
               <Link
                 href="#capabilities"
                 className="transition-colors hover:text-foreground/90"
               >
-                角色
+                Função
               </Link>
               <Link
                 href="#plugins"
                 className="transition-colors hover:text-foreground/90"
               >
-                插件
+                Plugins
               </Link>
               <Link
                 href="#reach"
                 className="transition-colors hover:text-foreground/90"
               >
-                执行
+                Executar
               </Link>
               <Link
                 href="#events"
                 className="transition-colors hover:text-foreground/90"
               >
-                事件
+                Evento
               </Link>
               <Link
                 href="#trust"
                 className="transition-colors hover:text-foreground/90"
               >
-                治理
+                Governança
               </Link>
             </nav>
           </div>
@@ -105,8 +105,9 @@ export default function HomePage() {
                 className="animate-fade-up mx-auto mt-6 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg"
                 style={{ animationDelay: "160ms" }}
               >
-                不是再多一个聊天框，而是把角色、群聊、记忆、授权和执行放进同一个
-                AI 组织运行时
+                Não é mais uma caixa de mensagens extra, mas sim colocar papéis,
+                grupos, memórias, autorizações e execução no mesmo ambiente de
+                execução de organização de IA
               </p>
 
               <div
@@ -121,12 +122,12 @@ export default function HomePage() {
                       rel="noopener noreferrer"
                     >
                       <Github data-icon="inline-start" className="size-4" />
-                      GitHub 开源仓库
+                      Repositório do GitHub
                     </a>
                   </Button>
                 ) : (
                   <Button asChild size="lg">
-                    <Link href="/register">创建团队</Link>
+                    <Link href="/register">Criar equipe</Link>
                   </Button>
                 )}
                 <Button
@@ -135,7 +136,7 @@ export default function HomePage() {
                   variant="outline"
                   className="border-border/70 bg-white/70"
                 >
-                  <Link href="#trust">了解私有部署</Link>
+                  <Link href="#trust">Conhecer o deploy privado</Link>
                 </Button>
               </div>
             </div>
@@ -169,11 +170,12 @@ export default function HomePage() {
             y={28}
           >
             <h2 className="font-display text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
-              把 AI 从聊天窗口，升级成团队能力
+              Elevar a IA da janela de chat para capacidade de equipe
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-slate-600">
-              不再围着单个 Bot
-              临时拼流程，让角色、记忆、资源授权、事件唤醒和执行环境都进入同一个中枢
+              Não mais montar processos temporariamente em torno de um único
+              Bot, permitindo que papéis, memórias, autorizações de recursos,
+              eventos e ambientes de execução entrem no mesmo núcleo central
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               {IS_REPO_LINK_MODE ? (
@@ -184,16 +186,16 @@ export default function HomePage() {
                     rel="noopener noreferrer"
                   >
                     <Github data-icon="inline-start" className="size-4" />
-                    GitHub 开源仓库
+                    Repositório do GitHub
                   </a>
                 </Button>
               ) : (
                 <Button asChild size="lg">
-                  <Link href="/register">创建团队</Link>
+                  <Link href="/register">Criar equipe</Link>
                 </Button>
               )}
               <Button asChild size="lg" variant="outline">
-                <Link href="#trust">了解私有部署</Link>
+                <Link href="#trust">Conhecer o deploy privado</Link>
               </Button>
             </div>
           </LandingReveal>

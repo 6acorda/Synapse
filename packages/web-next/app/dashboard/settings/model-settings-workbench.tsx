@@ -144,22 +144,22 @@ type ConfigDraft = {
 }
 
 const SERVER_TOOLS = [
-  { key: MODEL_SERVER_TOOL.WEB_SEARCH, label: "Web Search" },
-  { key: MODEL_SERVER_TOOL.WEB_FETCH, label: "Web Fetch" },
+  { key: MODEL_SERVER_TOOL.WEB_SEARCH, label: "Pesquisa na web" },
+  { key: MODEL_SERVER_TOOL.WEB_FETCH, label: "Leitura de páginas web" },
 ] as const
 
 const MULTIMODAL_TYPES = [
-  { key: "image", label: "Images" },
-  { key: "audio", label: "Audio" },
-  { key: "video", label: "Video" },
-  { key: "document", label: "Documents" },
+  { key: "image", label: "Imagens" },
+  { key: "audio", label: "Áudio" },
+  { key: "video", label: "Vídeo" },
+  { key: "document", label: "Documentos" },
 ] as const
 
 const VENDOR_OPTIONS = listModelVendorDefinitions()
 const DEFAULT_VENDOR = VENDOR_OPTIONS[0]?.vendor || "anthropic"
 const API_STYLE_OPTIONS = [
   { value: MODEL_API_STYLE.CHAT, label: "Chat Completions" },
-  { value: MODEL_API_STYLE.RESPONSES, label: "Responses API" },
+  { value: MODEL_API_STYLE.RESPONSES, label: "API Responses" },
 ] as const
 
 function createDraft(item?: ModelItem | null): ConfigDraft {
@@ -376,7 +376,7 @@ function grantTargetLabel(
 ) {
   switch (grant.grantScope) {
     case MODEL_GROUP_GRANT_SCOPE.PLATFORM:
-      return "Platform"
+      return "Plataforma"
     case MODEL_GROUP_GRANT_SCOPE.WORKSPACE:
       return (
         workspaces.find((workspace) => workspace.id === grant.workspaceId)
@@ -456,15 +456,15 @@ function GrantDialog({
 
   const grantScopeOptions: Array<{ value: GrantScope; label: string }> = [
     ...(groupScope === MODEL_GROUP_OWNER_TYPE.PLATFORM
-      ? [{ value: MODEL_GROUP_GRANT_SCOPE.PLATFORM, label: "Platform" }]
+      ? [{ value: MODEL_GROUP_GRANT_SCOPE.PLATFORM, label: "Plataforma" }]
       : []),
-    { value: MODEL_GROUP_GRANT_SCOPE.WORKSPACE, label: "Workspace" },
+    { value: MODEL_GROUP_GRANT_SCOPE.WORKSPACE, label: "Espaço de trabalho" },
     {
       value: MODEL_GROUP_GRANT_SCOPE.WORKSPACE_MEMBER,
-      label: "Workspace Member",
+      label: "Membro do espaço de trabalho",
     },
     ...(actors.length > 0
-      ? [{ value: MODEL_GROUP_GRANT_SCOPE.ACTOR, label: "Actor" }]
+      ? [{ value: MODEL_GROUP_GRANT_SCOPE.ACTOR, label: "Agente" }]
       : []),
   ]
 
@@ -481,15 +481,16 @@ function GrantDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>New Grant</DialogTitle>
+          <DialogTitle>Novo subsídio</DialogTitle>
           <DialogDescription>
-            Grant this model group to a workspace, user, or actor target.
+            Concede este grupo modelo a um espaço de trabalho, usuário ou alvo
+            de ator.
           </DialogDescription>
         </DialogHeader>
 
         <div className="flex flex-col gap-4 py-2">
           <div className="space-y-2">
-            <Label>Grant Scope</Label>
+            <Label>Ámbito de aplicação das subvenções</Label>
             <select
               value={grantScope}
               onChange={(event) =>
@@ -509,7 +510,7 @@ function GrantDialog({
           grantScope === MODEL_GROUP_GRANT_SCOPE.WORKSPACE_MEMBER ||
           grantScope === MODEL_GROUP_GRANT_SCOPE.ACTOR ? (
             <div className="space-y-2">
-              <Label>Workspace</Label>
+              <Label>Espaço de trabalho</Label>
               <select
                 value={workspaceId}
                 onChange={(event) => setWorkspaceId(event.target.value)}
@@ -526,7 +527,7 @@ function GrantDialog({
 
           {grantScope === MODEL_GROUP_GRANT_SCOPE.WORKSPACE_MEMBER ? (
             <div className="space-y-2">
-              <Label>Workspace Member</Label>
+              <Label>Membro do espaço de trabalho</Label>
               <select
                 value={workspaceMemberId}
                 onChange={(event) => setWorkspaceMemberId(event.target.value)}
@@ -543,7 +544,7 @@ function GrantDialog({
 
           {grantScope === MODEL_GROUP_GRANT_SCOPE.ACTOR ? (
             <div className="space-y-2">
-              <Label>Actor</Label>
+              <Label>Agente</Label>
               <select
                 value={actorId}
                 onChange={(event) => setActorId(event.target.value)}
@@ -559,18 +560,18 @@ function GrantDialog({
           ) : null}
 
           <div className="space-y-2">
-            <Label>Reason</Label>
+            <Label>Razão</Label>
             <Input
               value={reason}
               onChange={(event) => setReason(event.target.value)}
-              placeholder="Optional rationale for this grant"
+              placeholder="Raciocínio opcional para esta subvenção"
             />
           </div>
         </div>
 
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            Cancelar
           </Button>
           <Button
             disabled={!canSubmit || saving}
@@ -601,7 +602,7 @@ function GrantDialog({
               }
             }}
           >
-            {saving ? "Saving..." : "Create Grant"}
+            {saving ? "Saving..." : "Criar o Grant"}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -646,10 +647,10 @@ function ConfigEditor({
         typeof parsed !== "object" ||
         Array.isArray(parsed)
       )
-        return "Provider options must be a JSON object."
+        return "As opções de fornecedor devem ser um objeto JSON."
       return ""
     } catch {
-      return "Provider options must be valid JSON."
+      return "As opções de fornecedor devem ser JSON válidas."
     }
   })()
   const modelDatalistId = `workbench-model-options-${draft.vendor}`.replace(
@@ -662,19 +663,19 @@ function ConfigEditor({
       <Card>
         <CardContent className="flex flex-col gap-4 pt-6">
           <div className="space-y-2">
-            <Label>Display Name</Label>
+            <Label>Nome de exibição</Label>
             <Input
               value={draft.displayName}
               onChange={(event) =>
                 onChange({ ...draft, displayName: event.target.value })
               }
-              placeholder="e.g. Claude Sonnet"
+              placeholder="Por exemplo, Claude Sonnet"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Vendor</Label>
+              <Label>Vendedor</Label>
               <select
                 value={draft.vendor}
                 onChange={(event) => {
@@ -699,14 +700,14 @@ function ConfigEditor({
               </select>
             </div>
             <div className="space-y-2">
-              <Label>Provider Kind</Label>
+              <Label>Fornecedor de bondade</Label>
               <Input value={providerKind} readOnly disabled />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Model Name</Label>
+              <Label>Nome do modelo</Label>
               <Input
                 value={draft.modelName}
                 onChange={(event) =>
@@ -717,7 +718,7 @@ function ConfigEditor({
               />
               {knownModels.length > 0 ? (
                 <p className="text-xs text-muted-foreground">
-                  Suggested models:{" "}
+                  Modelos sugeridos:{" "}
                   {knownModels
                     .slice(0, 6)
                     .map((model) => model.modelName)
@@ -741,19 +742,21 @@ function ConfigEditor({
           </div>
 
           <div className="space-y-2">
-            <Label>API Key</Label>
+            <Label>Chave de API</Label>
             <Input
               type="password"
               value={draft.apiKey}
               onChange={(event) =>
                 onChange({ ...draft, apiKey: event.target.value })
               }
-              placeholder={isNew ? "sk-..." : "(leave blank to keep current)"}
+              placeholder={
+                isNew ? "sk-..." : "(deixe em branco para manter-se atual)"
+              }
             />
           </div>
 
           <div className="space-y-2">
-            <Label>Base URL</Label>
+            <Label>URL de base</Label>
             <Input
               value={draft.baseUrl}
               onChange={(event) =>
@@ -768,7 +771,7 @@ function ConfigEditor({
 
           <div className="grid grid-cols-4 gap-4">
             <div className="space-y-2">
-              <Label>Max Output Tokens</Label>
+              <Label>Tokens de saída máxima</Label>
               <Input
                 type="number"
                 value={draft.maxOutputTokens}
@@ -779,12 +782,12 @@ function ConfigEditor({
               />
               {maxTokensLimit ? (
                 <p className="text-xs text-muted-foreground">
-                  This model supports up to {maxTokensLimit} output tokens.
+                  Este modelo suporta até {maxTokensLimit} Tokens de saída.
                 </p>
               ) : null}
             </div>
             <div className="space-y-2">
-              <Label>Priority</Label>
+              <Label>Prioridade</Label>
               <Input
                 type="number"
                 value={draft.priority}
@@ -794,7 +797,7 @@ function ConfigEditor({
               />
             </div>
             <div className="space-y-2">
-              <Label>Weight</Label>
+              <Label>Peso</Label>
               <Input
                 type="number"
                 value={draft.weight}
@@ -815,8 +818,8 @@ function ConfigEditor({
                 }
                 className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none"
               >
-                <option value="enabled">Enabled</option>
-                <option value="disabled">Disabled</option>
+                <option value="enabled">Ativado</option>
+                <option value="disabled">Desativado</option>
               </select>
             </div>
           </div>
@@ -827,7 +830,7 @@ function ConfigEditor({
         {providerKind === "openai" ? (
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">API Style</CardTitle>
+              <CardTitle className="text-base">Estilo de API</CardTitle>
             </CardHeader>
             <CardContent>
               <select
@@ -856,7 +859,9 @@ function ConfigEditor({
         {vendorSupportsServerTools(draft.vendor) ? (
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Server Tools</CardTitle>
+              <CardTitle className="text-base">
+                Ferramentas de servidor
+              </CardTitle>
             </CardHeader>
             <CardContent className="flex flex-col gap-3">
               {SERVER_TOOLS.map((tool) => {
@@ -929,7 +934,7 @@ function ConfigEditor({
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Behavior</CardTitle>
+            <CardTitle className="text-base">Comportamento</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-3">
             <label className="flex items-start gap-3 rounded-2xl border border-border p-3">
@@ -946,15 +951,16 @@ function ConfigEditor({
               />
               <div>
                 <div className="font-medium text-foreground">
-                  Cross-turn tool history
+                  História das ferramentas de rotação cruzada
                 </div>
                 <div className="text-sm text-muted-foreground">
-                  Replay prior tool calls/results across turns.
+                  Reproduzir as chamadas/resultados anteriores das ferramentas
+                  em curvas.
                 </div>
               </div>
             </label>
             <div className="space-y-2">
-              <Label>Advanced Provider Options (JSON)</Label>
+              <Label>Opções avançadas de fornecedor (JSON)</Label>
               <textarea
                 value={draft.providerOptionsText}
                 onChange={(event) =>
@@ -965,15 +971,15 @@ function ConfigEditor({
                 }
                 rows={4}
                 spellCheck={false}
-                placeholder='{ "reasoning_effort": "high" }'
+                placeholder='"Alto"'
                 className="w-full rounded-md border border-input bg-background px-3 py-2 font-mono text-xs outline-none"
               />
               {providerOptionsError ? (
                 <p className="text-xs text-red-500">{providerOptionsError}</p>
               ) : (
                 <p className="text-xs text-muted-foreground">
-                  Opaque, vendor-specific options passed through to the
-                  provider.
+                  Opções opacas e específicas do fornecedor passadas para o
+                  fornecedor.
                 </p>
               )}
             </div>
@@ -986,15 +992,15 @@ function ConfigEditor({
             disabled={saving || !!modelConfigError || !!providerOptionsError}
           >
             <Save data-icon="inline-start" />
-            {saving ? "Saving..." : "Save"}
+            {saving ? "Saving..." : "Salvar"}
           </Button>
           <Button variant="outline" onClick={onCancel}>
-            Cancel
+            Cancelar
           </Button>
           {!isNew && onDelete ? (
             <Button variant="outline" onClick={onDelete}>
               <Trash2 data-icon="inline-start" />
-              Delete
+              Excluir
             </Button>
           ) : null}
         </div>
@@ -1265,12 +1271,12 @@ export default function ModelSettingsWorkbench() {
           typeof parsed !== "object" ||
           Array.isArray(parsed)
         ) {
-          toast.error("Provider options must be a JSON object.")
+          toast.error("As opções de fornecedor devem ser um objeto JSON.")
           return
         }
         providerOptions = parsed as Record<string, unknown>
       } catch {
-        toast.error("Provider options must be valid JSON.")
+        toast.error("As opções de fornecedor devem ser JSON válidas.")
         return
       }
     }
@@ -1441,13 +1447,13 @@ export default function ModelSettingsWorkbench() {
               <Input
                 value={groupSearch}
                 onChange={(event) => setGroupSearch(event.target.value)}
-                placeholder="Search groups..."
+                placeholder="Grupos de busca..."
                 className="pl-9"
               />
             </div>
             <Button
               size="icon"
-              aria-label="Create model group"
+              aria-label="Criar um grupo modelo"
               onClick={() => {
                 setEditingGroup(null)
                 setGroupDialogOpen(true)
@@ -1499,10 +1505,10 @@ export default function ModelSettingsWorkbench() {
                 <Cpu className="size-10 text-muted-foreground/60" />
                 <div>
                   <div className="font-medium text-foreground">
-                    No editable groups
+                    Nenhum grupo editável
                   </div>
                   <div className="text-sm text-muted-foreground">
-                    Create a group or switch workspace.
+                    Crie um grupo ou troque de espaço de trabalho.
                   </div>
                 </div>
               </CardContent>
@@ -1577,14 +1583,14 @@ export default function ModelSettingsWorkbench() {
                             setEditingField(null)
                           }
                         }}
-                        placeholder="Add a description"
+                        placeholder="Adicionar uma descrição"
                         className="h-9 max-w-xl"
                       />
                     ) : (
                       <>
                         <p>
                           {selectedGroup.description ||
-                            "Add a description for this model group."}
+                            "Adicionar uma descrição para este grupo de modelos."}
                         </p>
                         <Button
                           variant="ghost"
@@ -1604,7 +1610,7 @@ export default function ModelSettingsWorkbench() {
                     onClick={() => void reloadCurrentGroup()}
                   >
                     <RefreshCw data-icon="inline-start" />
-                    Refresh
+                    Atualizar
                   </Button>
                   <Select
                     value={selectedGroup.routingStrategy}
@@ -1626,7 +1632,7 @@ export default function ModelSettingsWorkbench() {
                     disabled={savingGroupSettings !== null}
                   >
                     <SelectTrigger className="w-[220px]">
-                      <SelectValue placeholder="Routing Strategy" />
+                      <SelectValue placeholder="Estratégia de roteamento" />
                     </SelectTrigger>
                     <SelectContent>
                       {MODEL_GROUP_ROUTING_OPTIONS.map((strategy) => (
@@ -1651,7 +1657,7 @@ export default function ModelSettingsWorkbench() {
                         )
                       }
                     >
-                      Set As Default
+                      Definido como padrão
                     </Button>
                   )}
                 </div>
@@ -1659,10 +1665,11 @@ export default function ModelSettingsWorkbench() {
             ) : (
               <div>
                 <h1 className="text-xl font-semibold text-foreground">
-                  Model Groups
+                  Grupos de Modelo
                 </h1>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Select a group from the left to manage grants and configs.
+                  Selecione um grupo da esquerda para gerenciar subvenções e
+                  configuras.
                 </p>
               </div>
             )}
@@ -1687,11 +1694,11 @@ export default function ModelSettingsWorkbench() {
                     <TabsList>
                       <TabsTrigger value="configs">
                         <Cpu />
-                        Configs
+                        Configuras
                       </TabsTrigger>
                       <TabsTrigger value="grants">
                         <ShieldCheck />
-                        Grants
+                        Subvenções
                       </TabsTrigger>
                     </TabsList>
                   </Tabs>
@@ -1704,12 +1711,12 @@ export default function ModelSettingsWorkbench() {
                       }}
                     >
                       <Plus data-icon="inline-start" />
-                      New Config
+                      Nova configuração
                     </Button>
                   ) : (
                     <Button onClick={() => setGrantDialogOpen(true)}>
                       <ShieldCheck data-icon="inline-start" />
-                      New Grant
+                      Novo subsídio
                     </Button>
                   )}
                 </div>
@@ -1783,15 +1790,18 @@ export default function ModelSettingsWorkbench() {
                                       </Badge>
                                     ) : null}
                                     {!item.isEnabled ? (
-                                      <Badge variant="outline">Disabled</Badge>
+                                      <Badge variant="outline">
+                                        Desativado
+                                      </Badge>
                                     ) : null}
                                   </div>
                                   <div className="mt-1 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
                                     <span>
-                                      {item.modelName || "No model configured"}
+                                      {item.modelName ||
+                                        "Nenhum modelo configurado"}
                                     </span>
-                                    <span>Priority {item.priority}</span>
-                                    <span>Weight {item.weight}</span>
+                                    <span>Prioridade {item.priority}</span>
+                                    <span>Peso {item.weight}</span>
                                   </div>
                                 </div>
                               </div>
@@ -1829,10 +1839,10 @@ export default function ModelSettingsWorkbench() {
                             <Cpu className="size-10 text-muted-foreground/60" />
                             <div>
                               <div className="font-medium text-foreground">
-                                No configs yet
+                                Ainda não há config.
                               </div>
                               <div className="text-sm text-muted-foreground">
-                                Create the first config for this group.
+                                Criar a primeira configuração para este grupo.
                               </div>
                             </div>
                           </CardContent>
@@ -1872,14 +1882,15 @@ export default function ModelSettingsWorkbench() {
                                 </Badge>
                               </div>
                               <div className="mt-1 text-sm text-muted-foreground">
-                                {grant.reason || "No explicit reason recorded."}
+                                {grant.reason ||
+                                  "Nenhuma razão explícita registrada."}
                               </div>
                             </div>
                             <Button
                               variant="outline"
                               onClick={() => void handleRevokeGrant(grant.id)}
                             >
-                              Revoke
+                              Revogação
                             </Button>
                           </div>
                         </div>
@@ -1894,11 +1905,11 @@ export default function ModelSettingsWorkbench() {
                           <ShieldCheck className="size-10 text-muted-foreground/60" />
                           <div>
                             <div className="font-medium text-foreground">
-                              No explicit grants
+                              Não existem subvenções explícitas
                             </div>
                             <div className="text-sm text-muted-foreground">
-                              Add a grant to share this group with a workspace,
-                              member, or actor.
+                              Adicionar uma doação para compartilhar este grupo
+                              com um espaço de trabalho, membro ou ator.
                             </div>
                           </div>
                         </CardContent>
@@ -1910,10 +1921,10 @@ export default function ModelSettingsWorkbench() {
             ) : (
               <Card className="max-w-xl">
                 <CardHeader>
-                  <CardTitle>Select a model group</CardTitle>
+                  <CardTitle>Selecionar um grupo modelo</CardTitle>
                   <CardDescription>
-                    Choose a group from the left to manage its grants and
-                    configs.
+                    Escolha um grupo da esquerda para gerenciar os seus
+                    subsídios e config.
                   </CardDescription>
                 </CardHeader>
               </Card>
