@@ -140,7 +140,13 @@ export async function handleListWorkspaces(
   request: FastifyRequest
 ): Promise<WorkspaceListView> {
   const workspaces = await listUserWorkspaces((request as any).user!.userId)
-  return workspaces.map(presentWorkspaceListRow)
+  const allowed = (request as any).adminMcpWorkspaceIds as
+    | "*"
+    | string[]
+    | undefined
+  return workspaces
+    .filter((w) => !allowed || allowed === "*" || allowed.includes(w.id))
+    .map(presentWorkspaceListRow)
 }
 
 export async function handleGetWorkspace(

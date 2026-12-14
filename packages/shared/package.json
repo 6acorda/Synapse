@@ -79,6 +79,10 @@
     "./tool-presentation": {
       "types": "./dist/tool-presentation/index.d.ts",
       "default": "./dist/tool-presentation/index.js"
+    },
+    "./admin-mcp": {
+      "types": "./dist/admin-mcp/catalog.d.ts",
+      "default": "./dist/admin-mcp/catalog.js"
     }
   },
   "scripts": {

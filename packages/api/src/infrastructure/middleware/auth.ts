@@ -9,6 +9,7 @@ async function attachAuthenticatedRequest(request: FastifyRequest) {
     email: authenticated.user.email,
   }
   ;(request as any).authSession = authenticated.session
+  ;(request as any).adminMcpWorkspaceIds = authenticated.adminMcpWorkspaceIds
 
   return authenticated
 }

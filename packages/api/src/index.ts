@@ -65,6 +65,8 @@ import devicesModule from "./modules/devices/index.js"
 import runtimeAuthorizationsModule from "./modules/runtime-authorizations/index.js"
 import modelGroupsModule from "./modules/model-groups/index.js"
 import platformModule from "./modules/platform/index.js"
+import adminMcpModule from "./modules/admin-mcp/index.js"
+import { ensureAdminMcpKeyStorage } from "./infrastructure/database/extensions/admin-mcp.js"
 import imModule from "./modules/im/index.js"
 import installerModule from "./modules/installer/index.js"
 import logsModule from "./modules/logs/index.js"
@@ -318,6 +320,8 @@ async function main() {
   await app.register(logsModule)
   await app.register(reportsModule)
   await app.register(platformModule)
+  await ensureAdminMcpKeyStorage()
+  await app.register(adminMcpModule)
   await app.register(imModule)
   await app.register(installerModule)
 

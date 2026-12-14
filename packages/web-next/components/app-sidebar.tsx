@@ -459,7 +459,16 @@ export function AppSidebar({
       return []
     }
 
-    return accessItems
+    return platformNavigation.canAccessPlatformAccess
+      ? [
+          ...accessItems,
+          {
+            href: "/platform/admin-mcp",
+            label: "MCP administrativo",
+            icon: Link2,
+          },
+        ]
+      : accessItems
   }, [
     platformNavigation.canAccessPlatformAccess,
     workspaceNavigation.canAccessWorkspaceAccess,

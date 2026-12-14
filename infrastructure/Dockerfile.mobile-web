@@ -8,6 +8,7 @@ RUN npm config set registry https://registry.npmmirror.com \
   && npm config set fetch-retry-maxtimeout 120000
 
 COPY package.json package-lock.json ./
+COPY packages/admin-mcp/package.json packages/admin-mcp/
 # Dependency patches + the applier, above the install layer. This filtered
 # workspace install does not install root devDependencies, so patch-package is
 # absent here; scripts/apply-patches.mjs handles that natively — it skips patches

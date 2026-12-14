@@ -1,0 +1,51 @@
+{
+  "apiUrl": "http://api:3001",
+  "resourceUrl": "http://127.0.0.1:3100/mcp",
+  "host": "0.0.0.0",
+  "port": 3100,
+  "writesEnabled": false,
+  "deletesEnabled": false,
+  "allowedOrigins": [],
+  "principals": [
+    {
+      "id": "gabriel-codex",
+      "tokenSha256": "REPLACE_WITH_SHA256_OF_A_NEW_RANDOM_MCP_TOKEN",
+      "expiresAt": "2027-01-14T00:00:00.000Z",
+      "synapseToken": "REPLACE_WITH_EXISTING_USER_BETTER_AUTH_SESSION_TOKEN",
+      "workspaceIds": ["REPLACE_WITH_6ACORDA_WORKSPACE_UUID"],
+      "tools": [
+        "health_get",
+        "workspaces_list",
+        "workspaces_get",
+        "agents_list",
+        "agents_tree",
+        "agents_get",
+        "agents_versions",
+        "resources_list",
+        "resources_get",
+        "permissions_list",
+        "model_groups_list",
+        "model_groups_get",
+        "agent_models_get",
+        "model_grants_list",
+        "memories_list",
+        "memories_get",
+        "memory_grants_list",
+        "skills_list",
+        "skills_get",
+        "plugins_list",
+        "plugins_get",
+        "users_list",
+        "workspace_access_list",
+        "invites_list",
+        "conversations_list",
+        "conversations_get",
+        "conversations_messages",
+        "runners_list",
+        "runners_get",
+        "remote_agents_list",
+        "remote_agents_get"
+      ]
+    }
+  ]
+}

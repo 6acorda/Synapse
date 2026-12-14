@@ -39,3 +39,6 @@ synapse-env-predeploy.*
 # refs, but excluding it is defense-in-depth + avoids baking local state. The
 # .example template still ships.
 packages/api/config/model-groups.yaml
+**/admin-mcp.secrets.json
+**/admin-mcp.config.json
+**/admin-mcp.inventory.json

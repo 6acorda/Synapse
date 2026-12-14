@@ -3,6 +3,7 @@
   "version": "0.28.0",
   "private": true,
   "workspaces": [
+    "packages/admin-mcp",
     "packages/shared",
     "packages/device-protocol",
     "packages/device-runtime",

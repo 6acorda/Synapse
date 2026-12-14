@@ -273,6 +273,9 @@ const envObjectSchema = z.object({
   // superRefine (NOT via `??`, which would accept an empty string).
   BETTER_AUTH_SECRET: z.string().optional(),
   AUTH_SECRET: z.string().optional(),
+  ADMIN_MCP_PUBLIC_URL: z
+    .url()
+    .default("https://mcp-harness.6acorda.com.br/mcp"),
   // Browser-facing public origin BA mounts under (redirect_uri + state/session
   // cookies bind to this). MUST be the origin users actually hit (proxies
   // /api/v1 -> API), not the internal API origin. Falls back to app.baseUrl.
@@ -992,6 +995,7 @@ export const config = {
       deadlineMs: env.DOCEXTRACT_ASYNC_DEADLINE_MS,
     },
   },
+  adminMcp: { publicUrl: env.ADMIN_MCP_PUBLIC_URL },
   platform: {
     adminEmails: env.PLATFORM_ADMIN_EMAILS.split(",")
       .map((email) => email.trim().toLowerCase())

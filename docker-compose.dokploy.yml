@@ -1,5 +1,43 @@
-
 services:
+  admin-mcp:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile.admin-mcp
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      ADMIN_MCP_AUTH_MODE: synapse
+      ADMIN_MCP_API_URL: http://synapse-admin-mcp-api:3001
+      ADMIN_MCP_RESOURCE_URL: https://${ADMIN_MCP_DOMAIN:-mcp-harness.6acorda.com.br}/mcp
+      ADMIN_MCP_WRITES_ENABLED: ${ADMIN_MCP_WRITES_ENABLED:-false}
+      ADMIN_MCP_DELETES_ENABLED: ${ADMIN_MCP_DELETES_ENABLED:-false}
+    expose:
+      - "3100"
+    networks:
+      - default
+      - admin-mcp-proxy
+    labels:
+      traefik.enable: "${ADMIN_MCP_PUBLIC_ENABLED:-false}"
+      traefik.docker.network: "${ADMIN_MCP_TRAEFIK_NETWORK:-dokploy-network}"
+      traefik.http.routers.synapse-admin-mcp.rule: "Host(`${ADMIN_MCP_DOMAIN:-mcp-harness.6acorda.com.br}`)"
+      traefik.http.routers.synapse-admin-mcp.entrypoints: websecure
+      traefik.http.routers.synapse-admin-mcp.tls: "true"
+      traefik.http.routers.synapse-admin-mcp.tls.certresolver: "${ADMIN_MCP_CERT_RESOLVER:-letsencrypt}"
+      traefik.http.routers.synapse-admin-mcp.service: synapse-admin-mcp
+      traefik.http.services.synapse-admin-mcp.loadbalancer.server.port: "3100"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "3"
+
   postgres:
     image: pgvector/pgvector:pg16
     restart: unless-stopped
@@ -46,6 +84,11 @@ services:
       DATABASE_URL: postgresql://synapse:${POSTGRES_PASSWORD}@postgres:5432/synapse
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
       STORAGE_DIR: /app/storage/files
+      ADMIN_MCP_PUBLIC_URL: https://${ADMIN_MCP_DOMAIN:-mcp-harness.6acorda.com.br}/mcp
+    networks:
+      default:
+        aliases:
+          - synapse-admin-mcp-api
     command:
       - sh
       - -c
@@ -96,3 +139,8 @@ volumes:
   postgres_data:
   redis_data:
   api_storage:
+
+networks:
+  admin-mcp-proxy:
+    external: true
+    name: "${ADMIN_MCP_TRAEFIK_NETWORK:-dokploy-network}"

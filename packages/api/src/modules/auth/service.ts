@@ -9,6 +9,8 @@ import {
 import { auth } from "./better-auth.js"
 import { presentUser } from "./presenter.js"
 import { selectUserById, updateUserProfileRow, isUserLive } from "./repo.js"
+import { DELEGATION_PREFIX } from "../admin-mcp/core.js"
+import { authenticateAdminMcpDelegation } from "../admin-mcp/service.js"
 
 /**
  * Auth service — Better Auth edition.
@@ -103,6 +105,7 @@ export async function updateProfile(
 export interface AuthenticatedRequestSession {
   user: { id: string; email: string }
   session: { id: string }
+  adminMcpWorkspaceIds?: "*" | string[]
 }
 
 function toAuthenticated(
@@ -169,5 +172,12 @@ export async function authenticateSessionToken(
 export async function authenticateRequestSession(
   request: FastifyRequest
 ): Promise<AuthenticatedRequestSession | null> {
+  const token = request.headers.authorization?.slice(7)
+  if (
+    request.headers.authorization?.startsWith("Bearer ") &&
+    token?.startsWith(DELEGATION_PREFIX)
+  ) {
+    return authenticateAdminMcpDelegation(request, token)
+  }
   return authenticateSessionFromHeaders(request.headers)
 }

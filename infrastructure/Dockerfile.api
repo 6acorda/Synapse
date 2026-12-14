@@ -14,6 +14,7 @@ RUN npm config set registry https://registry.npmmirror.com \
 # `npm ci` — even the ones this image does not build (the 6 platform
 # sidecar bundles + device-sdk + remote-agent-daemon + web-next).
 COPY package.json package-lock.json ./
+COPY packages/admin-mcp/package.json packages/admin-mcp/
 # Dependency patches + the applier, ABOVE the install layer so that layer's cache
 # key tracks them. `npm ci` below runs --ignore-scripts, so the root postinstall
 # never fires here: patches are applied by the explicit RUN after the install.

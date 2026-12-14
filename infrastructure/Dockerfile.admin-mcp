@@ -1,0 +1,38 @@
+FROM node:24-bookworm-slim AS build
+WORKDIR /app
+COPY package.json package-lock.json tsconfig.base.json ./
+COPY packages/admin-mcp/package.json packages/admin-mcp/package.json
+COPY packages/shared/package.json packages/shared/package.json
+COPY packages/device-protocol/package.json packages/device-protocol/package.json
+COPY packages/device-runtime/package.json packages/device-runtime/package.json
+COPY packages/device-sdk/package.json packages/device-sdk/package.json
+COPY packages/device-runtime-bundles-linux-x64/package.json packages/device-runtime-bundles-linux-x64/package.json
+COPY packages/device-runtime-bundles-linux-arm64/package.json packages/device-runtime-bundles-linux-arm64/package.json
+COPY packages/device-runtime-bundles-darwin-x64/package.json packages/device-runtime-bundles-darwin-x64/package.json
+COPY packages/device-runtime-bundles-darwin-arm64/package.json packages/device-runtime-bundles-darwin-arm64/package.json
+COPY packages/device-runtime-bundles-win32-x64/package.json packages/device-runtime-bundles-win32-x64/package.json
+COPY packages/device-runtime-bundles-win32-arm64/package.json packages/device-runtime-bundles-win32-arm64/package.json
+COPY packages/api/package.json packages/api/package.json
+COPY packages/remote-agent-daemon/package.json packages/remote-agent-daemon/package.json
+COPY packages/web-next/package.json packages/web-next/package.json
+COPY packages/web-next-design/package.json packages/web-next-design/package.json
+RUN npm ci --ignore-scripts --workspace=@synapse/admin-mcp --include-workspace-root=false
+COPY packages/device-protocol packages/device-protocol
+COPY packages/shared packages/shared
+COPY packages/admin-mcp packages/admin-mcp
+RUN npm run build -w @synapse/device-protocol && npm run build -w @synapse/shared && npm run build -w @synapse/admin-mcp
+
+FROM node:24-bookworm-slim
+WORKDIR /app
+ENV NODE_ENV=production ADMIN_MCP_CONFIG_FILE=/run/secrets/admin-mcp.json
+COPY --from=build --chown=node:node /app/node_modules ./node_modules
+COPY --from=build --chown=node:node /app/packages/device-protocol/package.json ./packages/device-protocol/package.json
+COPY --from=build --chown=node:node /app/packages/device-protocol/dist ./packages/device-protocol/dist
+COPY --from=build --chown=node:node /app/packages/shared/package.json ./packages/shared/package.json
+COPY --from=build --chown=node:node /app/packages/shared/dist ./packages/shared/dist
+COPY --from=build --chown=node:node /app/packages/admin-mcp/package.json ./packages/admin-mcp/package.json
+COPY --from=build --chown=node:node /app/packages/admin-mcp/dist ./packages/admin-mcp/dist
+USER node
+EXPOSE 3100
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 CMD ["node", "-e", "fetch('http://127.0.0.1:3100/healthz').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+CMD ["node", "packages/admin-mcp/dist/index.js"]

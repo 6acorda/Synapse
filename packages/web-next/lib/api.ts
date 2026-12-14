@@ -1,4 +1,10 @@
 import { FILE_ORIGIN_SYSTEMS } from "@synapse/shared/constants"
+import type {
+  AdminMcpKeyCreateInput,
+  AdminMcpKeyCreatedView,
+  AdminMcpKeyView,
+  AdminMcpSettingsView,
+} from "@synapse/shared/schemas"
 import {
   WORKSPACE_RESOURCE_GRANT_PERMISSION,
   WORKSPACE_RESOURCE_KIND,
@@ -405,6 +411,25 @@ function withQuery<TQuery extends Record<string, QueryValue>>(
 }
 
 class ApiClient {
+  async getAdminMcpSettings(): Promise<AdminMcpSettingsView> {
+    return (await this.fetch("/platform/admin-mcp/settings")).data
+  }
+  async getAdminMcpKeys(): Promise<AdminMcpKeyView[]> {
+    return (await this.fetch("/platform/admin-mcp/keys")).data
+  }
+  async createAdminMcpKey(
+    input: AdminMcpKeyCreateInput
+  ): Promise<AdminMcpKeyCreatedView> {
+    return (
+      await this.fetch("/platform/admin-mcp/keys", {
+        method: "POST",
+        body: JSON.stringify(input),
+      })
+    ).data
+  }
+  async revokeAdminMcpKey(id: string): Promise<void> {
+    await this.fetch(`/platform/admin-mcp/keys/${id}`, { method: "DELETE" })
+  }
   private async fetch<T = any>(
     path: string,
     options: RequestInit = {}

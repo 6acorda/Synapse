@@ -79,3 +79,7 @@ sidecars/xhs-mcp/vendor/xiaohongshu-mcp/
 
 # Local working docs — relocated out of the published tree (see .docs).
 .docs/
+# Administrative MCP credentials must be mounted from outside the repository.
+**/admin-mcp.secrets.json
+**/admin-mcp.config.json
+**/admin-mcp.inventory.json

@@ -4625,3 +4625,9 @@ export type {
   ChatDedupCountersViewSchemaType,
   ChatRealtimeOutboxGcViewSchemaType,
 } from "../schemas/chat.js"
+export type {
+  AdminMcpKeyCreateInput,
+  AdminMcpKeyView,
+  AdminMcpKeyCreatedView,
+  AdminMcpSettingsView,
+} from "./admin-mcp.js"

@@ -56,3 +56,4 @@ export const MCP_INSTANCE_TTL = {
 export * from "./model-providers.js"
 export * from "./enums.js"
 export * from "./uuid-namespaces.js"
+export * from "./admin-mcp.js"
