@@ -1,0 +1,98 @@
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: synapse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: synapse
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U synapse -d synapse"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --requirepass
+      - ${REDIS_PASSWORD}
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile.api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3001
+      DATABASE_URL: postgresql://synapse:${POSTGRES_PASSWORD}@postgres:5432/synapse
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
+      STORAGE_DIR: /app/storage/files
+    command:
+      - sh
+      - -c
+      - |
+        npm run db:bootstrap:runtime -w packages/api &&
+        exec node --import ./packages/api/dist/instrumentation.js packages/api/dist/index.js
+    expose:
+      - "3001"
+    volumes:
+      - api_storage:/app/storage
+      - ./packages/api/config:/app/packages/api/config:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+  web:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile.web
+      args:
+        NEXT_PUBLIC_API_URL: /api/v1
+        NEXT_PUBLIC_WS_URL: wss://harness.6acorda.com.br
+        NEXT_PUBLIC_APP_URL: https://harness.6acorda.com.br
+        NEXT_PUBLIC_SITE_URL: https://harness.6acorda.com.br
+        API_PROXY_ORIGIN: http://api:3001
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      API_PROXY_ORIGIN: http://api:3001
+    expose:
+      - "3000"
+    depends_on:
+      - api
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+volumes:
+  postgres_data:
+  redis_data:
+  api_storage:
