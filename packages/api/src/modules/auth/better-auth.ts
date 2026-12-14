@@ -347,9 +347,10 @@ export const auth = betterAuth({
   },
 
   emailAndPassword: {
-    enabled: true,
-    autoSignIn: true,
-  },
+  enabled: true,
+  autoSignIn: true,
+  disableSignUp: process.env.DISABLE_PUBLIC_SIGNUP !== "false",
+},
 
   account: {
     modelName: "account",
