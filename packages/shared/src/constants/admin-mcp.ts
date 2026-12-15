@@ -62,6 +62,10 @@ export const ADMIN_MCP_TOOL = {
   REMOTE_AGENTS_LIST: "remote_agents_list",
   REMOTE_AGENTS_GET: "remote_agents_get",
   HEALTH_GET: "health_get",
+  RUNNER_STATUS: "runner_status",
+  RUNNER_EXEC: "runner_exec",
+  RUNNER_JOB_GET: "runner_job_get",
+  RUNNER_JOB_CANCEL: "runner_job_cancel",
 } as const
 export type AdminMcpToolName =
   (typeof ADMIN_MCP_TOOL)[keyof typeof ADMIN_MCP_TOOL]

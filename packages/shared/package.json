@@ -80,6 +80,10 @@
       "types": "./dist/tool-presentation/index.d.ts",
       "default": "./dist/tool-presentation/index.js"
     },
+    "./admin-mcp/runner": {
+      "types": "./dist/admin-mcp/runner.d.ts",
+      "default": "./dist/admin-mcp/runner.js"
+    },
     "./admin-mcp": {
       "types": "./dist/admin-mcp/catalog.d.ts",
       "default": "./dist/admin-mcp/catalog.js"

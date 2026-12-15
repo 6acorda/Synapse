@@ -1,6 +1,7 @@
 import type { FastifyInstance, FastifyRequest, FastifyReply } from "fastify"
 import { z } from "zod"
 import { catalog } from "@synapse/shared/admin-mcp"
+import { runnerTools } from "@synapse/shared/admin-mcp/runner"
 import {
   AdminMcpKeyCreateInputSchema,
   AdminMcpKeyCreatedViewSchema,
@@ -37,7 +38,7 @@ export function registerAdminMcpRoutes(
     { schema: AdminMcpSettingsViewSchema, options },
     async () => ({
       url: deps.publicUrl,
-      tools: catalog.map((t) => ({
+      tools: [...catalog, ...runnerTools].map((t) => ({
         name: t.name,
         description: t.description,
         readOnly: t.readOnly,

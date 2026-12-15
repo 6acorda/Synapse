@@ -7,6 +7,7 @@ import {
 } from "@synapse/shared"
 import { dateToIsoInstant } from "@synapse/shared/datetime"
 import { catalog } from "../src/catalog.js"
+import { runnerTools } from "@synapse/shared/admin-mcp/runner"
 import { loadConfig, ConfigSchema } from "../src/config.js"
 import { authenticator } from "../src/auth.js"
 import { RestClient } from "../src/rest.js"
@@ -23,7 +24,7 @@ const keyId = "22222222-2222-4222-8222-222222222222"
 test("shared permission registry matches every catalog tool", () => {
   assert.deepEqual(
     [...ADMIN_MCP_TOOLS].sort(),
-    catalog.map((t) => t.name).sort()
+    [...catalog, ...runnerTools].map((t) => t.name).sort()
   )
 })
 test("native Dokploy configuration needs no secret mount or login session", () => {

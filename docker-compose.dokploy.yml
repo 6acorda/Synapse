@@ -38,6 +38,99 @@ services:
         max-size: "20m"
         max-file: "3"
 
+  synapse-dev-runner:
+    profiles: ["runner"]
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile.admin-mcp
+      target: dev-runner
+      args:
+        OPENCODE_VERSION: ${SYNAPSE_RUNNER_OPENCODE_VERSION:-1.19.6}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      ADMIN_MCP_API_URL: http://synapse-admin-mcp-api:3001
+      SYNAPSE_RUNNER_WORKSPACE_ID: ${SYNAPSE_RUNNER_WORKSPACE_ID:-}
+      SYNAPSE_RUNNER_EXECUTION_ENABLED: ${SYNAPSE_RUNNER_EXECUTION_ENABLED:-false}
+      DOCKER_HOST: tcp://synapse-runner-docker:2376
+      DOCKER_TLS_VERIFY: "1"
+      DOCKER_CERT_PATH: /certs/client
+      NINEROUTER_BASE_URL: ${SYNAPSE_RUNNER_9ROUTER_URL:-}
+      NINEROUTER_API_KEY: ${SYNAPSE_RUNNER_9ROUTER_KEY:-}
+    volumes:
+      - runner_workspace:/workspace
+      - runner_state:/home/node/.local
+      - runner_certs:/certs/client:ro
+    networks:
+      - runner-control
+      - runner-tools
+    depends_on:
+      synapse-runner-docker:
+        condition: service_healthy
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: ${SYNAPSE_RUNNER_MEMORY:-2g}
+    cpus: ${SYNAPSE_RUNNER_CPUS:-2}
+    pids_limit: 512
+    labels:
+      traefik.enable: "false"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3100/healthz').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+  synapse-runner-docker:
+    profiles: ["runner"]
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile.admin-mcp
+      target: runner-docker
+    # Rootless DinD still requires this flag on the OUTER container. Never
+    # mount the host Docker socket. Enable this profile only after review.
+    privileged: true
+    restart: unless-stopped
+    environment:
+      DOCKER_TLS_CERTDIR: /certs
+      DOCKERD_ROOTLESS_ROOTLESSKIT_FLAGS: "-p 0.0.0.0:2376:2376/tcp"
+    command: ["--storage-driver=${SYNAPSE_RUNNER_STORAGE_DRIVER:-vfs}"]
+    volumes:
+      - runner_docker:/home/rootless/.local/share/docker
+      - runner_certs:/certs/client
+      # Identical paths let docker compose bind-mount the cloned source.
+      - runner_workspace:/workspace
+    networks:
+      - runner-tools
+    mem_limit: ${SYNAPSE_RUNNER_DOCKER_MEMORY:-4g}
+    cpus: ${SYNAPSE_RUNNER_DOCKER_CPUS:-2}
+    pids_limit: 2048
+    labels:
+      traefik.enable: "false"
+    healthcheck:
+      test:
+        ["CMD", "docker", "--host=unix:///run/user/1000/docker.sock", "info"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 12
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "3"
+
   postgres:
     image: pgvector/pgvector:pg16
     restart: unless-stopped
@@ -85,8 +178,13 @@ services:
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
       STORAGE_DIR: /app/storage/files
       ADMIN_MCP_PUBLIC_URL: https://${ADMIN_MCP_DOMAIN:-mcp-harness.6acorda.com.br}/mcp
+      SYNAPSE_RUNNER_ENABLED: ${SYNAPSE_RUNNER_ENABLED:-false}
+      DEV_RUNNER_MCP_URL: http://synapse-dev-runner:3100/mcp
     networks:
       default:
+        aliases:
+          - synapse-admin-mcp-api
+      runner-control:
         aliases:
           - synapse-admin-mcp-api
     command:
@@ -94,6 +192,9 @@ services:
       - -c
       - |
         npm run db:bootstrap:runtime -w packages/api &&
+        if [ "$${SYNAPSE_RUNNER_ENABLED}" = "true" ]; then
+          npm run db:seed:builtin-mcp -w packages/api || exit 1
+        fi &&
         exec node --import ./packages/api/dist/instrumentation.js packages/api/dist/index.js
     expose:
       - "3001"
@@ -139,8 +240,15 @@ volumes:
   postgres_data:
   redis_data:
   api_storage:
+  runner_workspace:
+  runner_state:
+  runner_docker:
+  runner_certs:
 
 networks:
+  runner-control:
+    internal: true
+  runner-tools:
   admin-mcp-proxy:
     external: true
     name: "${ADMIN_MCP_TRAEFIK_NETWORK:-dokploy-network}"

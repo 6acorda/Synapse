@@ -1,0 +1,26 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "autoupdate": false,
+  "share": "disabled",
+  "enabled_providers": ["nine-router"],
+  "permission": {
+    "bash": "allow",
+    "edit": "allow",
+    "external_directory": "deny"
+  },
+  "provider": {
+    "nine-router": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "9router",
+      "options": {
+        "baseURL": "{env:NINEROUTER_BASE_URL}",
+        "apiKey": "{env:NINEROUTER_API_KEY}"
+      },
+      "models": {
+        "cx/gpt-5.6-terra": { "name": "Terra" },
+        "cx/gpt-5.6-luna": { "name": "Luna" },
+        "cx/gpt-5.6-sol": { "name": "Sol" }
+      }
+    }
+  }
+}

@@ -11,6 +11,7 @@ import { firecrawlSeed } from "./firecrawl/index.js"
 import { notionSeed } from "./notion/index.js"
 import { xhsSeed } from "./xhs/index.js"
 import { bilibiliSeed } from "./bilibili/index.js"
+import { devRunnerSeed } from "./dev-runner/index.js"
 
 // Figma's remote MCP gates the mcp:connect OAuth scope to Catalog-approved
 // clients, so seeding it before Synapse holds an approved OAuth app would
@@ -73,6 +74,10 @@ export const builtinSeeds: BuiltinOrgSeed[] = [
   ...(notionEnabled ? [notionSeed] : []),
   ...(xhsEnabled ? [xhsSeed] : []),
   ...(bilibiliEnabled ? [bilibiliSeed] : []),
+  ...(process.env.SYNAPSE_RUNNER_ENABLED === "true" &&
+  process.env.DEV_RUNNER_MCP_URL
+    ? [devRunnerSeed]
+    : []),
 ]
 
 export type { BuiltinOrgSeed, BuiltinPluginSeed } from "./types.js"

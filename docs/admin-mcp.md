@@ -1,5 +1,7 @@
 # MCP administrativo do Synapse / 6acorda
 
+Para clonar/editar projetos e executar ambientes, consulte [dev-runner.md](dev-runner.md). O runner é um plugin MCP privado separado: suas quatro permissões aparecem na criação de chaves, mas suas ferramentas são oferecidas somente pelo endpoint interno do runner. O endpoint administrativo mantém suas 62 ferramentas REST.
+
 Implementação local, sem deployment ou alteração de dados em produção. A implantação real e o inventário continuam pendentes de acesso e autorização. O fork usa um único `docker-compose.dokploy.yml`: sem overlay, arquivo de credenciais no servidor ou túnel SSH obrigatório.
 
 ## Como habilitar no Dokploy

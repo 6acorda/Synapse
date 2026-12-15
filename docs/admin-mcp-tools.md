@@ -1,5 +1,7 @@
 # Ferramentas do MCP administrativo
 
+As quatro permissões `runner_status`, `runner_exec`, `runner_job_get` e `runner_job_cancel` pertencem ao [runner privado](dev-runner.md), em endpoint separado. Não correspondem a rotas REST administrativas e não aparecem no `tools/list` deste servidor.
+
 Gerado a partir do catálogo versionado. Os nomes abaixo são as permissões aceitas em `principals[].tools` e os sufixos dos scopes OAuth `synapse:<nome>`. Todos os caminhos REST são fixos. Parâmetros de rota são argumentos camelCase; corpos ficam em `body` e filtros em `query`. Consulte `tools/list` para o JSON Schema importado dos contratos compartilhados.
 
 | Ferramenta / permissão    | REST                                                                                       | Acesso             | Função                                                                                                          |

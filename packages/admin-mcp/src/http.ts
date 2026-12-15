@@ -28,7 +28,15 @@ async function readBody(req: IncomingMessage): Promise<unknown> {
   }
   return JSON.parse(Buffer.concat(chunks).toString("utf8"))
 }
-export function createHttpServer(config: Config, log: Audit = audit) {
+export function createHttpServer(
+  config: Config,
+  log: Audit = audit,
+  factory: (
+    config: Config,
+    principal: import("./config.js").Principal,
+    log: Audit
+  ) => ReturnType<typeof createMcp> = createMcp
+) {
   const authenticate = authenticator(config)
   const resource = new URL(config.resourceUrl)
   const limits = new Map<string, { since: number; count: number }>()
@@ -131,7 +139,7 @@ export function createHttpServer(config: Config, log: Audit = audit) {
         } catch {
           return json(res, 400, { error: "INVALID_JSON_OR_SIZE" })
         }
-        const mcp = createMcp(config, principal, log)
+        const mcp = factory(config, principal, log)
         const transport = new StreamableHTTPServerTransport({
           sessionIdGenerator: undefined,
           enableJsonResponse: true,

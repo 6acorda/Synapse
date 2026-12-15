@@ -1,7 +1,10 @@
 import { readFileSync } from "node:fs"
 import { z } from "zod"
-import { catalog } from "./catalog.js"
-import { ADMIN_MCP_AUTH_MODE, ADMIN_MCP_AUTH_MODES } from "@synapse/shared"
+import {
+  ADMIN_MCP_AUTH_MODE,
+  ADMIN_MCP_AUTH_MODES,
+  ADMIN_MCP_TOOLS,
+} from "@synapse/shared"
 
 export const PrincipalSchema = z
   .strictObject({
@@ -13,9 +16,7 @@ export const PrincipalSchema = z
     oauthSubject: z.string().min(1).optional(),
     expiresAt: z.iso.datetime(),
     synapseToken: z.string().min(16),
-    tools: z
-      .array(z.enum(catalog.map((t) => t.name) as [string, ...string[]]))
-      .min(1),
+    tools: z.array(z.enum(ADMIN_MCP_TOOLS)).min(1),
     workspaceIds: z.union([z.literal("*"), z.array(z.uuid()).min(1)]),
   })
   .refine(
@@ -51,9 +52,11 @@ export const ConfigSchema = z
         u.pathname === "/mcp" &&
         (u.protocol === "https:" ||
           (u.protocol === "http:" &&
-            ["127.0.0.1", "localhost"].includes(u.hostname)))
+            ["127.0.0.1", "localhost", "synapse-dev-runner"].includes(
+              u.hostname
+            )))
       )
-    }, "Resource must be HTTPS /mcp (HTTP only for loopback)"),
+    }, "Resource must be HTTPS /mcp (HTTP only for loopback or internal synapse-dev-runner)"),
     host: z.string().default("127.0.0.1"),
     port: z.coerce.number().int().min(0).max(65535).default(3100),
     writesEnabled: z.boolean().default(false),
