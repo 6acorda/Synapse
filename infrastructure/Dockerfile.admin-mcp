@@ -16,7 +16,8 @@ COPY packages/api/package.json packages/api/package.json
 COPY packages/remote-agent-daemon/package.json packages/remote-agent-daemon/package.json
 COPY packages/web-next/package.json packages/web-next/package.json
 COPY packages/web-next-design/package.json packages/web-next-design/package.json
-RUN npm ci --ignore-scripts --workspace=@synapse/admin-mcp --include-workspace-root=false
+RUN npm ci --ignore-scripts --workspace=@synapse/admin-mcp --include-workspace-root=false \
+    && mkdir -p packages/device-protocol/node_modules packages/shared/node_modules packages/admin-mcp/node_modules
 COPY packages/device-protocol packages/device-protocol
 COPY packages/shared packages/shared
 COPY packages/admin-mcp packages/admin-mcp
@@ -28,11 +29,17 @@ ENV NODE_ENV=production ADMIN_MCP_CONFIG_FILE=/run/secrets/admin-mcp.json
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/packages/device-protocol/package.json ./packages/device-protocol/package.json
 COPY --from=build --chown=node:node /app/packages/device-protocol/dist ./packages/device-protocol/dist
+COPY --from=build --chown=node:node /app/packages/device-protocol/node_modules ./packages/device-protocol/node_modules
 COPY --from=build --chown=node:node /app/packages/shared/package.json ./packages/shared/package.json
 COPY --from=build --chown=node:node /app/packages/shared/dist ./packages/shared/dist
+COPY --from=build --chown=node:node /app/packages/shared/node_modules ./packages/shared/node_modules
 COPY --from=build --chown=node:node /app/packages/admin-mcp/package.json ./packages/admin-mcp/package.json
 COPY --from=build --chown=node:node /app/packages/admin-mcp/dist ./packages/admin-mcp/dist
+COPY --from=build --chown=node:node /app/packages/admin-mcp/node_modules ./packages/admin-mcp/node_modules
 USER node
+# Import the actual runtime graph after the final COPYs, without binding a port
+# or requiring credentials. Missing nested workspace dependencies must fail here.
+RUN node --input-type=module -e "await Promise.all([import('@synapse/shared'), import('@synapse/shared/schemas'), import('@synapse/shared/admin-mcp'), import('./packages/admin-mcp/dist/http.js')])"
 EXPOSE 3100
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 CMD ["node", "-e", "fetch('http://127.0.0.1:3100/healthz').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
 CMD ["node", "packages/admin-mcp/dist/index.js"]

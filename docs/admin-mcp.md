@@ -118,6 +118,8 @@ Limites do sidecar: corpo 1 MiB, resposta REST 4 MiB, timeout REST 20 s, 32 oper
 
 ## Validação e inventário
 
+O Dockerfile preserva tanto o `node_modules` da raiz quanto os de cada workspace do runtime. O lockfile instala `tldts@6` e `tldts-core@6` dentro de `packages/shared/node_modules`; copiar somente as dependências da raiz causa `ERR_MODULE_NOT_FOUND` ao importar shared. A imagem final executa uma checagem de importação dos contratos e do servidor HTTP, sem credenciais ou abertura de porta, para impedir que uma imagem com dependências ausentes seja produzida. A correção foi verificada com instalação limpa: o layout antigo reproduziu o erro de `tldts`, e o layout corrigido carregou todos esses módulos. O build Docker real continua pendente neste ambiente por falta de acesso ao socket Docker.
+
 ```bash
 npm run build -w @synapse/shared
 npm run build -w @synapse/admin-mcp
