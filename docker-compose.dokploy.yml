@@ -16,6 +16,15 @@ services:
     networks:
       - default
       - admin-mcp-proxy
+    labels:
+      traefik.enable: "${ADMIN_MCP_PUBLIC_ENABLED:-false}"
+      traefik.docker.network: "${ADMIN_MCP_TRAEFIK_NETWORK:-dokploy-network}"
+      traefik.http.routers.synapse-admin-mcp.rule: "Host(`${ADMIN_MCP_DOMAIN:-mcp-harness.6acorda.com.br}`)"
+      traefik.http.routers.synapse-admin-mcp.entrypoints: websecure
+      traefik.http.routers.synapse-admin-mcp.tls: "true"
+      traefik.http.routers.synapse-admin-mcp.tls.certresolver: "${ADMIN_MCP_CERT_RESOLVER:-letsencrypt}"
+      traefik.http.routers.synapse-admin-mcp.service: synapse-admin-mcp
+      traefik.http.services.synapse-admin-mcp.loadbalancer.server.port: "3100"
     read_only: true
     tmpfs:
       - /tmp:size=16m,noexec,nosuid
